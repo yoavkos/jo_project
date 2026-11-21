@@ -1,0 +1,190 @@
+"""Money logic. Pure functions: they get rows (dicts) and return numbers, no Excel, no pages.
+
+Dates are 'YYYY-MM-DD' strings and months are 'YYYY-MM' strings.
+`data` is a dict of sheet name -> list of rows, as storage.read() returns them.
+"""
+
+THRESHOLD = 120_000
+
+
+# --- Months -------------------------------------------------------------------
+
+def months_between(start, end):
+    """Return every month from start to end, both included: ['2026-09', ..., '2027-01']."""
+    year, month = map(int, start.split("-"))
+    months = []
+    while f"{year:04}-{month:02}" <= end:
+        months.append(f"{year:04}-{month:02}")
+        year, month = (year + 1, 1) if month == 12 else (year, month + 1)
+    return months
+
+
+# --- Private lessons ----------------------------------------------------------
+
+def allocate_lessons(data):
+    """Take each month's lessons from the client's packages, oldest package first.
+
+    Returns one row per (month, client, package) with the number of lessons and the price.
+    Lessons with no package left get package_id None and price 0.
+    """
+    left = {}  # package id -> lessons not used yet
+    packages_of = {}  # client id -> packages, oldest first
+    for package in sorted(data["Packages"], key=lambda p: (p["date"], p["id"])):
+        left[package["id"]] = package["lessons"]
+        packages_of.setdefault(package["client_id"], []).append(package)
+
+    allocations = []
+    for entry in sorted(data["Lessons"], key=lambda l: (l["month"], l["id"])):
+        to_place = entry["count"]
+        for package in packages_of.get(entry["client_id"], []):
+            used = min(to_place, left[package["id"]])
+            if used:
+                left[package["id"]] -= used
+                to_place -= used
+                allocations.append(_allocation(entry, package["id"], used, package["price"]))
+        if to_place:
+            allocations.append(_allocation(entry, None, to_place, 0))
+    return allocations
+
+
+def _allocation(entry, package_id, count, price):
+    """Build one allocation row."""
+    return {"month": entry["month"], "client_id": entry["client_id"],
+            "package_id": package_id, "count": count, "price": price}
+
+
+def lessons_left(data, client_id, until_month):
+    """Lessons left at the end of until_month in the client's packages bought by then."""
+    used = _used_per_package(data, until_month)
+    return sum(p["lessons"] - used.get(p["id"], 0) for p in _packages_by(data, until_month)
+               if p["client_id"] == client_id)
+
+
+def _used_per_package(data, until_month):
+    """Return package id -> lessons used up to and including until_month."""
+    used = {}
+    for row in allocate_lessons(data):
+        if row["package_id"] and row["month"] <= until_month:
+            used[row["package_id"]] = used.get(row["package_id"], 0) + row["count"]
+    return used
+
+
+def _packages_by(data, until_month):
+    """Return the packages bought up to the end of until_month."""
+    return [p for p in data["Packages"] if p["date"][:7] <= until_month]
+
+
+# --- Classes ------------------------------------------------------------------
+
+def proportional_price(group_price, semester, start_month):
+    """Price for a child joining at start_month: the share of semester months left, rounded to ₪1."""
+    total = len(months_between(semester["start"], semester["end"]))
+    left = len(months_between(start_month, semester["end"]))
+    return round(group_price * left / total)
+
+
+def class_months(data, enrollment):
+    """Return the months a child is in class: from their start month to the semester end."""
+    group = _by_id(data["Groups"], enrollment["group_id"])
+    semester = _by_id(data["Semesters"], group["semester_id"])
+    return months_between(enrollment["start"] or semester["start"], semester["end"])
+
+
+def paid(data, enrollment_id, until_month="9999-12"):
+    """Total paid for a child up to the end of until_month."""
+    return sum(p["amount"] for p in data["ClassPayments"]
+               if p["enrollment_id"] == enrollment_id and p["date"][:7] <= until_month)
+
+
+def balance(data, enrollment):
+    """What the parent still owes for this child (never below 0)."""
+    return max(0, enrollment["price"] - paid(data, enrollment["id"]))
+
+
+def payment_status(data, enrollment):
+    """'paid', 'partial' or 'unpaid'."""
+    amount = paid(data, enrollment["id"])
+    if amount >= enrollment["price"]:
+        return "paid"
+    return "partial" if amount > 0 else "unpaid"
+
+
+def _class_earned_until(data, enrollment, until_month):
+    """How much of the child's price was earned up to the end of until_month."""
+    months = class_months(data, enrollment)
+    done = sum(1 for month in months if month <= until_month)
+    return enrollment["price"] * done / len(months)
+
+
+def _by_id(rows, row_id):
+    """Return the row with this id."""
+    return next(row for row in rows if row["id"] == row_id)
+
+
+# --- Earned, received, prepaid, owed -------------------------------------------
+
+def earned(data, month):
+    """Value of the work done in a month: {'private': ..., 'classes': ..., 'total': ...}."""
+    private = sum(row["count"] * row["price"] for row in allocate_lessons(data) if row["month"] == month)
+    classes = sum(e["price"] / len(class_months(data, e)) for e in data["Enrollments"]
+                  if month in class_months(data, e))
+    return _split(private, classes)
+
+
+def business_payments(data):
+    """Every business payment in one list: packages (paid up front) and class payments."""
+    packages = [{"date": p["date"], "amount": p["lessons"] * p["price"], "method": p["method"],
+                 "receipt": p["receipt"], "source": "private"} for p in data["Packages"]]
+    classes = [{"date": p["date"], "amount": p["amount"], "method": p["method"],
+                "receipt": p["receipt"], "source": "classes"} for p in data["ClassPayments"]]
+    return packages + classes
+
+
+def received(data, month, include_cash=True):
+    """Money that came in during a month: {'private': ..., 'classes': ..., 'total': ...}."""
+    totals = {"private": 0, "classes": 0}
+    for payment in business_payments(data):
+        if payment["date"][:7] == month and (include_cash or payment["method"] != "cash"):
+            totals[payment["source"]] += payment["amount"]
+    return _split(totals["private"], totals["classes"])
+
+
+def prepaid(data, until_month):
+    """Money received for work not done yet, at the end of until_month."""
+    used = _used_per_package(data, until_month)
+    private = sum((p["lessons"] - used.get(p["id"], 0)) * p["price"] for p in _packages_by(data, until_month))
+    classes = sum(max(0, paid(data, e["id"], until_month) - _class_earned_until(data, e, until_month))
+                  for e in data["Enrollments"])
+    return _split(private, classes)
+
+
+def owed(data):
+    """What parents still owe for classes."""
+    return round(sum(balance(data, e) for e in data["Enrollments"]), 2)
+
+
+def _split(private, classes):
+    """Round the two parts and add their total."""
+    private, classes = round(private, 2), round(classes, 2)
+    return {"private": private, "classes": classes, "total": round(private + classes, 2)}
+
+
+# --- Threshold ----------------------------------------------------------------
+
+def threshold(data, current_month, limit=THRESHOLD, include_cash=False):
+    """Where the year stands against the yearly limit, as of current_month."""
+    year = current_month[:4]
+    total = round(sum(p["amount"] for p in business_payments(data)
+                      if p["date"][:4] == year and (include_cash or p["method"] != "cash")), 2)
+    percent = total / limit * 100
+    room_left = max(0, limit - total)
+    months_left = 12 - int(current_month[5:]) + 1  # this month counts as left
+    return {
+        "received": total,
+        "limit": limit,
+        "percent": round(percent, 1),
+        "room_left": round(room_left, 2),
+        "months_left": months_left,
+        "safe_monthly": round(room_left / months_left, 2),
+        "level": "green" if percent < 80 else "orange" if percent < 95 else "red",
+    }

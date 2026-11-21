@@ -1,0 +1,167 @@
+"""Tests for calc.py, built on the examples in SPEC.md sections 4.4 and 5.4."""
+import pytest
+
+import calc
+
+
+def empty():
+    """Return data with every sheet calc reads, all empty."""
+    return {sheet: [] for sheet in ("Packages", "Lessons", "Semesters", "Groups", "Enrollments", "ClassPayments")}
+
+
+@pytest.fixture
+def dana():
+    """SPEC 4.4: Dana buys 10 lessons x ₪150 on 3 Jan by Bit, takes 4 in Jan and 3 in Feb."""
+    data = empty()
+    data["Packages"] = [{"id": 1, "client_id": 1, "date": "2027-01-03", "lessons": 10, "price": 150,
+                         "method": "bit", "receipt": "pending"}]
+    data["Lessons"] = [{"id": 1, "client_id": 1, "month": "2027-01", "count": 4},
+                       {"id": 2, "client_id": 1, "month": "2027-02", "count": 3}]
+    return data
+
+
+@pytest.fixture
+def group():
+    """SPEC 5.4: ₪1,000 per child for Sep-Jan; ₪600 by Bit in Sep, ₪400 cash in Nov."""
+    data = empty()
+    data["Semesters"] = [{"id": 1, "name": "Sem 1", "start": "2026-09", "end": "2027-01"}]
+    data["Groups"] = [{"id": 1, "semester_id": 1, "school_id": 1, "price": 1000}]
+    data["Enrollments"] = [{"id": 1, "group_id": 1, "start": None, "price": 1000}]
+    data["ClassPayments"] = [
+        {"id": 1, "enrollment_id": 1, "date": "2026-09-05", "amount": 600, "method": "bit", "receipt": "issued"},
+        {"id": 2, "enrollment_id": 1, "date": "2026-11-10", "amount": 400, "method": "cash", "receipt": "none"},
+    ]
+    return data
+
+
+def test_months_between_crosses_the_year():
+    """A Sep-Jan semester has five months, across two years."""
+    assert calc.months_between("2026-09", "2027-01") == ["2026-09", "2026-10", "2026-11", "2026-12", "2027-01"]
+
+
+# --- Private lessons (SPEC 4.4) -----------------------------------------------
+
+def test_dana_received_all_in_january(dana):
+    """The whole package counts as received in the month it was paid."""
+    assert calc.received(dana, "2027-01")["private"] == 1500
+    assert calc.received(dana, "2027-02")["private"] == 0
+
+
+def test_dana_earned_by_lessons_given(dana):
+    """Earned follows the lessons given: 4 x 150 in Jan, 3 x 150 in Feb."""
+    assert calc.earned(dana, "2027-01")["private"] == 600
+    assert calc.earned(dana, "2027-02")["private"] == 450
+
+
+def test_dana_lessons_left_and_prepaid(dana):
+    """6 lessons left after Jan, 3 after Feb; prepaid after Feb is 3 x 150."""
+    assert calc.lessons_left(dana, 1, "2027-01") == 6
+    assert calc.lessons_left(dana, 1, "2027-02") == 3
+    assert calc.prepaid(dana, "2027-02")["private"] == 450
+
+
+def test_lessons_use_oldest_package_first_then_run_out():
+    """Lessons fill the oldest package first; lessons beyond all packages have no price."""
+    data = empty()
+    data["Packages"] = [
+        {"id": 1, "client_id": 1, "date": "2027-01-01", "lessons": 2, "price": 100},
+        {"id": 2, "client_id": 1, "date": "2027-02-01", "lessons": 2, "price": 120},
+    ]
+    data["Lessons"] = [{"id": 1, "client_id": 1, "month": "2027-02", "count": 5}]
+    assert calc.allocate_lessons(data) == [
+        {"month": "2027-02", "client_id": 1, "package_id": 1, "count": 2, "price": 100},
+        {"month": "2027-02", "client_id": 1, "package_id": 2, "count": 2, "price": 120},
+        {"month": "2027-02", "client_id": 1, "package_id": None, "count": 1, "price": 0},
+    ]
+    assert calc.earned(data, "2027-02")["private"] == 440
+    assert calc.lessons_left(data, 1, "2027-02") == 0
+
+
+def test_lessons_of_one_client_never_use_another_clients_package(dana):
+    """A client without a package gets lessons with no price, Dana's package is untouched."""
+    dana["Lessons"].append({"id": 3, "client_id": 2, "month": "2027-01", "count": 1})
+    assert calc.lessons_left(dana, 1, "2027-01") == 6
+    assert calc.earned(dana, "2027-01")["private"] == 600
+
+
+# --- Classes (SPEC 5.4) -------------------------------------------------------
+
+def test_group_received_by_payment_month(group):
+    """Sep ₪600 counts; Nov ₪400 is cash, so it counts only when cash is included."""
+    assert calc.received(group, "2026-09")["classes"] == 600
+    assert calc.received(group, "2026-11")["classes"] == 400
+    assert calc.received(group, "2026-11", include_cash=False)["classes"] == 0
+
+
+def test_group_earned_spread_over_semester(group):
+    """₪1,000 over five months is ₪200 each month, and nothing outside the semester."""
+    for month in calc.months_between("2026-09", "2027-01"):
+        assert calc.earned(group, month)["classes"] == 200
+    assert calc.earned(group, "2027-02")["classes"] == 0
+
+
+def test_group_in_october_prepaid_200_balance_400(group):
+    """In October: paid 600, earned 400, so 200 prepaid; 400 still to pay."""
+    group["ClassPayments"].pop()  # before the November payment
+    assert calc.prepaid(group, "2026-10")["classes"] == 200
+    assert calc.balance(group, group["Enrollments"][0]) == 400
+    assert calc.owed(group) == 400
+
+
+def test_payment_status(group):
+    """Status moves from unpaid to partial to paid."""
+    child = group["Enrollments"][0]
+    payments = group["ClassPayments"]
+    group["ClassPayments"] = []
+    assert calc.payment_status(group, child) == "unpaid"
+    group["ClassPayments"] = payments[:1]
+    assert calc.payment_status(group, child) == "partial"
+    group["ClassPayments"] = payments
+    assert calc.payment_status(group, child) == "paid"
+    assert calc.owed(group) == 0
+
+
+def test_joining_in_november_pays_three_fifths(group):
+    """SPEC 5.2: joining in Nov leaves 3 of 5 months, so ₪600; earned ₪200 Nov-Jan only."""
+    semester = group["Semesters"][0]
+    assert calc.proportional_price(1000, semester, "2026-11") == 600
+    group["Enrollments"] = [{"id": 2, "group_id": 1, "start": "2026-11", "price": 600}]
+    assert calc.earned(group, "2026-10")["classes"] == 0
+    assert calc.earned(group, "2026-11")["classes"] == 200
+
+
+def test_proportional_price_rounds_to_whole_shekels():
+    """₪1,000 x 2/3 rounds to ₪667."""
+    semester = {"start": "2026-11", "end": "2027-01"}
+    assert calc.proportional_price(1000, semester, "2026-12") == 667
+
+
+# --- Threshold ----------------------------------------------------------------
+
+def test_threshold_leaves_out_cash_by_default(group, dana):
+    """In 2026 only the ₪600 Bit payment counts; Dana's package is 2027."""
+    data = {**group, "Packages": dana["Packages"]}
+    status = calc.threshold(data, "2026-11")
+    assert status["received"] == 600
+    assert calc.threshold(data, "2026-11", include_cash=True)["received"] == 1000
+
+
+def test_threshold_room_left_and_safe_monthly():
+    """₪96,000 in by November: 80%, ₪24,000 left over Nov and Dec, ₪12,000 a month."""
+    data = empty()
+    data["ClassPayments"] = [{"id": 1, "enrollment_id": 1, "date": "2026-03-01", "amount": 96_000,
+                              "method": "transfer", "receipt": "issued"}]
+    status = calc.threshold(data, "2026-11")
+    assert status == {"received": 96_000, "limit": 120_000, "percent": 80.0, "room_left": 24_000,
+                      "months_left": 2, "safe_monthly": 12_000, "level": "orange"}
+
+
+@pytest.mark.parametrize("amount, level", [(95_000, "green"), (114_000, "red"), (130_000, "red")])
+def test_threshold_levels_and_over_the_limit(amount, level):
+    """Green under 80%, red from 95%; over the limit there is no room left."""
+    data = empty()
+    data["ClassPayments"] = [{"id": 1, "enrollment_id": 1, "date": "2026-01-01", "amount": amount,
+                              "method": "bit", "receipt": "issued"}]
+    status = calc.threshold(data, "2026-12")
+    assert status["level"] == level
+    assert status["room_left"] == max(0, 120_000 - amount)
