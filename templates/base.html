@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ t("app_name") }}</title>
+</head>
+<body>
+  <header>
+    <strong>{{ t("app_name") }}</strong>
+    <nav>
+      <a href="/">{{ t("dashboard") }}</a>
+    </nav>
+    <a href="/language/en">EN</a> | <a href="/language/fr">FR</a>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
