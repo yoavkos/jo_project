@@ -42,7 +42,7 @@ milestone can be tried on her MacBook, not only on Windows.
 | # | Milestone | Done when |
 |---|-----------|-----------|
 | 1 | **Skeleton** — git repo, venv, `main.py` + empty Flask app in a pywebview window, `base.html` with navigation and EN/FR toggle | The window opens on Windows; toggle switches language |
-| 2 | **Mac build** — private GitHub repo, PyInstaller spec, `build-mac.yml`, app icon, install guide in `INSTALL.md` | The zip from GitHub installs and opens on her MacBook |
+| 2 | **Mac build** — private GitHub repo, PyInstaller spec, `build-mac.yml`, app icon, install guide in `INSTALL.md` | GitHub builds the Mac zip successfully (done: v0.2). Trying it on her MacBook moves to milestone 13 |
 | 3 | **Storage** — `paths.py`, `storage.py`, backups, open-file check | `test_storage.py` passes; `income.xlsx` created in Documents on both systems |
 | 4 | **Salary** — list + add / edit / delete | Salary rows appear in the app and in Excel |
 | 5 | **Money logic** — `calc.py`: received, earned, prepaid, owed, proportional price, threshold, room left, safe monthly average | `test_calc.py` passes on the SPEC 4.4 and 5.4 examples |
@@ -53,7 +53,7 @@ milestone can be tried on her MacBook, not only on Windows.
 | 10 | **Charts** — stability chart, cumulative threshold chart | Charts render offline |
 | 11 | **Accountant report** — period picker, method × receipt status table, payments list, export | Exported file opens in Excel with the right totals |
 | 12 | **Settings + French** — settings page, full `fr.json`, number/date formats | Every screen fully in French after one click |
-| 13 | **Release** — demo-data script, final check of all screens on the Mac, version 1.0 release | She uses it on real data |
+| 13 | **Release** — demo-data script, first install on her MacBook (INSTALL.md), final check of all screens on the Mac, version 1.0 release | She uses it on real data |
 
 ## 4. Testing
 - `pytest` for `storage.py` and `calc.py`, run on Windows and in the Mac build workflow.
