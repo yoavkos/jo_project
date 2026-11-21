@@ -78,8 +78,10 @@ def write_excel(path, report, lang):
     payments = workbook.create_sheet(t("payments"))
     payments.append([t("date"), t("payer"), t("source"), t("amount"), t("method"), t("receipt"), t("receipt_no")])
     for p in report["payments"]:
-        payments.append([p["date"], p["payer"], t("lessons") if p["source"] == "private" else t("classes"),
+        payments.append([date.fromisoformat(p["date"]), p["payer"],
+                         t("lessons") if p["source"] == "private" else t("classes"),
                          p["amount"], t(f"method_{p['method']}"), t(f"receipt_{p['receipt']}"), p["receipt_no"]])
+        payments.cell(payments.max_row, 1).number_format = "DD/MM/YYYY"
 
     for sheet in (summary, payments):
         for cell in sheet[1]:

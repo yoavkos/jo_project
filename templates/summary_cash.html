@@ -24,7 +24,7 @@
       <tr><th>{{ t("date") }}</th><th>{{ t("payer") }}</th><th>{{ t("source") }}</th><th class="number">{{ t("amount") }}</th><th>{{ t("receipt") }}</th></tr>
       {% for p in payments %}
         <tr>
-          <td>{{ p.date }}</td>
+          <td>{{ day(p.date) }}</td>
           <td><a href="{{ p.link }}">{{ p.payer }}</a></td>
           <td>{{ t("lessons") if p.source == "private" else t("classes") }}</td>
           <td class="number">{{ money(p.amount) }}</td>

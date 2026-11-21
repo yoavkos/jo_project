@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>{{ t("settings") }}</h1>
+  {% if saved %}<p class="success">{{ t("saved") }}</p>{% endif %}
+  {% if error %}<p class="error">{{ t(error) }}</p>{% endif %}
+  <form method="post" class="settings-form">
+    <label>{{ t("threshold_amount") }} ₪
+      <input type="number" name="threshold" value="{{ current.threshold }}" min="1" step="1" required>
+    </label>
+    <label class="checkbox">
+      <input type="checkbox" name="include_cash" {% if current.include_cash %}checked{% endif %}>
+      {{ t("include_cash") }}
+    </label>
+    <p class="hint">{{ t("include_cash_hint") }}</p>
+    <label>{{ t("language") }}
+      <select name="language">
+        <option value="en" {% if current.language == "en" %}selected{% endif %}>English</option>
+        <option value="fr" {% if current.language == "fr" %}selected{% endif %}>Français</option>
+      </select>
+    </label>
+    <p><button class="primary">{{ t("save") }}</button></p>
+  </form>
+  <p class="hint">{{ t("data_folder") }} <code>{{ data_folder }}</code></p>
+{% endblock %}

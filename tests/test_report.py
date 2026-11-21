@@ -1,4 +1,6 @@
 """Tests for the accountant report's Excel export."""
+from datetime import datetime
+
 from openpyxl import load_workbook
 
 import calc
@@ -30,7 +32,7 @@ def test_export_writes_summary_and_payments(tmp_path):
     assert summary[-1] == ["Total", 1500, 0, 400, 1900]
 
     payments = [[cell.value for cell in row] for row in workbook["Payments"].iter_rows()]
-    assert payments[1] == ["2026-11-03", "Dana", "Private lessons", 1500, "Bit", "Receipt pending", None]
+    assert payments[1] == [datetime(2026, 11, 3), "Dana", "Private lessons", 1500, "Bit", "Receipt pending", None]
     assert len(payments) == 3
 
 

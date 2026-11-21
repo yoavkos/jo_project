@@ -20,7 +20,7 @@
       <tr><th>{{ t("date") }}</th><th class="number">{{ t("amount") }}</th><th>{{ t("method") }}</th><th>{{ t("receipt") }}</th><th>{{ t("note") }}</th><th></th></tr>
       {% for p in payments %}
         <tr>
-          <td>{{ p.date }}</td>
+          <td>{{ day(p.date) }}</td>
           <td class="number">{{ money(p.amount) }}</td>
           <td>{{ t("method_" + p.method) }}</td>
           <td>{{ t("receipt_" + p.receipt) }}{% if p.receipt_no %} #{{ p.receipt_no }}{% endif %}</td>

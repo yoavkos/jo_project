@@ -19,7 +19,7 @@
           <th class="number">{{ t("used") }}</th><th class="number">{{ t("left") }}</th><th></th></tr>
       {% for p in packages %}
         <tr>
-          <td>{{ p.date }}</td>
+          <td>{{ day(p.date) }}</td>
           <td class="number">{{ p.lessons }}</td>
           <td class="number">{{ money(p.price) }}</td>
           <td class="number">{{ money(p.lessons * p.price) }}</td>

@@ -22,7 +22,7 @@
     <tr class="muted"><td>{{ t("change") }}</td>
       {% for key in keys %}
         <td class="number {% if change[key].diff > 0 %}up{% elif change[key].diff < 0 %}down{% endif %}">
-          {{ "+" if change[key].diff > 0 }}{{ money(change[key].diff) }}{% if change[key].percent is not none %} ({{ "+" if change[key].percent > 0 }}{{ change[key].percent }}%){% endif %}
+          {{ "+" if change[key].diff > 0 }}{{ money(change[key].diff) }}{% if change[key].percent is not none %} ({{ "+" if change[key].percent > 0 }}{{ percent(change[key].percent) }}){% endif %}
         </td>
       {% endfor %}
     </tr>

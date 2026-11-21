@@ -26,7 +26,18 @@ def format_money(lang, amount):
     return f"{text} ₪"
 
 
+def format_percent(lang, value):
+    """Format a percentage: EN 80.8%, FR 80,8 % (no decimal when whole)."""
+    text = f"{value:.1f}".removesuffix(".0")
+    return f"{text}%" if lang == "en" else f"{text.replace('.', ',')} %"
+
+
 def format_month(lang, month):
     """Turn '2026-11' into 'Nov 2026' (EN) or 'nov. 2026' (FR)."""
     year, number = month.split("-")
     return f"{MONTHS[lang][int(number) - 1]} {year}"
+
+
+def format_date(lang, date):
+    """Turn '2026-11-03' into '3 Nov 2026' (EN) or '3 nov. 2026' (FR)."""
+    return f"{int(date[8:10])} {format_month(lang, date[:7])}"

@@ -9,7 +9,7 @@ import storage
 import summaries
 from common import METHODS, RECEIPTS, describe_payments, find, payment_defaults, setting, this_month
 from forms import FormError
-from i18n import format_money, format_month, translate
+from i18n import format_date, format_money, format_month, format_percent, translate
 
 app = Flask(__name__)
 app.register_blueprint(classes.bp)
@@ -30,6 +30,8 @@ def add_helpers():
         "t": lambda key: translate(lang, key),
         "money": lambda amount: format_money(lang, amount),
         "month": lambda value: format_month(lang, value),
+        "day": lambda value: format_date(lang, value),
+        "percent": lambda value: format_percent(lang, value),
         "lang": lang,
         "methods": METHODS,
         "receipts": RECEIPTS,
@@ -41,6 +43,35 @@ def add_helpers():
 def file_open(error):
     """Ask the user to close income.xlsx in Excel."""
     return render_template("message.html", key="file_open"), 409
+
+
+@app.errorhandler(404)
+def not_found(error):
+    """A translated 'not found' page instead of the default English one."""
+    return render_template("message.html", key="not_found"), 404
+
+
+@app.route("/settings", methods=["GET", "POST"])
+def settings():
+    """Yearly threshold, whether cash counts toward it, and the language."""
+    data = storage.read_all()
+    error = saved = None
+    if request.method == "POST":
+        try:
+            values = {"threshold": forms.amount(request.form, "threshold"),
+                      "include_cash": bool(request.form.get("include_cash")),
+                      "language": forms.choice(request.form, "language", ["en", "fr"])}
+            with storage.batch():
+                for key, value in values.items():
+                    storage.set_setting(key, value)
+            return redirect("/settings?saved=1")
+        except FormError as problem:
+            error = problem.key
+    current = {"threshold": setting(data, "threshold", calc.THRESHOLD),
+               "include_cash": bool(setting(data, "include_cash", False)),
+               "language": setting(data, "language", "en")}
+    return render_template("settings.html", current=current, error=error, saved=request.args.get("saved"),
+                           data_folder=storage.workbook_path().parent)
 
 
 @app.route("/")
