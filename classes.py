@@ -20,7 +20,8 @@ def index():
     if not semesters:
         return redirect("/classes/semester/new")
     newest = max(semesters, key=lambda s: s["start"])
-    return redirect(f"/classes/semester/{newest['id']}")
+    owing = "?owing=1" if request.args.get("owing") else ""
+    return redirect(f"/classes/semester/{newest['id']}{owing}")
 
 
 @bp.route("/semester/new", methods=["GET", "POST"])

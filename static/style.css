@@ -38,4 +38,19 @@ form.inline { margin: 0; }
 .badge.paid { background: #dcfce7; color: #15803d; }
 .badge.partial { background: #fef3c7; color: #b45309; }
 .badge.unpaid { background: #fee2e2; color: #b91c1c; }
+.panel { background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; padding: 16px 20px; margin-bottom: 20px; }
+.panel h2 { margin-top: 0; }
+.panel .card { background: #fafafa; }
+.card small { color: #666; font-size: 13px; }
+.attention { border-color: #f5c26b; background: #fffaf0; }
+.attention p { margin: 6px 0; }
+.gauge { height: 18px; background: #eee; border-radius: 9px; overflow: hidden; }
+.gauge .fill { height: 100%; }
+.fill.green { background: #22c55e; }
+.fill.orange { background: #f59e0b; }
+.fill.red { background: #ef4444; }
+.gauge-text { margin: 8px 0 0; }
+.hint-inline { color: #666; font-size: 14px; }
+.quick { display: flex; gap: 12px; flex-wrap: wrap; }
+.inline-form { display: flex; gap: 8px; margin: 0; }
 .notice { background: #fff7e6; border: 1px solid #f5c26b; padding: 12px 16px; margin-bottom: 16px; }

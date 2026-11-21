@@ -150,11 +150,16 @@ def earned(data, month):
 
 
 def business_payments(data):
-    """Every business payment in one list: packages (paid up front) and class payments."""
+    """Every business payment in one list: packages (paid up front) and class payments.
+
+    Each keeps the sheet and id of the row it came from, so pages can link back to it.
+    """
     packages = [{"date": p["date"], "amount": p["lessons"] * p["price"], "method": p["method"],
-                 "receipt": p["receipt"], "source": "private"} for p in data["Packages"]]
+                 "receipt": p["receipt"], "receipt_no": p.get("receipt_no"), "source": "private",
+                 "sheet": "Packages", "id": p["id"]} for p in data["Packages"]]
     classes = [{"date": p["date"], "amount": p["amount"], "method": p["method"],
-                "receipt": p["receipt"], "source": "classes"} for p in data["ClassPayments"]]
+                "receipt": p["receipt"], "receipt_no": p.get("receipt_no"), "source": "classes",
+                "sheet": "ClassPayments", "id": p["id"]} for p in data["ClassPayments"]]
     return packages + classes
 
 

@@ -149,6 +149,14 @@ def test_proportional_price_rounds_to_whole_shekels():
     assert calc.proportional_price(1000, semester, "2026-12") == 667
 
 
+def test_business_payments_link_back_to_their_rows(group, dana):
+    """Both kinds of payment are listed, each with the sheet and id it came from."""
+    data = {**group, "Packages": dana["Packages"]}
+    payments = calc.business_payments(data)
+    assert [(p["sheet"], p["id"], p["amount"], p["source"]) for p in payments] == [
+        ("Packages", 1, 1500, "private"), ("ClassPayments", 1, 600, "classes"), ("ClassPayments", 2, 400, "classes")]
+
+
 # --- Threshold ----------------------------------------------------------------
 
 def test_threshold_leaves_out_cash_by_default(group, dana):

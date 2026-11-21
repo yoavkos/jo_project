@@ -1,11 +1,11 @@
 """Flask app: the pages of Income Tracker."""
-from flask import Flask, redirect, render_template, request
+from flask import Flask, abort, redirect, render_template, request
 
 import calc
 import classes
 import forms
 import storage
-from common import METHODS, RECEIPTS, find, payment_defaults, this_month
+from common import METHODS, RECEIPTS, find, payment_defaults, setting, this_month
 from forms import FormError
 from i18n import format_money, format_month, translate
 
@@ -41,8 +41,58 @@ def file_open(error):
 
 @app.route("/")
 def dashboard():
-    """Show the home page."""
-    return render_template("dashboard.html")
+    """Home: the yearly threshold, this month, prepaid and owed, and what needs attention."""
+    data = storage.read_all()
+    month = this_month()
+    limit = setting(data, "threshold", calc.THRESHOLD)
+    include_cash = bool(setting(data, "include_cash", False))
+    received = calc.received(data, month)
+    salary_row = next((row for row in data["Salary"] if row["month"] == month), None)
+    salary_net = salary_row["net"] if salary_row else 0
+    pending = [p for p in calc.business_payments(data) if p["receipt"] == "pending"]
+    out_of_lessons = [c for c in data["Clients"] if c["active"] and calc.lessons_left(data, c["id"]) <= 0
+                      and any(p["client_id"] == c["id"] for p in data["Packages"])]
+    return render_template(
+        "dashboard.html", month_value=month, threshold=calc.threshold(data, month, limit, include_cash),
+        include_cash=include_cash, earned=calc.earned(data, month), received=received,
+        cash=round(received["total"] - calc.received(data, month, include_cash=False)["total"], 2),
+        salary_net=salary_net, salary_missing=salary_row is None, total=round(received["total"] + salary_net, 2),
+        prepaid=calc.prepaid(data, month)["total"], owed=calc.owed(data), pending_count=len(pending),
+        out_of_lessons=out_of_lessons)
+
+
+@app.route("/receipts")
+def receipts():
+    """Business payments still waiting for a receipt, oldest first."""
+    data = storage.read_all()
+    pending = [p for p in calc.business_payments(data) if p["receipt"] == "pending"]
+    return render_template("receipts.html", payments=describe_payments(data, sorted(pending, key=lambda p: p["date"])))
+
+
+@app.post("/receipts/<sheet>/<int:row_id>")
+def receipt_issued(sheet, row_id):
+    """Mark one payment as 'receipt issued', with an optional receipt number."""
+    if sheet not in ("Packages", "ClassPayments"):
+        abort(404)
+    find(storage.read(sheet), row_id)
+    storage.update(sheet, row_id, {"receipt": "issued", "receipt_no": forms.text(request.form, "receipt_no")})
+    return redirect("/receipts")
+
+
+def describe_payments(data, payments):
+    """Add who paid and a link to where each payment is kept."""
+    rows = []
+    for p in payments:
+        if p["sheet"] == "Packages":
+            package = find(data["Packages"], p["id"])
+            payer = find(data["Clients"], package["client_id"])["name"]
+            link = f"/lessons/client/{package['client_id']}"
+        else:
+            enrollment = find(data["Enrollments"], find(data["ClassPayments"], p["id"])["enrollment_id"])
+            payer = enrollment["child"]
+            link = f"/classes/child/{enrollment['id']}"
+        rows.append({**p, "payer": payer, "link": link})
+    return rows
 
 
 @app.route("/language/<lang>")

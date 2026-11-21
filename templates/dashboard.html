@@ -1,4 +1,53 @@
 {% extends "base.html" %}
 {% block content %}
   <h1>{{ t("dashboard") }}</h1>
+
+  <section class="panel">
+    <h2>{{ t("threshold_title") }} {{ month_value[:4] }}</h2>
+    <div class="gauge"><div class="fill {{ threshold.level }}" style="width: {{ [threshold.percent, 100]|min }}%"></div></div>
+    <p class="gauge-text"><strong>{{ money(threshold.received) }}</strong> / {{ money(threshold.limit) }} · {{ threshold.percent }}%
+      {% if not include_cash %}<span class="hint-inline">({{ t("without_cash") }})</span>{% endif %}</p>
+    <div class="cards">
+      <div class="card"><span>{{ t("room_left") }}</span><strong>{{ money(threshold.room_left) }}</strong></div>
+      <div class="card"><span>{{ t("safe_monthly") }}</span><strong>{{ money(threshold.safe_monthly) }}</strong>
+        <small>{{ threshold.months_left }} {{ t("months_left") }}</small></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>{{ month(month_value) }}</h2>
+    <div class="cards">
+      <div class="card"><span>{{ t("earned") }}</span><strong>{{ money(earned.total) }}</strong>
+        <small>{{ t("lessons") }} {{ money(earned.private) }} · {{ t("classes") }} {{ money(earned.classes) }}</small></div>
+      <div class="card"><span>{{ t("received") }}</span><strong>{{ money(received.total) }}</strong>
+        <small>{{ t("of_which_cash") }} {{ money(cash) }}</small></div>
+      <div class="card"><span>{{ t("salary") }}</span><strong>{{ money(salary_net) }}</strong>
+        {% if salary_missing %}<small><a href="/salary">{{ t("add_salary") }}</a></small>{% endif %}</div>
+      <div class="card"><span>{{ t("total_in") }}</span><strong>{{ money(total) }}</strong></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="cards">
+      <div class="card"><span>{{ t("prepaid") }}</span><strong>{{ money(prepaid) }}</strong><small>{{ t("prepaid_hint") }}</small></div>
+      <div class="card"><span>{{ t("owed") }}</span><strong class="{% if owed %}warning{% endif %}">{{ money(owed) }}</strong>
+        {% if owed %}<small><a href="/classes?owing=1">{{ t("show_owing") }}</a></small>{% endif %}</div>
+    </div>
+  </section>
+
+  {% if pending_count or out_of_lessons %}
+    <section class="panel attention">
+      {% if pending_count %}<p><a href="/receipts">{{ pending_count }} {{ t("payments_waiting_receipt") }}</a></p>{% endif %}
+      {% for c in out_of_lessons %}
+        <p><a href="/lessons/client/{{ c.id }}">{{ c.name }}</a> — {{ t("no_lessons_left") }}</p>
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  <section class="quick">
+    <a class="button" href="/lessons/month">{{ t("log_lessons") }}</a>
+    <a class="button" href="/classes">{{ t("add_payment") }}</a>
+    <a class="button" href="/lessons">{{ t("add_package") }}</a>
+    <a class="button" href="/salary">{{ t("add_salary") }}</a>
+  </section>
 {% endblock %}
