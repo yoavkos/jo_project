@@ -6,8 +6,9 @@ from flask import Blueprint, render_template, request
 import calc
 import forms
 import storage
-from common import METHODS, describe_payments, find, this_month
+from common import METHODS, describe_payments, find, setting, this_month
 from forms import FormError
+from i18n import format_month
 
 bp = Blueprint("summaries", __name__, url_prefix="/summary")
 
@@ -64,6 +65,25 @@ def cash():
         per_month[p["date"][:7]] = round(per_month.get(p["date"][:7], 0) + p["amount"], 2)
     return render_template("summary_cash.html", year_value=year_value, payments=describe_payments(data, payments),
                            per_month=sorted(per_month.items()), total=round(sum(per_month.values()), 2))
+
+
+@bp.route("/charts")
+def charts():
+    """Stability chart (earned vs received per month) and threshold chart (running total vs limit)."""
+    year_value = year_arg()
+    data = storage.read_all()
+    months = [f"{year_value}-{number:02}" for number in range(1, 13)]
+    earned = [calc.earned(data, m) for m in months]
+    worked = [e["total"] for e in earned if e["total"]]
+    limit = setting(data, "threshold", calc.THRESHOLD)
+    include_cash = bool(setting(data, "include_cash", False))
+    return render_template(
+        "summary_charts.html", year_value=year_value,
+        labels=[format_month(setting(data, "language", "en"), m) for m in months],
+        private=[e["private"] for e in earned], classes=[e["classes"] for e in earned],
+        received=[calc.received(data, m)["total"] for m in months],
+        average=round(sum(worked) / len(worked), 2) if worked else 0,
+        cumulative=calc.cumulative_received(data, year_value, include_cash), limit=limit, include_cash=include_cash)
 
 
 def year_arg():

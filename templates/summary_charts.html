@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+  {% with tab = "charts" %}{% include "summary_tabs.html" %}{% endwith %}
+  <p class="month-nav">
+    <a href="?year={{ year_value|int - 1 }}">←</a>
+    <strong>{{ year_value }}</strong>
+    <a href="?year={{ year_value|int + 1 }}">→</a>
+  </p>
+
+  <section class="panel">
+    <h2>{{ t("stability_chart") }}</h2>
+    <p class="hint-inline">{{ t("stability_hint") }}</p>
+    <div class="chart"><canvas id="stability"></canvas></div>
+  </section>
+
+  <section class="panel">
+    <h2>{{ t("threshold_chart") }}</h2>
+    <p class="hint-inline">{{ t("threshold_hint") }}{% if not include_cash %} ({{ t("without_cash") }}){% endif %}</p>
+    <div class="chart"><canvas id="threshold"></canvas></div>
+  </section>
+
+  <script src="{{ url_for('static', filename='chart.umd.min.js') }}"></script>
+  <script>
+    const labels = {{ labels|tojson }};
+    const private = {{ private|tojson }};
+    const classes = {{ classes|tojson }};
+    const shekels = value => "₪" + Number(value).toLocaleString("{{ 'fr-FR' if lang == 'fr' else 'en-US' }}");
+    const axis = { ticks: { callback: shekels }, beginAtZero: true };
+    const tooltip = { callbacks: { label: c => `${c.dataset.label}: ${shekels(c.parsed.y)}` } };
+
+    new Chart(document.getElementById("stability"), {
+      data: {
+        labels,
+        datasets: [
+          // The two bars overlap (grouped: false): the back bar is lessons + classes, the front bar is lessons,
+          // so the purple part on top is the classes. Tooltips show each part's own amount.
+          { type: "bar", label: {{ t("lessons")|tojson }}, data: private, parts: private, backgroundColor: "#60a5fa",
+            grouped: false, order: 3 },
+          { type: "bar", label: {{ t("classes")|tojson }}, data: private.map((p, i) => p + classes[i]), parts: classes,
+            backgroundColor: "#a78bfa", grouped: false, order: 4 },
+          { type: "line", label: {{ t("received")|tojson }}, data: {{ received|tojson }}, parts: {{ received|tojson }},
+            borderColor: "#f59e0b", backgroundColor: "#f59e0b", tension: 0.2, order: 1 },
+          { type: "line", label: {{ t("average_earned")|tojson }}, data: Array(12).fill({{ average|tojson }}),
+            parts: Array(12).fill({{ average|tojson }}), borderColor: "#6b7280", borderDash: [6, 6], pointRadius: 0, order: 2 },
+        ],
+      },
+      options: {
+        maintainAspectRatio: false,
+        scales: { y: axis },
+        plugins: { tooltip: { callbacks: { label: c => `${c.dataset.label}: ${shekels(c.dataset.parts[c.dataIndex])}` } } },
+      },
+    });
+
+    new Chart(document.getElementById("threshold"), {
+      type: "line",
+      data: {
+        labels,
+        datasets: [
+          { label: {{ t("received_so_far")|tojson }}, data: {{ cumulative|tojson }}, borderColor: "#2563eb",
+            backgroundColor: "rgba(37, 99, 235, 0.12)", fill: true, tension: 0.2 },
+          { label: {{ t("threshold_title")|tojson }}, data: Array(12).fill({{ limit|tojson }}),
+            borderColor: "#ef4444", borderDash: [8, 4], pointRadius: 0 },
+        ],
+      },
+      options: { maintainAspectRatio: false, scales: { y: axis }, plugins: { tooltip } },
+    });
+  </script>
+{% endblock %}

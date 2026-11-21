@@ -60,4 +60,5 @@ tr.sum td { font-weight: 700; border-top: 2px solid #ddd; }
 tr.muted td { color: #666; }
 td.up { color: #15803d; }
 td.down { color: #b91c1c; }
+.chart { position: relative; height: 320px; }
 .notice { background: #fff7e6; border: 1px solid #f5c26b; padding: 12px 16px; margin-bottom: 16px; }

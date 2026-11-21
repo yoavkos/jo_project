@@ -181,6 +181,13 @@ def test_month_and_year_totals(group):
     assert totals == {"earned": 800, "received": 1000, "cash": 400, "salary": 9000, "total": 10000}
 
 
+def test_cumulative_received(group):
+    """Running total over the year: 600 from September; the cash 400 only when cash is included."""
+    points = calc.cumulative_received(group, "2026")
+    assert points[:8] == [0] * 8 and points[8:] == [600, 600, 600, 600]
+    assert calc.cumulative_received(group, "2026", include_cash=True)[10:] == [1000, 1000]
+
+
 # --- Threshold ----------------------------------------------------------------
 
 def test_threshold_leaves_out_cash_by_default(group, dana):

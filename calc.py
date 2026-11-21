@@ -228,6 +228,15 @@ def year_totals(data, year):
     return rows, {key: round(sum(row[key] for row in rows), 2) for key in keys}
 
 
+def cumulative_received(data, year, include_cash=False):
+    """Money received from January up to each month of the year (the threshold line)."""
+    running, points = 0, []
+    for number in range(1, 13):
+        running += received(data, f"{year}-{number:02}", include_cash)["total"]
+        points.append(round(running, 2))
+    return points
+
+
 def _split(private, classes):
     """Round the two parts and add their total."""
     private, classes = round(private, 2), round(classes, 2)
