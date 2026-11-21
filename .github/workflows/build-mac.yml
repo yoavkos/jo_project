@@ -1,0 +1,42 @@
+# Builds "Income Tracker.app" on a GitHub Mac (Apple Silicon, like her M2).
+# Run by hand from the Actions tab, or push a tag like v0.1 to also publish a Release.
+name: Build Mac app
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install libraries
+        run: pip install -r requirements.txt
+
+      - name: Build the app
+        run: pyinstaller --noconfirm income_tracker.spec
+
+      - name: Zip the app
+        run: ditto -c -k --keepParent "dist/Income Tracker.app" Income-Tracker-mac.zip
+
+      - name: Keep the zip on this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: Income-Tracker-mac
+          path: Income-Tracker-mac.zip
+
+      - name: Publish a Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" Income-Tracker-mac.zip --title "Income Tracker $GITHUB_REF_NAME"
