@@ -186,6 +186,48 @@ def owed(data):
     return round(sum(balance(data, e) for e in data["Enrollments"]), 2)
 
 
+def group_month(data, group_id, month):
+    """One group's month: children in class, value earned, and money received from its parents."""
+    children = [e for e in data["Enrollments"] if e["group_id"] == group_id and month in class_months(data, e)]
+    ids = {e["id"] for e in data["Enrollments"] if e["group_id"] == group_id}
+    return {
+        "children": len(children),
+        "earned": round(sum(e["price"] / len(class_months(data, e)) for e in children), 2),
+        "received": round(sum(p["amount"] for p in data["ClassPayments"]
+                              if p["enrollment_id"] in ids and p["date"][:7] == month), 2),
+    }
+
+
+def received_by_method(data, month):
+    """Money received in a month per payment method: {'bit': 600, ...}."""
+    totals = {}
+    for payment in business_payments(data):
+        if payment["date"][:7] == month:
+            totals[payment["method"]] = round(totals.get(payment["method"], 0) + payment["amount"], 2)
+    return totals
+
+
+def month_totals(data, month):
+    """A month in one row: business earned and received, cash part, salary, and everything received."""
+    received_all = received(data, month)["total"]
+    salary = sum(row["net"] for row in data["Salary"] if row["month"] == month)
+    return {
+        "month": month,
+        "earned": earned(data, month)["total"],
+        "received": received_all,
+        "cash": round(received_all - received(data, month, include_cash=False)["total"], 2),
+        "salary": salary,
+        "total": round(received_all + salary, 2),
+    }
+
+
+def year_totals(data, year):
+    """Twelve month rows of a year and their sum."""
+    rows = [month_totals(data, f"{year}-{number:02}") for number in range(1, 13)]
+    keys = ("earned", "received", "cash", "salary", "total")
+    return rows, {key: round(sum(row[key] for row in rows), 2) for key in keys}
+
+
 def _split(private, classes):
     """Round the two parts and add their total."""
     private, classes = round(private, 2), round(classes, 2)

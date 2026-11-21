@@ -6,7 +6,7 @@ import calc
 
 def empty():
     """Return data with every sheet calc reads, all empty."""
-    return {sheet: [] for sheet in ("Packages", "Lessons", "Semesters", "Groups", "Enrollments", "ClassPayments")}
+    return {sheet: [] for sheet in ("Packages", "Lessons", "Semesters", "Groups", "Enrollments", "ClassPayments", "Salary")}
 
 
 @pytest.fixture
@@ -155,6 +155,30 @@ def test_business_payments_link_back_to_their_rows(group, dana):
     payments = calc.business_payments(data)
     assert [(p["sheet"], p["id"], p["amount"], p["source"]) for p in payments] == [
         ("Packages", 1, 1500, "private"), ("ClassPayments", 1, 600, "classes"), ("ClassPayments", 2, 400, "classes")]
+
+
+def test_group_month(group):
+    """In November the group has 1 child, earns ₪200 and received the ₪400 cash payment."""
+    assert calc.group_month(group, 1, "2026-11") == {"children": 1, "earned": 200, "received": 400}
+    assert calc.group_month(group, 1, "2027-03") == {"children": 0, "earned": 0, "received": 0}
+
+
+def test_received_by_method(group, dana):
+    """Each method adds up its own payments in the month."""
+    dana["Packages"][0]["date"] = "2026-09-20"
+    data = {**group, "Packages": dana["Packages"]}
+    assert calc.received_by_method(data, "2026-09") == {"bit": 2100}
+    assert calc.received_by_method(data, "2026-11") == {"cash": 400}
+
+
+def test_month_and_year_totals(group):
+    """November: earned 200, received 400 all cash, plus salary; the year adds up its months."""
+    group["Salary"] = [{"id": 1, "month": "2026-11", "net": 9000}]
+    assert calc.month_totals(group, "2026-11") == {"month": "2026-11", "earned": 200, "received": 400,
+                                                   "cash": 400, "salary": 9000, "total": 9400}
+    rows, totals = calc.year_totals(group, "2026")
+    assert len(rows) == 12
+    assert totals == {"earned": 800, "received": 1000, "cash": 400, "salary": 9000, "total": 10000}
 
 
 # --- Threshold ----------------------------------------------------------------

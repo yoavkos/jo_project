@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+  {% with tab = "month" %}{% include "summary_tabs.html" %}{% endwith %}
+  <p class="month-nav">
+    <a href="?month={{ previous }}">←</a>
+    <strong>{{ month(month_value) }}</strong>
+    <a href="?month={{ next }}">→</a>
+  </p>
+
+  <div class="cards">
+    <div class="card"><span>{{ t("earned") }}</span><strong>{{ money(totals.earned) }}</strong></div>
+    <div class="card"><span>{{ t("received") }}</span><strong>{{ money(totals.received) }}</strong>
+      <small>{{ t("of_which_cash") }} {{ money(totals.cash) }}</small></div>
+    <div class="card"><span>{{ t("salary") }}</span><strong>{{ money(totals.salary) }}</strong></div>
+    <div class="card"><span>{{ t("total_in") }}</span><strong>{{ money(totals.total) }}</strong></div>
+  </div>
+
+  <h2>{{ t("lessons") }}</h2>
+  {% if private %}
+    <table>
+      <tr><th>{{ t("name") }}</th><th class="number">{{ t("lesson_count") }}</th><th class="number">{{ t("earned") }}</th><th class="number">{{ t("left_after") }}</th></tr>
+      {% for row in private %}
+        <tr>
+          <td><a href="/lessons/client/{{ row.client.id }}">{{ row.client.name }}</a></td>
+          <td class="number">{{ row.count }}{% if row.unpaid %} <span class="warning">({{ row.unpaid }} {{ t("without_package") }})</span>{% endif %}</td>
+          <td class="number">{{ money(row.amount) }}</td>
+          <td class="number">{{ row.left }}</td>
+        </tr>
+      {% endfor %}
+      <tr class="sum"><td>{{ t("total") }}</td><td></td><td class="number">{{ money(earned.private) }}</td><td></td></tr>
+    </table>
+    <p class="hint-inline">{{ t("received") }}: {{ money(received.private) }}</p>
+  {% else %}<p>{{ t("no_rows") }}</p>{% endif %}
+
+  <h2>{{ t("classes") }}</h2>
+  {% if groups %}
+    <table>
+      <tr><th>{{ t("school") }}</th><th>{{ t("group_name") }}</th><th class="number">{{ t("children") }}</th>
+          <th class="number">{{ t("earned") }}</th><th class="number">{{ t("received") }}</th></tr>
+      {% for row in groups %}
+        <tr>
+          <td>{{ row.school.name }}</td>
+          <td><a href="/classes/group/{{ row.group.id }}">{{ row.group.name }}</a></td>
+          <td class="number">{{ row.children }}</td>
+          <td class="number">{{ money(row.earned) }}</td>
+          <td class="number">{{ money(row.received) }}</td>
+        </tr>
+      {% endfor %}
+      <tr class="sum"><td>{{ t("total") }}</td><td></td><td></td><td class="number">{{ money(earned.classes) }}</td><td class="number">{{ money(received.classes) }}</td></tr>
+    </table>
+  {% else %}<p>{{ t("no_rows") }}</p>{% endif %}
+
+  <h2>{{ t("received_by_method") }}</h2>
+  {% if by_method %}
+    <table>
+      {% for method, amount in by_method %}
+        <tr><td>{{ t("method_" + method) }}</td><td class="number">{{ money(amount) }}</td></tr>
+      {% endfor %}
+      <tr class="sum"><td>{{ t("total") }}</td><td class="number">{{ money(totals.received) }}</td></tr>
+    </table>
+  {% else %}<p>{{ t("no_rows") }}</p>{% endif %}
+{% endblock %}

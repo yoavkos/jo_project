@@ -53,4 +53,11 @@ form.inline { margin: 0; }
 .hint-inline { color: #666; font-size: 14px; }
 .quick { display: flex; gap: 12px; flex-wrap: wrap; }
 .inline-form { display: flex; gap: 8px; margin: 0; }
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.tabs a { padding: 6px 14px; border-radius: 6px; }
+.tabs a.current { background: #2563eb; color: #fff; }
+tr.sum td { font-weight: 700; border-top: 2px solid #ddd; }
+tr.muted td { color: #666; }
+td.up { color: #15803d; }
+td.down { color: #b91c1c; }
 .notice { background: #fff7e6; border: 1px solid #f5c26b; padding: 12px 16px; margin-bottom: 16px; }

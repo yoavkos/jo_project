@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+  {% with tab = "year" %}{% include "summary_tabs.html" %}{% endwith %}
+  <p class="month-nav">
+    <a href="?year={{ year_value|int - 1 }}">←</a>
+    <strong>{{ year_value }}</strong>
+    <a href="?year={{ year_value|int + 1 }}">→</a>
+  </p>
+
+  {% set keys = ["earned", "received", "cash", "salary", "total"] %}
+  <table>
+    <tr><th>{{ t("month") }}</th><th class="number">{{ t("earned") }}</th><th class="number">{{ t("received") }}</th>
+        <th class="number">{{ t("of_which_cash") }}</th><th class="number">{{ t("salary") }}</th><th class="number">{{ t("total_in") }}</th></tr>
+    {% for row in rows %}
+      <tr>
+        <td><a href="/summary/month?month={{ row.month }}">{{ month(row.month) }}</a></td>
+        {% for key in keys %}<td class="number">{{ money(row[key]) }}</td>{% endfor %}
+      </tr>
+    {% endfor %}
+    <tr class="sum"><td>{{ year_value }}</td>{% for key in keys %}<td class="number">{{ money(totals[key]) }}</td>{% endfor %}</tr>
+    <tr class="muted"><td>{{ year_value|int - 1 }}</td>{% for key in keys %}<td class="number">{{ money(last_year[key]) }}</td>{% endfor %}</tr>
+    <tr class="muted"><td>{{ t("change") }}</td>
+      {% for key in keys %}
+        <td class="number {% if change[key].diff > 0 %}up{% elif change[key].diff < 0 %}down{% endif %}">
+          {{ "+" if change[key].diff > 0 }}{{ money(change[key].diff) }}{% if change[key].percent is not none %} ({{ "+" if change[key].percent > 0 }}{{ change[key].percent }}%){% endif %}
+        </td>
+      {% endfor %}
+    </tr>
+  </table>
+{% endblock %}

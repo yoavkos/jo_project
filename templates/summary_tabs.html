@@ -1,0 +1,5 @@
+<nav class="tabs">
+  <a href="/summary/month" {% if tab == "month" %}class="current"{% endif %}>{{ t("monthly_summary") }}</a>
+  <a href="/summary/year" {% if tab == "year" %}class="current"{% endif %}>{{ t("yearly_summary") }}</a>
+  <a href="/summary/cash" {% if tab == "cash" %}class="current"{% endif %}>{{ t("cash_table") }}</a>
+</nav>

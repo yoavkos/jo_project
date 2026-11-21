@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+  {% with tab = "cash" %}{% include "summary_tabs.html" %}{% endwith %}
+  <p class="month-nav">
+    <a href="?year={{ year_value|int - 1 }}">←</a>
+    <strong>{{ year_value }}</strong>
+    <a href="?year={{ year_value|int + 1 }}">→</a>
+  </p>
+
+  <div class="cards">
+    <div class="card"><span>{{ t("cash_year_total") }}</span><strong>{{ money(total) }}</strong></div>
+  </div>
+
+  {% if payments %}
+    <h2>{{ t("per_month") }}</h2>
+    <table>
+      {% for m, amount in per_month %}
+        <tr><td><a href="/summary/month?month={{ m }}">{{ month(m) }}</a></td><td class="number">{{ money(amount) }}</td></tr>
+      {% endfor %}
+    </table>
+
+    <h2>{{ t("payments") }}</h2>
+    <table>
+      <tr><th>{{ t("date") }}</th><th>{{ t("payer") }}</th><th>{{ t("source") }}</th><th class="number">{{ t("amount") }}</th><th>{{ t("receipt") }}</th></tr>
+      {% for p in payments %}
+        <tr>
+          <td>{{ p.date }}</td>
+          <td><a href="{{ p.link }}">{{ p.payer }}</a></td>
+          <td>{{ t("lessons") if p.source == "private" else t("classes") }}</td>
+          <td class="number">{{ money(p.amount) }}</td>
+          <td>{{ t("receipt_" + p.receipt) }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}<p>{{ t("no_rows") }}</p>{% endif %}
+{% endblock %}

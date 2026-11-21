@@ -5,12 +5,14 @@ import calc
 import classes
 import forms
 import storage
-from common import METHODS, RECEIPTS, find, payment_defaults, setting, this_month
+import summaries
+from common import METHODS, RECEIPTS, describe_payments, find, payment_defaults, setting, this_month
 from forms import FormError
 from i18n import format_money, format_month, translate
 
 app = Flask(__name__)
 app.register_blueprint(classes.bp)
+app.register_blueprint(summaries.bp)
 
 
 def language():
@@ -77,22 +79,6 @@ def receipt_issued(sheet, row_id):
     find(storage.read(sheet), row_id)
     storage.update(sheet, row_id, {"receipt": "issued", "receipt_no": forms.text(request.form, "receipt_no")})
     return redirect("/receipts")
-
-
-def describe_payments(data, payments):
-    """Add who paid and a link to where each payment is kept."""
-    rows = []
-    for p in payments:
-        if p["sheet"] == "Packages":
-            package = find(data["Packages"], p["id"])
-            payer = find(data["Clients"], package["client_id"])["name"]
-            link = f"/lessons/client/{package['client_id']}"
-        else:
-            enrollment = find(data["Enrollments"], find(data["ClassPayments"], p["id"])["enrollment_id"])
-            payer = enrollment["child"]
-            link = f"/classes/child/{enrollment['id']}"
-        rows.append({**p, "payer": payer, "link": link})
-    return rows
 
 
 @app.route("/language/<lang>")
