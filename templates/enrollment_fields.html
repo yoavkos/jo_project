@@ -1,0 +1,10 @@
+<label>{{ t("child") }} <input type="text" name="child" value="{{ values.get('child') or '' }}" required></label>
+<label>{{ t("parent") }} <input type="text" name="parent" value="{{ values.get('parent') or '' }}"></label>
+<label>{{ t("phone") }} <input type="tel" name="phone" value="{{ values.get('phone') or '' }}"></label>
+<label>{{ t("start_month") }}
+  <select name="start">
+    {% for m in months %}<option value="{{ m }}" {% if values.get('start') == m %}selected{% endif %}>{{ month(m) }}</option>{% endfor %}
+  </select>
+</label>
+<label>{{ t("price") }} ₪ <input type="number" name="price" value="{{ values.get('price') or '' }}" min="0.01" step="0.01" placeholder="{{ t('automatic') }}"></label>
+<label>{{ t("note") }} <input type="text" name="note" value="{{ values.get('note') or '' }}"></label>

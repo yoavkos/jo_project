@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  {% if semesters %}<p><a href="/classes">← {{ t("classes") }}</a></p>{% endif %}
+  <h1>{{ t("new_semester") }}</h1>
+  {% if error %}<p class="error">{{ t(error) }}</p>{% endif %}
+  <form method="post" class="row-form">
+    {% include "semester_fields.html" %}
+    {% if semesters %}
+      <label>{{ t("copy_groups_from") }}
+        <select name="copy_from">
+          <option value="">—</option>
+          {% for s in semesters %}<option value="{{ s.id }}" {% if form.get('copy_from') == s.id|string %}selected{% endif %}>{{ s.name }}</option>{% endfor %}
+        </select>
+      </label>
+    {% else %}
+      <input type="hidden" name="copy_from" value="">
+    {% endif %}
+    <button>{{ t("add") }}</button>
+  </form>
+{% endblock %}

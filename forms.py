@@ -40,6 +40,14 @@ def date(form, name="date"):
     return value
 
 
+def time(form, name="time"):
+    """Return an 'HH:MM' time."""
+    value = form.get(name, "")
+    if not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", value):
+        raise FormError("error_time")
+    return value
+
+
 def amount(form, name):
     """Return a positive shekel amount (whole numbers as int, otherwise 2 decimals)."""
     try:

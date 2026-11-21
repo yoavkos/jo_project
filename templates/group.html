@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+  <p><a href="/classes/semester/{{ semester.id }}">← {{ semester.name }}</a></p>
+  <h1>{{ school.name }} — {{ group.name }}</h1>
+  <p>{{ t("day_" + group.day) }} {{ group.time }} · {{ group.hours }} {{ t("hours_short") }} · {{ group.lessons }} {{ t("lessons_short") }} · {{ money(group.price) }}</p>
+  {% if error %}<p class="error">{{ t(error) }}</p>{% endif %}
+
+  <h2>{{ t("children") }}</h2>
+  {% if children %}{% include "children_table.html" %}{% else %}<p>{{ t("no_rows") }}</p>{% endif %}
+
+  <h2>{{ t("add_child") }}</h2>
+  <form method="post" class="row-form">
+    <input type="hidden" name="action" value="child">
+    {% with values = form %}{% include "enrollment_fields.html" %}{% endwith %}
+    <button>{{ t("add_child") }}</button>
+  </form>
+  <p class="hint">{{ t("price_hint") }}</p>
+
+  <h2>{{ t("details") }}</h2>
+  <form method="post" class="row-form">
+    <input type="hidden" name="action" value="group">
+    {% with values = group_values %}{% include "group_fields.html" %}{% endwith %}
+    <button>{{ t("save") }}</button>
+  </form>
+  {% if not children %}
+    <form method="post" action="/classes/group/{{ group.id }}/delete" onsubmit='return confirm({{ t("confirm_delete")|tojson }})'>
+      <button class="link">{{ t("delete_group") }}</button>
+    </form>
+  {% endif %}
+{% endblock %}

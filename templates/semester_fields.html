@@ -1,0 +1,3 @@
+<label>{{ t("name") }} <input type="text" name="name" value="{{ form.get('name') or '' }}" placeholder="Sep 2026 – Jan 2027" required></label>
+<label>{{ t("first_month") }} <input type="month" name="start" value="{{ form.get('start') or '' }}" required></label>
+<label>{{ t("last_month") }} <input type="month" name="end" value="{{ form.get('end') or '' }}" required></label>

@@ -1,32 +1,21 @@
 """Flask app: the pages of Income Tracker."""
-from datetime import date
-
-from flask import Flask, abort, redirect, render_template, request
+from flask import Flask, redirect, render_template, request
 
 import calc
+import classes
 import forms
 import storage
+from common import METHODS, RECEIPTS, find, payment_defaults, this_month
 from forms import FormError
 from i18n import format_money, format_month, translate
 
 app = Flask(__name__)
-METHODS = ["bit", "paybox", "transfer", "cheque", "cash"]
-RECEIPTS = ["pending", "issued", "none"]
+app.register_blueprint(classes.bp)
 
 
 def language():
     """Return the chosen UI language, saved in the Settings sheet."""
     return storage.get_setting("language", "en")
-
-
-def this_month():
-    """Return the current month as 'YYYY-MM'."""
-    return date.today().strftime("%Y-%m")
-
-
-def find(rows, row_id):
-    """Return the row with this id, or stop with 'not found'."""
-    return next((row for row in rows if row["id"] == row_id), None) or abort(404)
 
 
 @app.context_processor
@@ -40,6 +29,7 @@ def add_helpers():
         "lang": lang,
         "methods": METHODS,
         "receipts": RECEIPTS,
+        "days": classes.DAYS,
     }
 
 
@@ -202,7 +192,7 @@ def client_page(client_id):
                 for p in sorted(data["Packages"], key=lambda p: p["date"]) if p["client_id"] == client_id]
     months = sorted({row["month"] for row in data["Lessons"] if row["client_id"] == client_id}, reverse=True)
     history = [{"month": m, **calc.client_month(data, client_id, m)} for m in months]
-    form = request.form if error else {"date": date.today().isoformat(), "receipt": "pending"}
+    form = request.form if error else payment_defaults()
     return render_template("client.html", client=client, packages=packages, history=history,
                            left=calc.lessons_left(data, client_id), error=error, form=form)
 

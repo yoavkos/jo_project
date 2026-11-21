@@ -1,0 +1,13 @@
+<label>{{ t("school") }} <input type="text" name="school" list="school-names" value="{{ values.get('school') or '' }}" required></label>
+<datalist id="school-names">{% for name in school_names %}<option value="{{ name }}">{% endfor %}</datalist>
+<label>{{ t("group_name") }} <input type="text" name="name" value="{{ values.get('name') or '' }}" required></label>
+<label>{{ t("day") }}
+  <select name="day" required>
+    <option value=""></option>
+    {% for d in days %}<option value="{{ d }}" {% if values.get('day') == d %}selected{% endif %}>{{ t("day_" + d) }}</option>{% endfor %}
+  </select>
+</label>
+<label>{{ t("time") }} <input type="time" name="time" value="{{ values.get('time') or '' }}" required></label>
+<label>{{ t("hours_per_week") }} <input class="small" type="number" name="hours" value="{{ values.get('hours') or '' }}" min="0.25" step="0.25" required></label>
+<label>{{ t("lessons_in_semester") }} <input class="small" type="number" name="lessons" value="{{ values.get('lessons') or '' }}" min="1" step="1" required></label>
+<label>{{ t("price_per_child") }} ₪ <input type="number" name="price" value="{{ values.get('price') or '' }}" min="0.01" step="0.01" required></label>
