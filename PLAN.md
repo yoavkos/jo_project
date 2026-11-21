@@ -1,7 +1,7 @@
 # Income Tracker — Implementation Plan
 
 Based on [SPEC.md](SPEC.md) v0.3. Developed on Windows (Python 3.12), runs on her MacBook
-(Apple M2 → the build targets Apple Silicon / arm64, on GitHub's `macos-14` machines).
+(Apple M2 → the build targets Apple Silicon / arm64, on GitHub's `macos-latest` machines, which are Apple Silicon).
 
 ## 1. Project structure
 ```
