@@ -237,6 +237,28 @@ def cumulative_received(data, year, include_cash=False):
     return points
 
 
+def period_months(kind, year, number=1):
+    """Months of a period: ('month', 2026, 11), ('quarter', 2026, 4) or ('year', 2026)."""
+    if kind == "month":
+        first, length = number, 1
+    elif kind == "quarter":
+        first, length = (number - 1) * 3 + 1, 3
+    else:
+        first, length = 1, 12
+    return [f"{year}-{m:02}" for m in range(first, first + length)]
+
+
+def receipt_table(payments, methods, receipts):
+    """Totals per payment method (rows) and receipt status (columns), with row, column and grand totals."""
+    cells = {(m, r): 0 for m in methods for r in receipts}
+    for p in payments:
+        cells[(p["method"], p["receipt"])] += p["amount"]
+    rows = [{"method": m, "cells": [round(cells[(m, r)], 2) for r in receipts],
+             "total": round(sum(cells[(m, r)] for r in receipts), 2)} for m in methods]
+    columns = [round(sum(cells[(m, r)] for m in methods), 2) for r in receipts]
+    return {"rows": rows, "columns": columns, "total": round(sum(columns), 2)}
+
+
 def _split(private, classes):
     """Round the two parts and add their total."""
     private, classes = round(private, 2), round(classes, 2)

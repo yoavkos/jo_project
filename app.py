@@ -4,6 +4,7 @@ from flask import Flask, abort, redirect, render_template, request
 import calc
 import classes
 import forms
+import report
 import storage
 import summaries
 from common import METHODS, RECEIPTS, describe_payments, find, payment_defaults, setting, this_month
@@ -13,6 +14,7 @@ from i18n import format_money, format_month, translate
 app = Flask(__name__)
 app.register_blueprint(classes.bp)
 app.register_blueprint(summaries.bp)
+app.register_blueprint(report.bp)
 
 
 def language():

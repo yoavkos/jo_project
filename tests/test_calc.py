@@ -188,6 +188,23 @@ def test_cumulative_received(group):
     assert calc.cumulative_received(group, "2026", include_cash=True)[10:] == [1000, 1000]
 
 
+def test_period_months():
+    """A month, a quarter and a year give 1, 3 and 12 months."""
+    assert calc.period_months("month", 2026, 11) == ["2026-11"]
+    assert calc.period_months("quarter", 2026, 4) == ["2026-10", "2026-11", "2026-12"]
+    assert len(calc.period_months("year", 2026)) == 12
+
+
+def test_receipt_table(group, dana):
+    """Bit 1,500 pending + 600 issued; cash 400 without receipt; totals add up both ways."""
+    data = {**group, "Packages": dana["Packages"]}
+    table = calc.receipt_table(calc.business_payments(data), ["bit", "cash"], ["pending", "issued", "none"])
+    assert table["rows"] == [{"method": "bit", "cells": [1500, 600, 0], "total": 2100},
+                             {"method": "cash", "cells": [0, 0, 400], "total": 400}]
+    assert table["columns"] == [1500, 600, 400]
+    assert table["total"] == 2500
+
+
 # --- Threshold ----------------------------------------------------------------
 
 def test_threshold_leaves_out_cash_by_default(group, dana):
