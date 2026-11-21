@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>{{ t("salary") }} — {{ month(row.month) }}</h1>
+  {% if error %}<p class="error">{{ t(error) }}</p>{% endif %}
+  <form method="post" class="row-form">
+    {% include "salary_fields.html" %}
+    <button>{{ t("save") }}</button>
+    <a href="/salary">{{ t("cancel") }}</a>
+  </form>
+{% endblock %}

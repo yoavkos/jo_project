@@ -1,6 +1,22 @@
 {
   "app_name": "Suivi des revenus",
   "dashboard": "Tableau de bord",
+  "salary": "Salaire",
+  "month": "Mois",
+  "net": "Net",
+  "note": "Note",
+  "add": "Ajouter",
+  "save": "Enregistrer",
+  "edit": "Modifier",
+  "delete": "Supprimer",
+  "cancel": "Annuler",
   "back": "Retour",
+  "replace": "Remplacer",
+  "replace_question": "Il existe déjà un salaire pour",
+  "confirm_delete": "Supprimer cette ligne ?",
+  "no_rows": "Rien pour l'instant.",
+  "error_month": "Veuillez choisir un mois.",
+  "error_amount": "Veuillez saisir un montant supérieur à 0.",
+  "error_month_taken": "Il existe déjà un salaire pour ce mois.",
   "file_open": "income.xlsx est ouvert dans Excel. Fermez-le puis réessayez — rien n'a été enregistré."
 }
