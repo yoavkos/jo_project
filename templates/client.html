@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+  <p><a href="/lessons">← {{ t("lessons") }}</a></p>
+  <h1>{{ client.name }}</h1>
+  <p class="big">{{ t("lessons_left") }}: <strong>{{ left }}</strong>
+    {% if left <= 0 %}<span class="warning">{{ t("no_lessons_left") }}</span>{% endif %}</p>
+  {% if error %}<p class="error">{{ t(error) }}</p>{% endif %}
+
+  <h2>{{ t("packages") }}</h2>
+  <form method="post" class="row-form">
+    <input type="hidden" name="action" value="package">
+    {% include "package_fields.html" %}
+    <button>{{ t("add_package") }}</button>
+  </form>
+  {% if packages %}
+    <table>
+      <tr><th>{{ t("date") }}</th><th class="number">{{ t("lesson_count") }}</th><th class="number">{{ t("price_per_lesson") }}</th>
+          <th class="number">{{ t("total") }}</th><th>{{ t("method") }}</th><th>{{ t("receipt") }}</th>
+          <th class="number">{{ t("used") }}</th><th class="number">{{ t("left") }}</th><th></th></tr>
+      {% for p in packages %}
+        <tr>
+          <td>{{ p.date }}</td>
+          <td class="number">{{ p.lessons }}</td>
+          <td class="number">{{ money(p.price) }}</td>
+          <td class="number">{{ money(p.lessons * p.price) }}</td>
+          <td>{{ t("method_" + p.method) }}</td>
+          <td>{{ t("receipt_" + p.receipt) }}{% if p.receipt_no %} #{{ p.receipt_no }}{% endif %}</td>
+          <td class="number">{{ p.used }}</td>
+          <td class="number">{{ p.left }}</td>
+          <td class="actions">
+            <a href="/lessons/package/{{ p.id }}">{{ t("edit") }}</a>
+            <form method="post" action="/lessons/package/{{ p.id }}/delete" onsubmit='return confirm({{ t("confirm_delete")|tojson }})'>
+              <button class="link">{{ t("delete") }}</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>{{ t("no_rows") }}</p>
+  {% endif %}
+
+  <h2>{{ t("history") }}</h2>
+  {% if history %}
+    <table>
+      <tr><th>{{ t("month") }}</th><th class="number">{{ t("lesson_count") }}</th><th class="number">{{ t("amount") }}</th><th class="number">{{ t("left_after") }}</th></tr>
+      {% for h in history %}
+        <tr>
+          <td><a href="/lessons/month?month={{ h.month }}">{{ month(h.month) }}</a></td>
+          <td class="number">{{ h.count }}{% if h.unpaid %} <span class="warning">({{ h.unpaid }} {{ t("without_package") }})</span>{% endif %}</td>
+          <td class="number">{{ money(h.amount) }}</td>
+          <td class="number">{{ h.left }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>{{ t("no_rows") }}</p>
+  {% endif %}
+
+  <h2>{{ t("details") }}</h2>
+  <form method="post" class="row-form">
+    <input type="hidden" name="action" value="client">
+    {% with form = client %}{% include "client_fields.html" %}{% endwith %}
+    <label class="checkbox"><input type="checkbox" name="active" {% if client.active %}checked{% endif %}> {{ t("active") }}</label>
+    <button>{{ t("save") }}</button>
+  </form>
+  {% if not packages and not history %}
+    <form method="post" action="/lessons/client/{{ client.id }}/delete" onsubmit='return confirm({{ t("confirm_delete")|tojson }})'>
+      <button class="link">{{ t("delete_client") }}</button>
+    </form>
+  {% endif %}
+{% endblock %}

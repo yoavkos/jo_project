@@ -60,6 +60,18 @@ def test_dana_lessons_left_and_prepaid(dana):
     assert calc.prepaid(dana, "2027-02")["private"] == 450
 
 
+def test_add_months_crosses_years():
+    """Moving months forward and back crosses the year correctly."""
+    assert calc.add_months("2026-12", 1) == "2027-01"
+    assert calc.add_months("2027-01", -1) == "2026-12"
+    assert calc.add_months("2026-05", 0) == "2026-05"
+
+
+def test_dana_client_month_row(dana):
+    """SPEC 4.4 monthly row: Dana | 4 lessons | ₪600 | 6 left."""
+    assert calc.client_month(dana, 1, "2027-01") == {"count": 4, "amount": 600, "unpaid": 0, "left": 6}
+
+
 def test_lessons_use_oldest_package_first_then_run_out():
     """Lessons fill the oldest package first; lessons beyond all packages have no price."""
     data = empty()
@@ -75,6 +87,7 @@ def test_lessons_use_oldest_package_first_then_run_out():
     ]
     assert calc.earned(data, "2027-02")["private"] == 440
     assert calc.lessons_left(data, 1, "2027-02") == 0
+    assert calc.client_month(data, 1, "2027-02")["unpaid"] == 1
 
 
 def test_lessons_of_one_client_never_use_another_clients_package(dana):

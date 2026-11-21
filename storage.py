@@ -1,6 +1,7 @@
 """Read and write income.xlsx: one sheet per kind of record, one row per record."""
 import os
 import shutil
+from contextlib import contextmanager
 from datetime import datetime
 
 from openpyxl import Workbook, load_workbook
@@ -20,6 +21,7 @@ SCHEMA = {
     "Settings": ["key", "value"],
 }
 BACKUPS_KEPT = 30
+_batch_workbook = None  # the workbook held open while inside batch()
 
 
 class FileOpenError(Exception):
@@ -33,9 +35,32 @@ def workbook_path():
 
 def read(sheet):
     """Return all rows of a sheet as a list of dicts."""
+    return _rows(_open(), sheet)
+
+
+def read_all():
+    """Return every sheet at once: {sheet name: list of rows}."""
+    workbook = _open()
+    return {sheet: _rows(workbook, sheet) for sheet in SCHEMA}
+
+
+@contextmanager
+def batch():
+    """Group several writes into one save and one backup; if anything fails, nothing is saved."""
+    global _batch_workbook
+    _batch_workbook = _open()
+    try:
+        yield
+        workbook, _batch_workbook = _batch_workbook, None
+        _save(workbook)
+    finally:
+        _batch_workbook = None
+
+
+def _rows(workbook, sheet):
+    """Return the rows of one sheet of an open workbook as dicts."""
     columns = SCHEMA[sheet]
-    rows = _open()[sheet].iter_rows(min_row=2, values_only=True)
-    return [dict(zip(columns, row)) for row in rows]
+    return [dict(zip(columns, row)) for row in workbook[sheet].iter_rows(min_row=2, values_only=True)]
 
 
 def add(sheet, row):
@@ -90,6 +115,8 @@ def set_setting(key, value):
 
 def _open():
     """Open the workbook, creating it with all sheets and headers on first use."""
+    if _batch_workbook is not None:
+        return _batch_workbook
     path = workbook_path()
     if not path.exists():
         workbook = Workbook()
@@ -110,6 +137,8 @@ def _find(worksheet, row_id):
 
 def _save(workbook):
     """Back up the file, then save through a temp file so a failed save loses nothing."""
+    if _batch_workbook is not None:  # inside batch(): saved once at the end
+        return
     path = workbook_path()
     if (path.parent / f"~${path.name}").exists():  # Excel's marker while the file is open
         raise FileOpenError

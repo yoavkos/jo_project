@@ -1,0 +1,38 @@
+"""Tests for form checks: good values pass, bad ones raise FormError with the right message."""
+import pytest
+
+import forms
+
+
+@pytest.mark.parametrize("check, form, expected", [
+    (lambda f: forms.month(f), {"month": "2026-11"}, "2026-11"),
+    (lambda f: forms.date(f), {"date": "2027-01-03"}, "2027-01-03"),
+    (lambda f: forms.amount(f, "x"), {"x": "150"}, 150),
+    (lambda f: forms.amount(f, "x"), {"x": "99.999"}, 100),
+    (lambda f: forms.count(f, "x"), {"x": "10"}, 10),
+    (lambda f: forms.count(f, "x", allow_zero=True), {"x": ""}, 0),
+    (lambda f: forms.text(f, "x"), {"x": "  "}, None),
+    (lambda f: forms.choice(f, "x", ["bit", "cash"]), {"x": "bit"}, "bit"),
+])
+def test_good_values(check, form, expected):
+    """Valid input comes back clean."""
+    assert check(form) == expected
+
+
+@pytest.mark.parametrize("check, form, key", [
+    (lambda f: forms.month(f), {"month": "2026-13"}, "error_month"),
+    (lambda f: forms.date(f), {"date": "2027-02-30"}, "error_date"),
+    (lambda f: forms.date(f), {"date": ""}, "error_date"),
+    (lambda f: forms.amount(f, "x"), {"x": "-5"}, "error_amount"),
+    (lambda f: forms.amount(f, "x"), {"x": "inf"}, "error_amount"),
+    (lambda f: forms.count(f, "x"), {"x": "0"}, "error_count"),
+    (lambda f: forms.count(f, "x", allow_zero=True), {"x": "2.5"}, "error_count"),
+    (lambda f: forms.count(f, "x", allow_zero=True), {"x": "-1"}, "error_count"),
+    (lambda f: forms.text(f, "x", required=True), {}, "error_name"),
+    (lambda f: forms.choice(f, "x", ["bit"]), {"x": "gold"}, "error_choice"),
+])
+def test_bad_values(check, form, key):
+    """Invalid input raises FormError with the message key."""
+    with pytest.raises(forms.FormError) as error:
+        check(form)
+    assert error.value.key == key

@@ -73,6 +73,39 @@ def test_no_write_while_open_in_excel(data_folder):
     assert len(storage.read("Salary")) == 1
 
 
+def test_batch_saves_once(data_folder):
+    """Writes inside batch() are saved together with a single backup."""
+    storage.add("Salary", {"month": "2026-01"})
+    with storage.batch():
+        storage.add("Salary", {"month": "2026-02"})
+        storage.update("Salary", 1, {"net": 5})
+        storage.delete("Salary", 2)
+        storage.add("Salary", {"month": "2026-03"})
+    assert len(list((data_folder / "backups").glob("*.xlsx"))) == 2  # one for the first add, one for the batch
+    assert [(row["id"], row["month"], row["net"]) for row in storage.read("Salary")] == [
+        (1, "2026-01", 5), (2, "2026-03", None)]
+
+
+def test_batch_saves_nothing_on_error():
+    """If something fails inside batch(), none of its writes are saved."""
+    storage.add("Salary", {"month": "2026-01"})
+    with pytest.raises(KeyError):
+        with storage.batch():
+            storage.add("Salary", {"month": "2026-02"})
+            storage.delete("Salary", 99)
+    assert len(storage.read("Salary")) == 1
+    storage.add("Salary", {"month": "2026-03"})  # normal writes work again after the batch
+    assert len(storage.read("Salary")) == 2
+
+
+def test_read_all_returns_every_sheet():
+    """read_all() returns every sheet, with its rows."""
+    storage.add("Clients", {"name": "Dana"})
+    data = storage.read_all()
+    assert list(data) == list(storage.SCHEMA)
+    assert data["Clients"][0]["name"] == "Dana"
+
+
 def test_backup_before_each_write_keeps_newest(data_folder, monkeypatch):
     """Every write makes a backup, and only the newest copies are kept."""
     monkeypatch.setattr(storage, "BACKUPS_KEPT", 3)

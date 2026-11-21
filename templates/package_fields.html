@@ -1,0 +1,16 @@
+<label>{{ t("date") }} <input type="date" name="date" value="{{ form.get('date') or '' }}" required></label>
+<label>{{ t("lesson_count") }} <input type="number" name="lessons" value="{{ form.get('lessons') or '' }}" min="1" step="1" required></label>
+<label>{{ t("price_per_lesson") }} ₪ <input type="number" name="price" value="{{ form.get('price') or '' }}" min="0.01" step="0.01" required></label>
+<label>{{ t("method") }}
+  <select name="method" required>
+    <option value=""></option>
+    {% for m in methods %}<option value="{{ m }}" {% if form.get('method') == m %}selected{% endif %}>{{ t("method_" + m) }}</option>{% endfor %}
+  </select>
+</label>
+<label>{{ t("receipt") }}
+  <select name="receipt">
+    {% for r in receipts %}<option value="{{ r }}" {% if form.get('receipt') == r %}selected{% endif %}>{{ t("receipt_" + r) }}</option>{% endfor %}
+  </select>
+</label>
+<label>{{ t("receipt_no") }} <input type="text" name="receipt_no" value="{{ form.get('receipt_no') or '' }}"></label>
+<label>{{ t("note") }} <input type="text" name="note" value="{{ form.get('note') or '' }}"></label>

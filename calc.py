@@ -19,6 +19,13 @@ def months_between(start, end):
     return months
 
 
+def add_months(month, count):
+    """Move a month forward (or back, with a negative count): add_months('2026-12', 1) == '2027-01'."""
+    year, number = map(int, month.split("-"))
+    total = year * 12 + number - 1 + count
+    return f"{total // 12:04}-{total % 12 + 1:02}"
+
+
 # --- Private lessons ----------------------------------------------------------
 
 def allocate_lessons(data):
@@ -53,14 +60,25 @@ def _allocation(entry, package_id, count, price):
             "package_id": package_id, "count": count, "price": price}
 
 
-def lessons_left(data, client_id, until_month):
+def lessons_left(data, client_id, until_month="9999-12"):
     """Lessons left at the end of until_month in the client's packages bought by then."""
-    used = _used_per_package(data, until_month)
+    used = used_per_package(data, until_month)
     return sum(p["lessons"] - used.get(p["id"], 0) for p in _packages_by(data, until_month)
                if p["client_id"] == client_id)
 
 
-def _used_per_package(data, until_month):
+def client_month(data, client_id, month):
+    """One client's month: lessons, their value, lessons with no package, and lessons left after it."""
+    rows = [a for a in allocate_lessons(data) if a["client_id"] == client_id and a["month"] == month]
+    return {
+        "count": sum(a["count"] for a in rows),
+        "amount": round(sum(a["count"] * a["price"] for a in rows), 2),
+        "unpaid": sum(a["count"] for a in rows if a["package_id"] is None),
+        "left": lessons_left(data, client_id, month),
+    }
+
+
+def used_per_package(data, until_month="9999-12"):
     """Return package id -> lessons used up to and including until_month."""
     used = {}
     for row in allocate_lessons(data):
@@ -151,7 +169,7 @@ def received(data, month, include_cash=True):
 
 def prepaid(data, until_month):
     """Money received for work not done yet, at the end of until_month."""
-    used = _used_per_package(data, until_month)
+    used = used_per_package(data, until_month)
     private = sum((p["lessons"] - used.get(p["id"], 0)) * p["price"] for p in _packages_by(data, until_month))
     classes = sum(max(0, paid(data, e["id"], until_month) - _class_earned_until(data, e, until_month))
                   for e in data["Enrollments"])

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>{{ t("packages") }} — {{ package.date }}</h1>
+  {% if error %}<p class="error">{{ t(error) }}</p>{% endif %}
+  <form method="post" class="row-form">
+    {% include "package_fields.html" %}
+    <button>{{ t("save") }}</button>
+    <a href="/lessons/client/{{ package.client_id }}">{{ t("cancel") }}</a>
+  </form>
+{% endblock %}
