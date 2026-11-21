@@ -1,3 +1,5 @@
 flask
 pywebview
+openpyxl
 pyinstaller
+pytest

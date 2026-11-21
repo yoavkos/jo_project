@@ -1,4 +1,6 @@
 {
   "app_name": "Suivi des revenus",
-  "dashboard": "Tableau de bord"
+  "dashboard": "Tableau de bord",
+  "back": "Retour",
+  "file_open": "income.xlsx est ouvert dans Excel. Fermez-le puis réessayez — rien n'a été enregistré."
 }

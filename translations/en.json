@@ -1,4 +1,6 @@
 {
   "app_name": "Income Tracker",
-  "dashboard": "Dashboard"
+  "dashboard": "Dashboard",
+  "back": "Back",
+  "file_open": "income.xlsx is open in Excel. Close it there and try again — nothing was saved."
 }
