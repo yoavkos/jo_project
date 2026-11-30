@@ -1,15 +1,25 @@
 {# Pop-up: add or edit a group. With pick, it is the small window opened from the student pop-up:
-   the new group is then chosen there. #}
+   the new group is then chosen there. The school comes from the school list. #}
+{% from "time_select.html" import time_select %}
 <div class="dialog-head">
   <h2>{{ t("edit_group") if group.id else t("new_group") }}</h2>
   <button type="button" class="icon-button" data-close aria-label="{{ t('close') }}">✕</button>
 </div>
 <form data-ajax="{{ 'pick' if pick else 'reload' }}" method="post" action="/classes/groups/save">
   {% if group.id %}<input type="hidden" name="id" value="{{ group.id }}">{% endif %}
-  <label>{{ t("school") }}
-    <input type="text" name="school" value="{{ school }}" list="school-names" required autofocus>
-    <datalist id="school-names">{% for s in schools %}<option value="{{ s }}">{% endfor %}</datalist>
-  </label>
+  {% if schools %}
+    <div class="picker-row">
+      <label class="grow">{{ t("school") }}
+        <select name="school_id" required autofocus>
+          <option value="">{{ t("choose_school") }}</option>
+          {% for s in schools %}<option value="{{ s.id }}" {{ "selected" if s.id == school_id }}>{{ s.name }}</option>{% endfor %}
+        </select>
+      </label>
+      {% if not pick %}<a href="#" class="link-button" data-dialog="/classes/dialog/school?pick=1" data-target="subdialog">+ {{ t("new_school") }}</a>{% endif %}
+    </div>
+  {% else %}
+    <p class="left-box short">{{ t("add_school_first") }}</p>
+  {% endif %}
   <div class="form-grid">
     <label>{{ t("grades") }} <input type="text" name="grades" value="{{ group.grades or '' }}" placeholder="{{ t('grades_placeholder') }}" required></label>
     <label>{{ t("level") }}
@@ -23,8 +33,8 @@
         {% for d in days %}<option value="{{ d }}" {{ "selected" if group.day == d }}>{{ t("day_" + d) }}</option>{% endfor %}
       </select>
     </label>
-    <label>{{ t("from_time") }} <input type="time" name="start_time" value="{{ group.start_time or '' }}" required></label>
-    <label>{{ t("to_time") }} <input type="time" name="end_time" value="{{ group.end_time or '' }}" required></label>
+    <label>{{ t("from_time") }} {{ time_select("start_time", group.start_time, "start") }}</label>
+    <label>{{ t("to_time") }} {{ time_select("end_time", group.end_time, "end") }}</label>
   </div>
   <label>{{ t("price_per_semester") }} (₪) <input type="number" name="price" min="1" step="1" value="{{ group.price or '' }}" required></label>
   <label>{{ t("note") }} <input type="text" name="note" value="{{ group.note or '' }}"></label>

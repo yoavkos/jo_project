@@ -37,10 +37,13 @@ async function submitForm(event) {
 // so a new group is chosen before its new semester.
 function pickNew(pick) {
   pick.forEach(item => document.querySelectorAll(`#modal select[name=${item.name}]`).forEach(select => {
-    const option = new Option(item.label, item.value);
-    Object.entries(item.data).forEach(([key, value]) => option.dataset[key] = value ?? "");
-    if (select.allOptions) select.allOptions.push(option);  // a semester list filtered by group
-    select.add(option);
+    const all = select.allOptions || [...select.options];
+    if (!all.some(o => o.value === String(item.value))) {  // new: add it (an existing one is just chosen)
+      const option = new Option(item.label, item.value);
+      Object.entries(item.data).forEach(([key, value]) => option.dataset[key] = value ?? "");
+      if (select.allOptions) select.allOptions.push(option);  // a list filtered by another drop-down
+      select.add(option);
+    }
     select.value = item.value;
     select.dispatchEvent(new Event("change"));
   }));
@@ -56,7 +59,34 @@ function wire(root) {
 
   root.querySelectorAll("[data-dialog]").forEach(link => link.addEventListener("click", event => {
     event.preventDefault();
-    openDialog(link.dataset.dialog, document.getElementById(link.dataset.target || "modal"));
+    let url = link.dataset.dialog;
+    // data-pass="school_id": hand the value chosen in the form to the small pop-up (?school_id=3)
+    const passed = link.dataset.pass && link.closest("form")?.elements[link.dataset.pass]?.value;
+    if (passed) url += `&${link.dataset.pass}=${encodeURIComponent(passed)}`;
+    openDialog(url, document.getElementById(link.dataset.target || "modal"));
+  }));
+
+  // A drop-down with data-child-of="school_id" shows only the options of the chosen school.
+  root.querySelectorAll("select[data-child-of]").forEach(select => {
+    const parent = select.form.elements[select.dataset.childOf];
+    select.allOptions = [...select.options];
+    const show = () => {
+      const keep = select.value;
+      select.replaceChildren(...select.allOptions.filter(o => !o.dataset.parent || o.dataset.parent === parent.value));
+      select.value = [...select.options].some(o => o.value === keep) ? keep : "";
+    };
+    parent.addEventListener("change", show);
+    show();
+  });
+
+  // Group times: choosing the start suggests an end 45 minutes later.
+  root.querySelectorAll('[data-time="start"]').forEach(start => start.addEventListener("change", () => {
+    const [hour, minute] = start.querySelectorAll("select");
+    if (!hour.value || !minute.value) return;
+    const end = start.closest("form").querySelectorAll('[data-time="end"] select');
+    const total = (Number(hour.value) * 60 + Number(minute.value) + 45) % (24 * 60);
+    end[0].value = String(Math.floor(total / 60)).padStart(2, "0");
+    end[1].value = String(total % 60).padStart(2, "0");
   }));
   root.querySelectorAll("form[data-ajax]").forEach(form => form.addEventListener("submit", submitForm));
   root.querySelectorAll("[data-close]").forEach(button =>

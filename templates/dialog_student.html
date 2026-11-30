@@ -13,15 +13,23 @@
     <label>{{ t("address") }} <input type="text" name="address" value="{{ student.address or '' }}"></label>
   </div>
 
-  <div class="picker-row">
-    <label class="grow">{{ t("group_name") }}
-      <select name="group_id" required>
-        <option value="">{{ t("choose_group") }}</option>
-        {% for g in groups %}<option value="{{ g.id }}" {{ "selected" if g.id == student.group_id }}>{{ g.label }}</option>{% endfor %}
+  <div class="form-grid">
+    <label>{{ t("school") }}
+      <select name="school_id" required>
+        <option value="">{{ t("choose_school") }}</option>
+        {% for s in schools %}<option value="{{ s.id }}" {{ "selected" if s.id == school_id }}>{{ s.name }}</option>{% endfor %}
       </select>
     </label>
-    <a href="#" class="link-button" data-dialog="/classes/dialog/group?pick=1" data-target="subdialog">+ {{ t("new_group") }}</a>
+    <label>{{ t("group_name") }}
+      <select name="group_id" data-child-of="school_id" required>
+        <option value="">{{ t("choose_group") }}</option>
+        {% for g in groups %}
+          <option value="{{ g.id }}" data-parent="{{ g.school_id }}" {{ "selected" if g.id == student.group_id }}>{{ label(g, t("day_" + g.day)) }}</option>
+        {% endfor %}
+      </select>
+    </label>
   </div>
+  <a href="#" class="link-button new-group-link" data-dialog="/classes/dialog/group?pick=1" data-target="subdialog" data-pass="school_id">+ {{ t("new_group") }}</a>
 
   <fieldset>
     <legend class="field-legend">{{ t("semesters") }}</legend>

@@ -22,28 +22,37 @@ def client():
     return app.test_client()
 
 
-GROUP = {"school": "Ha-Ela", "grades": "1st–3rd", "level": "A1", "day": "sun", "start_time": "16:00",
-         "end_time": "17:00", "price": "1000", "active": "on"}
+GROUP = {"school_id": "1", "grades": "1st–3rd", "level": "A1", "day": "sun", "start_time_h": "16",
+         "start_time_m": "00", "end_time_h": "16", "end_time_m": "45", "price": "1000", "active": "on"}
+
+
+@pytest.fixture(autouse=True)
+def school(data_folder):
+    """Groups need a school from the list: Ha-Ela, id 1."""
+    storage.add("Schools", {"name": "Ha-Ela"})
 STUDENT = {"name": "Adi", "parent": "Michal", "phone": "050", "group_id": "1", "active": "on",
            "semesters": ["2026-S1", "2026-S2"]}
 
 
-def test_group_adds_its_school_by_name(client):
-    """A new school name adds the school; the same name in other capitals reuses it."""
-    assert client.post("/classes/groups/save", data=GROUP).get_json()["ok"]
-    client.post("/classes/groups/save", data={**GROUP, "school": "ha-ela", "grades": "4th–6th"})
-    assert [s["name"] for s in storage.read("Schools")] == ["Ha-Ela"]
-    assert storage.read("Groups")[0]["level"] == "A1"
+def test_group_school_must_be_from_the_list(client):
+    """A group of school 1 is saved with its times; an unknown school is refused."""
+    answer = client.post("/classes/groups/save", data=GROUP).get_json()
+    assert [p["name"] for p in answer["pick"]] == ["school_id", "group_id"]
+    group = storage.read("Groups")[0]
+    assert (group["school_id"], group["level"], group["start_time"], group["end_time"]) == (1, "A1", "16:00", "16:45")
+    assert client.post("/classes/groups/save", data={**GROUP, "school_id": "9"}).status_code == 400
+    assert client.post("/classes/groups/save", data={**GROUP, "school_id": ""}).status_code == 400
+    assert len(storage.read("Groups")) == 1
 
 
 def test_group_end_time_must_be_after_start(client):
     """16:00 to 15:00 is refused and nothing is saved."""
-    assert client.post("/classes/groups/save", data={**GROUP, "end_time": "15:00"}).status_code == 400
+    assert client.post("/classes/groups/save", data={**GROUP, "end_time_h": "15"}).status_code == 400
     assert storage.read("Groups") == []
 
 
 def test_school_names_are_unique(client):
-    client.post("/classes/schools/save", data={"name": "Rimon"})
+    assert client.post("/classes/schools/save", data={"name": "Rimon"}).get_json()["pick"][0]["value"] == 2
     assert client.post("/classes/schools/save", data={"name": "rimon"}).status_code == 400
 
 

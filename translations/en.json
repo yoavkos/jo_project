@@ -244,5 +244,7 @@
   "mark_paid": "Mark paid",
   "paid_semester": "Paid for the semester",
   "student_and_semester": "Student and semester",
-  "choose_student": "Choose a student…"
+  "choose_student": "Choose a student…",
+  "choose_school": "Choose a school…",
+  "add_school_first": "Add a school first (Schools tab), then its groups."
 }

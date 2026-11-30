@@ -116,10 +116,12 @@ A school year has two semesters, the same for every school:
 | Tab       | Fields |
 |-----------|--------|
 | Schools   | name, address, note |
-| Groups    | school, grades (e.g. "1st–3rd"), level (e.g. A1), day, from–to time, **price per semester**, note, active |
+| Groups    | school (chosen from the school list), grades (e.g. "1st–3rd"), level (e.g. A1), day, from–to time (24-hour, 5-minute steps; the end starts as start + 45 min), **price per semester**, note, active |
 | Students  | the same details as a private client (name, parent, phone, email, address, note, active) + **group** + **semesters** (tick S1, S2, …) |
 
-- Students are a separate list from the private-lesson clients.
+- Students are a separate list from the private-lesson clients. In the student form the school is
+  chosen first, then one of that school's groups.
+- Tabs: **Class management** alone on the left; the database tabs **Schools | Groups | Students** on the right.
 - Ticking a semester enrolls the student in it, in their group, at the group's price.
   Unticking is refused once that semester is marked paid.
 - Moving a student to another group moves their current and coming semesters; past semesters keep

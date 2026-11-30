@@ -40,12 +40,16 @@ def date(form, name="date"):
     return value
 
 
+HOURS = [f"{h:02}" for h in range(24)]
+MINUTES = [f"{m:02}" for m in range(0, 60, 5)]
+
+
 def time(form, name="time"):
-    """Return an 'HH:MM' time."""
-    value = form.get(name, "")
-    if not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", value):
+    """Return an 'HH:MM' time from two drop-downs: <name>_h (00-23) and <name>_m (00-55, every 5 minutes)."""
+    hour, minute = form.get(f"{name}_h", ""), form.get(f"{name}_m", "")
+    if hour not in HOURS or minute not in MINUTES:
         raise FormError("error_time")
-    return value
+    return f"{hour}:{minute}"
 
 
 def amount(form, name, whole=False):

@@ -1,0 +1,17 @@
+{# A 24-hour time as two drop-downs: hours 00–23 and minutes in steps of 5. Sends <name>_h and <name>_m.
+   role "start" / "end" lets the end time follow the start time (start + 45 minutes). #}
+{% macro time_select(name, value, role) %}
+  {% set hour, minute = (value or ":").split(":") %}
+  {% set minute = "%02d"|format((minute|int // 5) * 5) if minute else "" %}
+  <span class="time-pick" data-time="{{ role }}">
+    <select name="{{ name }}_h" required aria-label="hour">
+      <option value=""></option>
+      {% for h in range(24) %}{% set v = "%02d"|format(h) %}<option value="{{ v }}" {{ "selected" if v == hour }}>{{ v }}</option>{% endfor %}
+    </select>
+    <span>:</span>
+    <select name="{{ name }}_m" required aria-label="minutes">
+      <option value=""></option>
+      {% for m in range(0, 60, 5) %}{% set v = "%02d"|format(m) %}<option value="{{ v }}" {{ "selected" if v == minute }}>{{ v }}</option>{% endfor %}
+    </select>
+  </span>
+{% endmacro %}

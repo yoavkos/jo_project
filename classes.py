@@ -13,6 +13,7 @@ import forms
 import storage
 from common import METHODS, RECEIPTS, find, json_save
 from forms import FormError
+from i18n import translate
 
 bp = Blueprint("classes", __name__, url_prefix="/classes")
 DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]
@@ -108,7 +109,7 @@ def school_dialog():
     data = storage.read_all()
     current = find(data["Schools"], int(request.args["id"])) if request.args.get("id") else {}
     in_use = current.get("id") and any(g["school_id"] == current["id"] for g in data["Groups"])
-    return render_template("dialog_school.html", school=current, in_use=in_use)
+    return render_template("dialog_school.html", school=current, in_use=in_use, pick=bool(request.args.get("pick")))
 
 
 @bp.route("/dialog/group")
@@ -116,11 +117,11 @@ def group_dialog():
     """Add or edit a group. ?pick=1 is the small window opened from the student pop-up."""
     data = storage.read_all()
     current = find(data["Groups"], int(request.args["id"])) if request.args.get("id") else {"active": True}
-    school = find(data["Schools"], current["school_id"])["name"] if current.get("school_id") else ""
     in_use = current.get("id") and (any(s["group_id"] == current["id"] for s in data["Students"])
                                     or any(e["group_id"] == current["id"] for e in data["Enrollments"]))
-    return render_template("dialog_group.html", group=current, school=school, pick=bool(request.args.get("pick")),
-                           schools=sorted(s["name"] for s in data["Schools"]), levels=LEVELS, in_use=in_use)
+    return render_template("dialog_group.html", group=current, pick=bool(request.args.get("pick")),
+                           school_id=current.get("school_id") or request.args.get("school_id", type=int),
+                           schools=sorted(data["Schools"], key=lambda s: s["name"].lower()), levels=LEVELS, in_use=in_use)
 
 
 @bp.route("/dialog/student")
@@ -129,7 +130,10 @@ def student_dialog():
     data = storage.read_all()
     current = find(data["Students"], int(request.args["id"])) if request.args.get("id") else {"active": True}
     enrolled = {e["semester_id"]: e for e in data["Enrollments"] if current.get("id") and e["student_id"] == current["id"]}
-    return render_template("dialog_student.html", student=current, groups=group_options(data),
+    group = find(data["Groups"], current["group_id"]) if current.get("group_id") else None
+    return render_template("dialog_student.html", student=current, groups=group_options(data, current.get("group_id")),
+                           schools=sorted(data["Schools"], key=lambda s: s["name"].lower()),
+                           school_id=group and group["school_id"], label=group_option_label,
                            semesters=semester_choices(data, enrolled),
                            has_paid=any(e["paid"] for e in enrolled.values()))
 
@@ -167,13 +171,14 @@ def school_save():
         school_id = request.form.get("id", type=int)
         if any(s["name"].lower() == row["name"].lower() and s["id"] != school_id for s in data["Schools"]):
             raise FormError("error_school_exists")
-        save_row("Schools", row)
+        school_id = save_row("Schools", row)
+        return {"pick": [{"name": "school_id", "value": school_id, "label": row["name"], "data": {}}]}
     return json_save(save)
 
 
 @bp.post("/groups/save")
 def group_save():
-    """Add or update a group. The school is typed by name; a new name adds the school."""
+    """Add or update a group of a school from the list."""
     def save():
         data = storage.read_all()
         row = {"grades": forms.text(request.form, "grades", required=True, error="error_grades"),
@@ -183,13 +188,14 @@ def group_save():
                "active": bool(request.form.get("active"))}
         if row["end_time"] <= row["start_time"]:
             raise FormError("error_times")
-        school_name = forms.text(request.form, "school", required=True, error="error_school")
-        with storage.batch():
-            school = next((s for s in data["Schools"] if s["name"].lower() == school_name.lower()), None)
-            row["school_id"] = school["id"] if school else storage.add("Schools", {"name": school_name})
-            group_id = save_row("Groups", row)
-        return {"pick": [{"name": "group_id", "value": group_id, "label": f"{group_label(row)} · {school_name}",
-                          "data": {}}]}
+        school = find(data["Schools"], int(forms.choice(request.form, "school_id", [str(s["id"]) for s in data["Schools"]],
+                                                        error="error_school")))
+        row["school_id"] = school["id"]
+        group_id = save_row("Groups", row)
+        # chosen in the student pop-up: first its school, then the group (shown under that school)
+        return {"pick": [{"name": "school_id", "value": school["id"], "label": school["name"], "data": {}},
+                         {"name": "group_id", "value": group_id, "label": group_option_label(row, day_name(row["day"])),
+                          "data": {"parent": school["id"]}}]}
     return json_save(save)
 
 
@@ -372,11 +378,20 @@ def group_label(group):
     return " · ".join(part for part in (group["grades"], group.get("level")) if part)
 
 
-def group_options(data):
-    """Active groups for a drop-down, by school, day and time."""
-    return [{"id": g["id"], "label": f"{group_label(g)} · {s['name']}"}
-            for s in sorted(data["Schools"], key=lambda s: s["name"].lower())
-            for g in sorted_groups(data, s["id"]) if g["active"]]
+def group_options(data, keep=None):
+    """Active groups (and `keep`, the student's own) for the drop-down under the chosen school."""
+    return [g for s in sorted(data["Schools"], key=lambda s: s["name"].lower())
+            for g in sorted_groups(data, s["id"]) if g["active"] or g["id"] == keep]
+
+
+def group_option_label(group, day):
+    """'1st–3rd · A1 · Sunday 16:00–16:45' (day already translated)."""
+    return f"{group_label(group)} · {day} {group['start_time']}–{group['end_time']}"
+
+
+def day_name(day):
+    """A weekday in the chosen language."""
+    return translate(storage.get_setting("language", "en"), f"day_{day}")
 
 
 def enrollment_row(data, enrollment):

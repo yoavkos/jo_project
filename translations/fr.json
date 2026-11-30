@@ -244,5 +244,7 @@
   "mark_paid": "Marquer payé",
   "paid_semester": "Semestre payé",
   "student_and_semester": "Élève et semestre",
-  "choose_student": "Choisir un élève…"
+  "choose_student": "Choisir un élève…",
+  "choose_school": "Choisir une école…",
+  "add_school_first": "Ajoutez d'abord une école (onglet Écoles), puis ses groupes."
 }

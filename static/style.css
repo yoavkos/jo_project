@@ -291,3 +291,7 @@ label.checkbox.locked { color: var(--muted) !important; }
 .paid-check { font-weight: 600 !important; }
 .badge, td.nowrap, .group-fold td:nth-child(3), .group-fold td:nth-child(4) { white-space: nowrap; }
 td.nowrap .chip { margin: 1px 0; }
+.time-pick { display: flex; align-items: center; gap: 4px; color: var(--text); }
+.time-pick select { padding-inline: 8px; }
+.new-group-link { align-self: flex-start; margin-top: -6px; }
+.tabs a { display: inline-flex; align-items: center; gap: 6px; }

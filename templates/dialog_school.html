@@ -3,7 +3,7 @@
   <h2>{{ t("edit_school") if school.id else t("new_school") }}</h2>
   <button type="button" class="icon-button" data-close aria-label="{{ t('close') }}">✕</button>
 </div>
-<form data-ajax method="post" action="/classes/schools/save">
+<form data-ajax="{{ 'pick' if pick else 'reload' }}" method="post" action="/classes/schools/save">
   {% if school.id %}<input type="hidden" name="id" value="{{ school.id }}">{% endif %}
   <label>{{ t("name") }} <input type="text" name="name" value="{{ school.name or '' }}" required autofocus></label>
   <label>{{ t("address") }} <input type="text" name="address" value="{{ school.address or '' }}"></label>
