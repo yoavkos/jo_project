@@ -1,0 +1,64 @@
+{# Pop-up: a lesson (from a package or paid on the spot) or a package. Loaded into <dialog id="modal">. #}
+<div data-tabs>
+  <div class="dialog-head">
+    <h2>{{ t("edit") if editing else t("add_private_lesson") }}</h2>
+    <button type="button" class="icon-button" data-close aria-label="{{ t('close') }}">✕</button>
+  </div>
+
+  {% if not editing %}
+    <div class="segmented">
+      <button type="button" data-tab="lesson" class="{{ 'current' if tab == 'lesson' }}">{{ t("lesson") }}</button>
+      <button type="button" data-tab="package" class="{{ 'current' if tab == 'package' }}">{{ t("package") }}</button>
+    </div>
+  {% endif %}
+
+  {# --- Lesson --- #}
+  <form data-panel="lesson" data-ajax method="post" action="/lessons/save" {{ "hidden" if tab != "lesson" }}>
+    {% if lesson.id %}<input type="hidden" name="id" value="{{ lesson.id }}">{% endif %}
+    {% with selected = lesson.client_id %}{% include "client_picker.html" %}{% endwith %}
+    <div class="form-grid">
+      <label>{{ t("date") }} <input type="date" name="date" value="{{ lesson.date }}" required></label>
+      <label>{{ t("lesson_count") }} <input type="number" name="count" value="{{ lesson.count }}" min="1" step="1" required></label>
+    </div>
+    <fieldset class="choice">
+      <legend>{{ t("how_paid") }}</legend>
+      <label class="radio-card"><input type="radio" name="kind" value="package" {{ "checked" if lesson.kind == "package" }}>
+        <span><strong>{{ t("kind_package") }}</strong><small>{{ t("kind_package_hint") }}</small></span></label>
+      <label class="radio-card"><input type="radio" name="kind" value="spot" {{ "checked" if lesson.kind == "spot" }}>
+        <span><strong>{{ t("kind_spot") }}</strong><small>{{ t("kind_spot_hint") }}</small></span></label>
+    </fieldset>
+    <p class="warning-box" data-left-warning hidden>
+      {{ t("lessons_left_in_packages") }}: <strong data-left-count></strong>.
+      {% if not editing %}<button type="button" class="link-button" data-tab="package">{{ t("add_a_package") }}</button>{% endif %}
+    </p>
+    {# disabled while hidden, so its required fields don't block saving a package lesson #}
+    <fieldset class="spot-fields" {{ "hidden disabled" if lesson.kind != "spot" }}>
+      {% set chosen = clients|selectattr("id", "equalto", lesson.client_id)|first %}
+      {% with row = lesson, price_label = t("price_per_lesson") %}{% include "payment_inputs.html" %}{% endwith %}
+    </fieldset>
+    <label>{{ t("note") }} <input type="text" name="note" value="{{ lesson.note or '' }}"></label>
+    <p class="form-error" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" data-close>{{ t("cancel") }}</button>
+      <button class="btn primary">{{ t("save") }}</button>
+    </div>
+  </form>
+
+  {# --- Package --- #}
+  <form data-panel="package" data-ajax method="post" action="/packages/save" {{ "hidden" if tab != "package" }}>
+    {% if package.id %}<input type="hidden" name="id" value="{{ package.id }}">{% endif %}
+    {% with selected = package.client_id %}{% include "client_picker.html" %}{% endwith %}
+    <div class="form-grid">
+      <label>{{ t("payment_date") }} <input type="date" name="date" value="{{ package.date }}" required></label>
+      <label>{{ t("lesson_count") }} <input type="number" name="lessons" value="{{ package.lessons or '' }}" min="1" step="1" required></label>
+    </div>
+    {% set chosen = clients|selectattr("id", "equalto", package.client_id)|first %}
+    {% with row = package, price_label = t("price_per_lesson") %}{% include "payment_inputs.html" %}{% endwith %}
+    <label>{{ t("note") }} <input type="text" name="note" value="{{ package.note or '' }}"></label>
+    <p class="form-error" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" data-close>{{ t("cancel") }}</button>
+      <button class="btn primary">{{ t("save") }}</button>
+    </div>
+  </form>
+</div>

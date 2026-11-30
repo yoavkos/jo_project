@@ -69,9 +69,17 @@ def count(form, name, allow_zero=False):
     return int(value)
 
 
-def choice(form, name, options):
+def choice(form, name, options, error="error_choice"):
     """Return one of the allowed options."""
     value = form.get(name, "")
     if value not in options:
-        raise FormError("error_choice")
+        raise FormError(error)
     return value
+
+
+def email(form, name="email"):
+    """Return an email address (something@something.something), or None when empty."""
+    value = form.get(name, "").strip()
+    if value and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", value):
+        raise FormError("error_email")
+    return value or None

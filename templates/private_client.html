@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% block content %}
+  <p><a href="/clients" class="back">← {{ t("clients") }}</a></p>
+  <div class="page-head split">
+    <h1>{{ client.name }}{% if not client.active %} <span class="chip">{{ t("inactive") }}</span>{% endif %}</h1>
+    <div class="head-actions">
+      <a href="#" class="btn" data-dialog="/dialog/client?id={{ client.id }}">{{ t("edit_client") }}</a>
+      <a href="#" class="btn primary" data-dialog="/dialog/private?client_id={{ client.id }}">{{ icon("plus", 16) }}{{ t("new_lesson") }}</a>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2 class="card-title">{{ t("details") }}</h2>
+      <dl class="details">
+        {% for key in ["parent", "phone", "email", "address"] %}
+          <dt>{{ t(key) }}</dt><dd>{{ client[key] or "—" }}</dd>
+        {% endfor %}
+        <dt>{{ t("usual_price") }}</dt><dd>{{ money(client.price) if client.price else "—" }}</dd>
+        {% if client.note %}<dt>{{ t("note") }}</dt><dd>{{ client.note }}</dd>{% endif %}
+      </dl>
+    </section>
+    <section class="card center">
+      <span class="label">{{ t("lessons_left") }}</span>
+      <p class="big-number {{ 'warn-text' if left <= 0 }}">{{ left }}</p>
+      <a href="#" class="btn" data-dialog="/dialog/private?tab=package&client_id={{ client.id }}">{{ t("new_package") }}</a>
+    </section>
+  </div>
+
+  <h2>{{ t("packages") }}</h2>
+  {% if packages %}
+    <table>
+      <tr><th>{{ t("date") }}</th><th class="number">{{ t("lesson_count") }}</th><th class="number">{{ t("used") }}</th>
+          <th class="number">{{ t("left") }}</th><th class="number">{{ t("total") }}</th><th>{{ t("method") }}</th><th></th></tr>
+      {% for p in packages %}
+        <tr>
+          <td>{{ day(p.date) }}</td>
+          <td class="number">{{ p.lessons }} × {{ money(p.price) }}</td>
+          <td class="number">{{ p.used }}</td>
+          <td class="number"><strong>{{ p.left }}</strong></td>
+          <td class="number">{{ money(p.lessons * p.price) }}</td>
+          <td>{{ t("method_" + p.method) }}</td>
+          <td class="row-actions"><a href="#" data-dialog="/dialog/private?package_id={{ p.id }}">{{ t("edit") }}</a></td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}<p class="muted">{{ t("no_packages") }}</p>{% endif %}
+
+  <h2>{{ t("lessons_tab") }}</h2>
+  {% if lessons %}
+    <table>
+      <tr><th>{{ t("date") }}</th><th class="number">{{ t("lesson_count") }}</th><th>{{ t("how_paid") }}</th><th>{{ t("note") }}</th><th></th></tr>
+      {% for l in lessons %}
+        <tr>
+          <td>{{ day(l.date) }}</td>
+          <td class="number">{{ l.count }}</td>
+          <td><span class="chip">{{ t("kind_spot") ~ " · " ~ money(l.price * l.count) if l.kind == "spot" else t("kind_package") }}</span></td>
+          <td>{{ l.note or "" }}</td>
+          <td class="row-actions"><a href="#" data-dialog="/dialog/private?lesson_id={{ l.id }}">{{ t("edit") }}</a></td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}<p class="muted">{{ t("no_lessons_yet") }}</p>{% endif %}
+{% endblock %}

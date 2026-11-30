@@ -14,6 +14,8 @@ import forms
     (lambda f: forms.text(f, "x"), {"x": "  "}, None),
     (lambda f: forms.choice(f, "x", ["bit", "cash"]), {"x": "bit"}, "bit"),
     (lambda f: forms.time(f), {"time": "16:30"}, "16:30"),
+    (lambda f: forms.email(f), {"email": " dana@mail.com "}, "dana@mail.com"),
+    (lambda f: forms.email(f), {"email": ""}, None),
 ])
 def test_good_values(check, form, expected):
     """Valid input comes back clean."""
@@ -32,6 +34,7 @@ def test_good_values(check, form, expected):
     (lambda f: forms.text(f, "x", required=True), {}, "error_name"),
     (lambda f: forms.choice(f, "x", ["bit"]), {"x": "gold"}, "error_choice"),
     (lambda f: forms.time(f), {"time": "24:00"}, "error_time"),
+    (lambda f: forms.email(f), {"email": "dana@"}, "error_email"),
     (lambda f: forms.time(f), {"time": "4pm"}, "error_time"),
 ])
 def test_bad_values(check, form, key):

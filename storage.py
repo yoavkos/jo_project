@@ -9,9 +9,10 @@ from openpyxl import Workbook, load_workbook
 from paths import data_dir
 
 SCHEMA = {
-    "Clients": ["id", "name", "phone", "note", "active"],
+    "Clients": ["id", "name", "parent", "phone", "email", "address", "price", "note", "active"],
     "Packages": ["id", "client_id", "date", "lessons", "price", "method", "receipt", "receipt_no", "note"],
-    "Lessons": ["id", "client_id", "month", "count", "note"],
+    # kind: "package" (taken from the client's packages) or "spot" (paid on the spot: price, method, receipt)
+    "Lessons": ["id", "client_id", "date", "count", "kind", "price", "method", "receipt", "receipt_no", "note"],
     "Semesters": ["id", "name", "start", "end"],
     "Schools": ["id", "name", "note"],
     "Groups": ["id", "semester_id", "school_id", "name", "day", "time", "hours", "lessons", "price"],
@@ -124,7 +125,33 @@ def _open():
         for sheet, columns in SCHEMA.items():
             workbook.create_sheet(sheet).append(columns)
         workbook.save(path)
-    return load_workbook(path)
+    workbook = load_workbook(path)
+    _upgrade(workbook)
+    return workbook
+
+
+def _upgrade(workbook):
+    """Bring a file made by an older version up to SCHEMA, matching columns by their header name.
+
+    Missing sheets are added, new columns start empty, removed columns are dropped. The change is
+    made in memory and saved with the next write, so just opening the app never writes the file.
+    """
+    for sheet, columns in SCHEMA.items():
+        if sheet not in workbook.sheetnames:
+            workbook.create_sheet(sheet).append(columns)
+            continue
+        worksheet = workbook[sheet]
+        headers = [cell.value for cell in worksheet[1]]
+        if headers == columns:
+            continue
+        rows = [dict(zip(headers, values)) for values in worksheet.iter_rows(min_row=2, values_only=True)]
+        if sheet == "Lessons" and "month" in headers:  # before v0.4: one row per client per month
+            for row in rows:
+                row["date"], row["kind"] = f"{row['month']}-01", "package"
+        worksheet.delete_rows(1, worksheet.max_row)
+        worksheet.append(columns)
+        for row in rows:
+            worksheet.append([row.get(column) for column in columns])
 
 
 def _find(worksheet, row_id):

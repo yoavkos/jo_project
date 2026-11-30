@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+  {% with button_text = t("new_client"), button_dialog = "/dialog/client" %}{% include "private_head.html" %}{% endwith %}
+
+  {% if rows %}
+    <table class="clickable">
+      <tr><th>{{ t("name") }}</th><th>{{ t("parent") }}</th><th>{{ t("phone") }}</th><th>{{ t("email") }}</th>
+          <th class="number">{{ t("usual_price") }}</th><th class="number">{{ t("lessons_left") }}</th></tr>
+      {% for c in rows %}
+        <tr class="{{ 'inactive' if not c.active }}" onclick="location = '/clients/{{ c.id }}'">
+          <td><a href="/clients/{{ c.id }}">{{ c.name }}</a>{% if not c.active %} <span class="chip">{{ t("inactive") }}</span>{% endif %}</td>
+          <td>{{ c.parent or "" }}</td>
+          <td>{{ c.phone or "" }}</td>
+          <td>{{ c.email or "" }}</td>
+          <td class="number">{{ money(c.price) if c.price else "" }}</td>
+          <td class="number">{{ c.left }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <div class="empty"><p>{{ t("no_clients") }}</p>
+      <a href="#" class="btn" data-dialog="/dialog/client">{{ t("new_client") }}</a></div>
+  {% endif %}
+{% endblock %}

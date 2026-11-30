@@ -1,0 +1,12 @@
+{# Client drop-down for the lesson and package forms, with a link to add a new client. Needs: clients, selected #}
+<div class="picker-row">
+  <label class="grow">{{ t("client") }}
+    <select name="client_id" data-client required>
+      <option value="">{{ t("choose_client") }}</option>
+      {% for c in clients %}
+        <option value="{{ c.id }}" data-price="{{ c.price or '' }}" data-left="{{ c.left }}" {{ "selected" if c.id == selected }}>{{ c.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <a href="#" class="link-button" data-dialog="/dialog/client?pick=1" data-target="subdialog">+ {{ t("new_client") }}</a>
+</div>

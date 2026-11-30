@@ -52,75 +52,101 @@ Every business payment (package or class payment) has one of:
 
 ## 4. Business source A — Private lessons
 
-### 4.1 Client
-Name, phone (optional), note (optional), active yes/no.
+*(v0.4 — rebuilt after the user's review: a client database kept apart from lessons and
+packages; lessons are recorded one by one with a date.)*
+
+### 4.0 Three separate things
+```
+Clients   (the client database — only people, no money)
+Packages  (a client paid up front for N lessons)
+Lessons   (a lesson that happened, on a date — from a package, or paid on the spot)
+```
+
+### 4.1 Client (database)
+| Field            | Notes |
+|------------------|-------|
+| Name             | required — the student |
+| Parent name      | optional, when the student is a child |
+| Phone            | optional |
+| Email            | optional |
+| Address          | optional |
+| Price per lesson | the client's usual price; fills in automatically in lesson and package forms, can be changed there |
+| Note             | optional |
+| Active           | inactive clients are hidden from the pickers but keep their history |
+
+Clients are added, edited and deactivated **only** in the client database. A client with lessons
+or packages can't be deleted, only made inactive.
 
 ### 4.2 Package (paid once, up front)
-| Field             | Notes                                          |
-|-------------------|------------------------------------------------|
-| Client            |                                                |
-| Purchase date     | = payment date                                 |
-| Number of lessons | e.g. 10                                        |
-| Price per lesson  | ₪                                              |
-| Total             | calculated = lessons × price                   |
-| Payment method    | see section 3                                  |
-| Receipt status    | see section 3.1, + optional receipt number     |
+Client (picked from the database), payment date, number of lessons, price per lesson (default:
+the client's price), total = lessons × price, payment method, receipt status + number, note.
 
-A single lesson paid on the spot = a package of 1.
+### 4.3 Lesson (one row per lesson, with a date)
+Client, date, number of lessons (default 1, e.g. 2 for a double lesson), note, and how it is paid:
+- **From a package** — taken from the client's packages, oldest first. If no lessons are left, the
+  form warns and offers to add a package.
+- **Paid on the spot** — price (default: the client's price), payment method, receipt status +
+  number. It counts as received and earned on the lesson date.
 
-### 4.3 Lessons given
-Entered **per client per month**: month + number of lessons.
-The app takes them from the client's open package (oldest first) and shows how many remain.
-If a client has no lessons left, the app warns and offers to add a new package.
+### 4.4 Entering lessons and packages
+"+" → **Private lesson** opens a pop-up with two tabs: *Lesson* and *Package*. The client is
+picked from the database; a small "new client" link opens the client form in a small window,
+and the new client is selected right away. Nothing else about clients is edited there.
 
-### 4.4 Example
-Client "Dana" buys 10 lessons × ₪150 on 3 Jan, paid by Bit.
-- **Received** in January: ₪1,500 (counts toward the threshold in January).
-- January: 4 lessons given → **Earned** ₪600, 6 left.
-- February: 3 lessons → **Earned** ₪450, 3 left.
-- Prepaid balance at end of February: 3 × ₪150 = ₪450.
-
-Monthly row shown: `Dana | 4 lessons | ₪150 | ₪600 | 6 left in package`.
+### 4.5 Example
+Dana (₪150 per lesson) buys 10 lessons on 3 Jan 2027 by Bit; lessons on 7, 14, 21, 28 Jan from
+the package; on 2 Feb one extra lesson paid on the spot in cash.
+- **Received:** Jan ₪1,500 (threshold). Feb ₪150 cash (cash table, not in threshold).
+- **Earned:** Jan 4 × 150 = ₪600 (6 left). Feb ₪150 (still 6 left).
+- **Prepaid** at end of January: 6 × ₪150 = ₪900.
 
 ## 5. Business source B — Classes (chugim)
 
+*(v0.4 — rebuilt after the user's review: groups are defined by grades + time, semesters belong
+to each group with exact dates and their own price, children enroll per semester.)*
+
 ### 5.1 Structure
 ```
-Semester  (e.g. "Sep 2026 – Jan 2027")
-  └─ School
-       └─ Group   (day + time, hours per week, price per child)
-            └─ Child (enrollment)
-                 └─ Payments (one or many, any method)
+School
+  └─ Group            grades (e.g. "1st–3rd") + day + time window
+       ├─ Semester     start date, end date, number of lessons, price per child
+       └─ Child        name, parent, phone — belongs to one group
+            └─ Enrollment   child × semester (price, start date)
+                 └─ Payment   date, amount, method, receipt — for that child and that semester
 ```
 
-| Entity     | Fields                                                                 |
-|------------|------------------------------------------------------------------------|
-| Semester   | name, start month, end month (two per school year: Sep–Jan, Feb–Jun)   |
-| School     | name, note                                                             |
-| Group      | semester, school, group name, day, start time, hours per week, number of lessons in the semester, price per child for the semester |
-| Enrollment | group, child name, parent name, parent phone (optional), start month (default = semester start), price (default = proportional, editable), note |
-| Payment    | enrollment, date, amount, method, receipt status, receipt number, note |
+| Entity     | Fields |
+|------------|--------|
+| School     | name, note |
+| Group      | school, grades (free text, e.g. "1st–3rd"), day, start time, end time, active |
+| Semester   | group, name (e.g. "Sem. 1 2026–27"), start date, end date, number of lessons, price per child |
+| Child      | name, parent name, parent phone, group, note |
+| Enrollment | child, semester, start date (default = semester start), price (default = pro rata by days, editable), note |
+| Payment    | enrollment (= child + semester), date, amount, method, receipt status, receipt number, note |
 
-- Both semesters use the same structure; number of lessons, hours and price can differ
-  between groups, schools and semesters.
-- New semester: "copy groups from previous semester" — then adjust lessons / hours / prices.
+- Each group has its own semesters, so schools and age groups can start and end on different dates
+  and change price from one semester to the next.
+- A child belongs to one group, and is **enrolled per semester**. When a group starts a new
+  semester, one click carries over the children who continue; a child who left is simply not
+  enrolled and owes nothing for it.
+- **Payments are entered separately**, for a child and one of their semesters (the current one by
+  default). A first payment can also be entered while enrolling.
 
-### 5.2 Joining mid-semester — proportional price
-Default price = group price × months left (from start month to semester end) ÷ semester months.
-Rounded to the nearest ₪1 and can be edited by hand.
-Example: ₪1,000 for Sep–Jan (5 months), child joins in November → 3/5 → ₪600.
+### 5.2 Joining late — pro rata by days
+Default price = semester price × days from the child's start date to the semester end ÷ days in
+the semester. Rounded to ₪1, editable.
+Example: ₪1,000 for 1 Sep 2026 – 31 Jan 2027 (153 days); joins 1 Nov (92 days left) → ₪601.
 
-### 5.3 Calculations per child
-- **Paid so far** = sum of payments.
-- **Balance** = child's price − paid so far → status: Paid ✓ / Partial / Not paid.
-- **Earned per month** = child's price ÷ number of months from start month to semester end.
+### 5.3 Calculations per child and semester
+- **Paid** = payments for that enrollment. **Balance** = price − paid → Paid ✓ / Partial / Not paid.
+- **Earned per month** = price × days of the month inside the child's period ÷ days in the period.
 
 ### 5.4 Example
-Group "Sunday 16:00, School A", ₪1,000 per child, Sep–Jan (5 months).
-Parent pays ₪600 in September (Bit) and ₪400 in November (cash).
+School A, group "1st–3rd, Sunday 16:00–17:00", semester 1 Sep 2026 – 31 Jan 2027, ₪1,000.
+Parent pays ₪600 on 5 Sep (Bit) and ₪400 on 10 Nov (cash).
 - **Received:** Sep ₪600 (threshold), Nov ₪400 (cash table, not in threshold).
-- **Earned:** ₪200 in each month Sep–Jan.
-- In October: prepaid ₪200, balance ₪400.
+- **Earned:** Sep 30/153 × 1,000 = ₪196; Oct and Dec ₪203 (31 days); Nov ₪196; Jan ₪203.
+- Only January 2027 belongs to the tracked year (SPEC 12a); the 2026 months feed earned/prepaid only.
 
 ## 6. Salary
 One entry per month: month, net amount (₪), note.
@@ -212,6 +238,16 @@ Expenses, multiple currencies, multiple users, phone/cloud access, issuing recei
 
 ## 12. Open questions
 None at the moment.
+
+## 12a. Starting year: 2027
+- **2027 is the first year the app tracks.** Home, summaries, charts and the accountant report
+  start at January 2027; the year pickers never go before 2027.
+- **2026 entries are background only.** Payments and packages from 2026 may be entered so that
+  money paid in advance (a semester paid in September 2026, a package bought in December 2026)
+  shows up correctly in the *earned* and *prepaid* numbers of 2027 months. They never count
+  toward the 2027 threshold, and 2026 is not shown as a year of its own anywhere.
+- **Before January 2027** (now), the home screen already shows January 2027: threshold at ₪0,
+  plus what was already paid in advance for it.
 
 ## 13. Decisions log
 - Cheques count on the date received; no due-date tracking.

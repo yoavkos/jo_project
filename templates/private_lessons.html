@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+  {% with button_text = t("new_lesson"), button_dialog = "/dialog/private" %}{% include "private_head.html" %}{% endwith %}
+
+  <div class="toolbar">
+    <div class="month-nav">
+      <a href="?month={{ previous }}" class="icon-button" aria-label="←">‹</a>
+      <strong>{{ month(month_value) }}</strong>
+      <a href="?month={{ next }}" class="icon-button" aria-label="→">›</a>
+    </div>
+    <p class="muted">{{ count }} {{ t("lessons_short") }} · {{ money(total) }}</p>
+  </div>
+
+  {% if rows %}
+    <table>
+      <tr><th>{{ t("date") }}</th><th>{{ t("client") }}</th><th class="number">{{ t("lesson_count") }}</th>
+          <th>{{ t("how_paid") }}</th><th class="number">{{ t("worth") }}</th><th></th></tr>
+      {% for l in rows %}
+        <tr>
+          <td>{{ day(l.date) }}</td>
+          <td><a href="/clients/{{ l.client.id }}">{{ l.client.name }}</a></td>
+          <td class="number">{{ l.count }}</td>
+          <td>
+            {% if l.kind == "spot" %}<span class="chip">{{ t("kind_spot") }} · {{ t("method_" + l.method) }}</span>
+            {% elif l.unpaid %}<span class="chip warn">{{ t("without_package") }}</span>
+            {% else %}<span class="chip">{{ t("kind_package") }}</span>{% endif %}
+          </td>
+          <td class="number">{{ money(l.worth) }}</td>
+          <td class="row-actions">
+            <a href="#" data-dialog="/dialog/private?lesson_id={{ l.id }}">{{ t("edit") }}</a>
+            <form method="post" action="/lessons/{{ l.id }}/delete" onsubmit='return confirm({{ t("confirm_delete")|tojson }})'>
+              <button class="link">{{ t("delete") }}</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <div class="empty"><p>{{ t("no_lessons_month") }}</p>
+      <a href="#" class="btn" data-dialog="/dialog/private">{{ t("new_lesson") }}</a></div>
+  {% endif %}
+{% endblock %}

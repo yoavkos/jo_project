@@ -1,4 +1,5 @@
 <!doctype html>
+{% from "icons.html" import icon %}
 <html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
@@ -6,24 +7,45 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <header>
-    <strong>{{ t("app_name") }}</strong>
-    <nav>
-      <a href="/">{{ t("dashboard") }}</a>
-      <a href="/lessons">{{ t("lessons") }}</a>
-      <a href="/classes">{{ t("classes") }}</a>
-      <a href="/salary">{{ t("salary") }}</a>
-      <a href="/summary/month">{{ t("summaries") }}</a>
-      <a href="/report/">{{ t("accountant_report") }}</a>
-      <a href="/settings">{{ t("settings") }}</a>
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">₪</span><span>{{ t("app_name") }}</span></div>
+    <nav class="nav">
+      {# link, the path every page of that section starts with, text, icon #}
+      {% for href, section, key, name in [("/", "/", "dashboard", "home"), ("/lessons", "/lessons", "lessons", "lesson"),
+                                          ("/classes", "/classes", "classes", "classes"), ("/salary", "/salary", "salary", "salary"),
+                                          ("/summary/month", "/summary", "summaries", "chart"),
+                                          ("/report/", "/report", "accountant_report", "report")] %}
+        {% set active = request.path == "/" if section == "/" else request.path.startswith(section)
+                        or (section == "/lessons" and request.path.startswith("/clients")) %}
+        <a href="{{ href }}" class="{{ 'active' if active }}">{{ icon(name) }}<span>{{ t(key) }}</span></a>
+      {% endfor %}
     </nav>
-    <span class="languages">
-      <a href="/language/en" {% if lang == "en" %}class="current"{% endif %}>EN</a>
-      <a href="/language/fr" {% if lang == "fr" %}class="current"{% endif %}>FR</a>
-    </span>
-  </header>
-  <main>
-    {% block content %}{% endblock %}
-  </main>
+    <div class="sidebar-bottom">
+      <a href="/settings" class="nav-link {{ 'active' if request.path.startswith('/settings') }}">{{ icon("settings") }}<span>{{ t("settings") }}</span></a>
+      <div class="language">
+        <a href="/language/en" class="{{ 'current' if lang == 'en' }}">EN</a>
+        <a href="/language/fr" class="{{ 'current' if lang == 'fr' }}">FR</a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="page">
+    <header class="topbar">
+      <details class="add-menu">
+        <summary class="add-button">{{ icon("plus", 18) }}<span>{{ t("add") }}</span></summary>
+        <div class="menu">
+          <a href="/lessons" data-dialog="/dialog/private">{{ icon("lesson") }}<span><strong>{{ t("add_private_lesson") }}</strong><small>{{ t("add_private_lesson_hint") }}</small></span></a>
+          <a href="/classes">{{ icon("classes") }}<span><strong>{{ t("add_enrollment") }}</strong><small>{{ t("add_enrollment_hint") }}</small></span></a>
+          <a href="/salary">{{ icon("salary") }}<span><strong>{{ t("add_school_salary") }}</strong><small>{{ t("add_school_salary_hint") }}</small></span></a>
+        </div>
+      </details>
+    </header>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <dialog id="modal" class="dialog"></dialog>
+  <dialog id="subdialog" class="dialog small"></dialog>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>

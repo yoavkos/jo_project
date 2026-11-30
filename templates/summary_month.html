@@ -21,7 +21,7 @@
       <tr><th>{{ t("name") }}</th><th class="number">{{ t("lesson_count") }}</th><th class="number">{{ t("earned") }}</th><th class="number">{{ t("left_after") }}</th></tr>
       {% for row in private %}
         <tr>
-          <td><a href="/lessons/client/{{ row.client.id }}">{{ row.client.name }}</a></td>
+          <td><a href="/clients/{{ row.client.id }}">{{ row.client.name }}</a></td>
           <td class="number">{{ row.count }}{% if row.unpaid %} <span class="warning">({{ row.unpaid }} {{ t("without_package") }})</span>{% endif %}</td>
           <td class="number">{{ money(row.amount) }}</td>
           <td class="number">{{ row.left }}</td>

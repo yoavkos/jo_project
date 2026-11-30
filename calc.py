@@ -29,10 +29,11 @@ def add_months(month, count):
 # --- Private lessons ----------------------------------------------------------
 
 def allocate_lessons(data):
-    """Take each month's lessons from the client's packages, oldest package first.
+    """Say what each lesson was worth, in date order.
 
-    Returns one row per (month, client, package) with the number of lessons and the price.
-    Lessons with no package left get package_id None and price 0.
+    Lessons paid on the spot keep their own price (spot=True). Lessons from a package are taken
+    from the client's packages, oldest package first; lessons with no package left get
+    package_id None and price 0. Returns one row per (lesson, package) with month, count and price.
     """
     left = {}  # package id -> lessons not used yet
     packages_of = {}  # client id -> packages, oldest first
@@ -41,23 +42,26 @@ def allocate_lessons(data):
         packages_of.setdefault(package["client_id"], []).append(package)
 
     allocations = []
-    for entry in sorted(data["Lessons"], key=lambda l: (l["month"], l["id"])):
-        to_place = entry["count"]
-        for package in packages_of.get(entry["client_id"], []):
+    for lesson in sorted(data["Lessons"], key=lambda l: (l["date"], l["id"])):
+        if lesson["kind"] == "spot":
+            allocations.append(_allocation(lesson, None, lesson["count"], lesson["price"], spot=True))
+            continue
+        to_place = lesson["count"]
+        for package in packages_of.get(lesson["client_id"], []):
             used = min(to_place, left[package["id"]])
             if used:
                 left[package["id"]] -= used
                 to_place -= used
-                allocations.append(_allocation(entry, package["id"], used, package["price"]))
+                allocations.append(_allocation(lesson, package["id"], used, package["price"]))
         if to_place:
-            allocations.append(_allocation(entry, None, to_place, 0))
+            allocations.append(_allocation(lesson, None, to_place, 0))
     return allocations
 
 
-def _allocation(entry, package_id, count, price):
+def _allocation(lesson, package_id, count, price, spot=False):
     """Build one allocation row."""
-    return {"month": entry["month"], "client_id": entry["client_id"],
-            "package_id": package_id, "count": count, "price": price}
+    return {"month": lesson["date"][:7], "client_id": lesson["client_id"], "lesson_id": lesson["id"],
+            "package_id": package_id, "count": count, "price": price, "spot": spot}
 
 
 def lessons_left(data, client_id, until_month="9999-12"):
@@ -73,7 +77,7 @@ def client_month(data, client_id, month):
     return {
         "count": sum(a["count"] for a in rows),
         "amount": round(sum(a["count"] * a["price"] for a in rows), 2),
-        "unpaid": sum(a["count"] for a in rows if a["package_id"] is None),
+        "unpaid": sum(a["count"] for a in rows if a["package_id"] is None and not a["spot"]),
         "left": lessons_left(data, client_id, month),
     }
 
@@ -150,17 +154,20 @@ def earned(data, month):
 
 
 def business_payments(data):
-    """Every business payment in one list: packages (paid up front) and class payments.
+    """Every business payment in one list: packages, lessons paid on the spot, and class payments.
 
     Each keeps the sheet and id of the row it came from, so pages can link back to it.
     """
     packages = [{"date": p["date"], "amount": p["lessons"] * p["price"], "method": p["method"],
                  "receipt": p["receipt"], "receipt_no": p.get("receipt_no"), "source": "private",
                  "sheet": "Packages", "id": p["id"]} for p in data["Packages"]]
+    spot = [{"date": l["date"], "amount": l["count"] * l["price"], "method": l["method"],
+             "receipt": l["receipt"], "receipt_no": l.get("receipt_no"), "source": "private",
+             "sheet": "Lessons", "id": l["id"]} for l in data["Lessons"] if l["kind"] == "spot"]
     classes = [{"date": p["date"], "amount": p["amount"], "method": p["method"],
                 "receipt": p["receipt"], "receipt_no": p.get("receipt_no"), "source": "classes",
                 "sheet": "ClassPayments", "id": p["id"]} for p in data["ClassPayments"]]
-    return packages + classes
+    return packages + spot + classes
 
 
 def received(data, month, include_cash=True):

@@ -1,0 +1,19 @@
+{# Price, payment method and receipt, shared by packages and lessons paid on the spot. Needs: row, price_label, chosen #}
+<div class="form-grid">
+  <label>{{ price_label }} (₪)
+    <input type="number" name="price" min="0.01" step="0.01" data-client-price
+           value="{{ row.price if row.price else (chosen.price if chosen and chosen.price else '') }}" required>
+  </label>
+  <label>{{ t("method") }}
+    <select name="method" required>
+      <option value=""></option>
+      {% for m in methods %}<option value="{{ m }}" {{ "selected" if row.method == m }}>{{ t("method_" + m) }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>{{ t("receipt") }}
+    <select name="receipt">
+      {% for r in receipts %}<option value="{{ r }}" {{ "selected" if (row.receipt or "pending") == r }}>{{ t("receipt_" + r) }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>{{ t("receipt_no") }} <input type="text" name="receipt_no" value="{{ row.receipt_no or '' }}"></label>
+</div>

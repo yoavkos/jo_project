@@ -9,14 +9,20 @@ def empty():
     return {sheet: [] for sheet in ("Packages", "Lessons", "Semesters", "Groups", "Enrollments", "ClassPayments", "Salary")}
 
 
+def lesson(lesson_id, client_id, date, count=1, kind="package", price=None, method=None, receipt=None):
+    """One lesson row: from a package, or paid on the spot (kind='spot') with price and method."""
+    return {"id": lesson_id, "client_id": client_id, "date": date, "count": count, "kind": kind,
+            "price": price, "method": method, "receipt": receipt, "receipt_no": None}
+
+
 @pytest.fixture
 def dana():
-    """SPEC 4.4: Dana buys 10 lessons x ₪150 on 3 Jan by Bit, takes 4 in Jan and 3 in Feb."""
+    """SPEC 4.5: 10 lessons x ₪150 bought 3 Jan by Bit; 4 package lessons in Jan; 1 cash lesson on 2 Feb."""
     data = empty()
     data["Packages"] = [{"id": 1, "client_id": 1, "date": "2027-01-03", "lessons": 10, "price": 150,
                          "method": "bit", "receipt": "pending"}]
-    data["Lessons"] = [{"id": 1, "client_id": 1, "month": "2027-01", "count": 4},
-                       {"id": 2, "client_id": 1, "month": "2027-02", "count": 3}]
+    data["Lessons"] = [lesson(i, 1, f"2027-01-{day:02}") for i, day in enumerate((7, 14, 21, 28), start=1)]
+    data["Lessons"].append(lesson(5, 1, "2027-02-02", kind="spot", price=150, method="cash", receipt="none"))
     return data
 
 
@@ -41,23 +47,24 @@ def test_months_between_crosses_the_year():
 
 # --- Private lessons (SPEC 4.4) -----------------------------------------------
 
-def test_dana_received_all_in_january(dana):
-    """The whole package counts as received in the month it was paid."""
+def test_dana_received(dana):
+    """The package counts in January; the cash lesson counts in February, but not toward the threshold."""
     assert calc.received(dana, "2027-01")["private"] == 1500
-    assert calc.received(dana, "2027-02")["private"] == 0
+    assert calc.received(dana, "2027-02")["private"] == 150
+    assert calc.received(dana, "2027-02", include_cash=False)["private"] == 0
 
 
 def test_dana_earned_by_lessons_given(dana):
-    """Earned follows the lessons given: 4 x 150 in Jan, 3 x 150 in Feb."""
+    """Earned follows the lessons given: 4 x 150 in Jan, the spot lesson's 150 in Feb."""
     assert calc.earned(dana, "2027-01")["private"] == 600
-    assert calc.earned(dana, "2027-02")["private"] == 450
+    assert calc.earned(dana, "2027-02")["private"] == 150
 
 
 def test_dana_lessons_left_and_prepaid(dana):
-    """6 lessons left after Jan, 3 after Feb; prepaid after Feb is 3 x 150."""
+    """6 left after Jan; the spot lesson doesn't touch the package, so still 6 after Feb."""
     assert calc.lessons_left(dana, 1, "2027-01") == 6
-    assert calc.lessons_left(dana, 1, "2027-02") == 3
-    assert calc.prepaid(dana, "2027-02")["private"] == 450
+    assert calc.lessons_left(dana, 1, "2027-02") == 6
+    assert calc.prepaid(dana, "2027-01")["private"] == 900
 
 
 def test_add_months_crosses_years():
@@ -68,8 +75,9 @@ def test_add_months_crosses_years():
 
 
 def test_dana_client_month_row(dana):
-    """SPEC 4.4 monthly row: Dana | 4 lessons | ₪600 | 6 left."""
+    """Monthly rows: Jan 4 lessons ₪600, 6 left; Feb 1 spot lesson ₪150, still 6 left."""
     assert calc.client_month(dana, 1, "2027-01") == {"count": 4, "amount": 600, "unpaid": 0, "left": 6}
+    assert calc.client_month(dana, 1, "2027-02") == {"count": 1, "amount": 150, "unpaid": 0, "left": 6}
 
 
 def test_lessons_use_oldest_package_first_then_run_out():
@@ -79,12 +87,9 @@ def test_lessons_use_oldest_package_first_then_run_out():
         {"id": 1, "client_id": 1, "date": "2027-01-01", "lessons": 2, "price": 100},
         {"id": 2, "client_id": 1, "date": "2027-02-01", "lessons": 2, "price": 120},
     ]
-    data["Lessons"] = [{"id": 1, "client_id": 1, "month": "2027-02", "count": 5}]
-    assert calc.allocate_lessons(data) == [
-        {"month": "2027-02", "client_id": 1, "package_id": 1, "count": 2, "price": 100},
-        {"month": "2027-02", "client_id": 1, "package_id": 2, "count": 2, "price": 120},
-        {"month": "2027-02", "client_id": 1, "package_id": None, "count": 1, "price": 0},
-    ]
+    data["Lessons"] = [lesson(1, 1, "2027-02-10", count=5)]
+    assert [(a["package_id"], a["count"], a["price"]) for a in calc.allocate_lessons(data)] == [
+        (1, 2, 100), (2, 2, 120), (None, 1, 0)]
     assert calc.earned(data, "2027-02")["private"] == 440
     assert calc.lessons_left(data, 1, "2027-02") == 0
     assert calc.client_month(data, 1, "2027-02")["unpaid"] == 1
@@ -92,7 +97,7 @@ def test_lessons_use_oldest_package_first_then_run_out():
 
 def test_lessons_of_one_client_never_use_another_clients_package(dana):
     """A client without a package gets lessons with no price, Dana's package is untouched."""
-    dana["Lessons"].append({"id": 3, "client_id": 2, "month": "2027-01", "count": 1})
+    dana["Lessons"].append(lesson(6, 2, "2027-01-15"))
     assert calc.lessons_left(dana, 1, "2027-01") == 6
     assert calc.earned(dana, "2027-01")["private"] == 600
 

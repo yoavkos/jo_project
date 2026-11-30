@@ -106,6 +106,26 @@ def test_read_all_returns_every_sheet():
     assert data["Clients"][0]["name"] == "Dana"
 
 
+def test_old_file_is_upgraded_by_column_name(data_folder):
+    """A file from an older version keeps its data under the new columns; old monthly lessons get a date."""
+    from openpyxl import Workbook
+    old = Workbook()
+    old.active.title = "Clients"
+    old["Clients"].append(["id", "name", "phone", "note", "active"])
+    old["Clients"].append([1, "Dana", "050", None, True])
+    old.create_sheet("Lessons").append(["id", "client_id", "month", "count", "note"])
+    old["Lessons"].append([1, 1, "2027-01", 4, None])
+    old.save(data_folder / "income.xlsx")
+
+    data = storage.read_all()
+    assert data["Clients"] == [{"id": 1, "name": "Dana", "parent": None, "phone": "050", "email": None,
+                                "address": None, "price": None, "note": None, "active": True}]
+    assert data["Lessons"][0] == {"id": 1, "client_id": 1, "date": "2027-01-01", "count": 4, "kind": "package",
+                                       "price": None, "method": None, "receipt": None, "receipt_no": None, "note": None}
+    assert data["Salary"] == []  # a sheet the old file didn't have
+    assert not (data_folder / "backups").exists()  # reading alone never writes
+
+
 def test_backup_before_each_write_keeps_newest(data_folder, monkeypatch):
     """Every write makes a backup, and only the newest copies are kept."""
     monkeypatch.setattr(storage, "BACKUPS_KEPT", 3)

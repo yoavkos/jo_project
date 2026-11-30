@@ -53,7 +53,27 @@ milestone can be tried on her MacBook, not only on Windows.
 | 10 | **Charts** — stability chart, cumulative threshold chart | Charts render offline |
 | 11 | **Accountant report** — period picker, method × receipt status table, payments list, export | Exported file opens in Excel with the right totals |
 | 12 | **Settings + French** — settings page, full `fr.json`, number/date formats | Every screen fully in French after one click |
-| 13 | **Release** — demo-data script, first install on her MacBook (INSTALL.md), final check of all screens on the Mac, version 1.0 release | She uses it on real data |
+| 13 | **Redesign + fixes** — new look agreed on one screen first (home), then applied to all screens; the user's list of odd behaviours; 2027 as the first year (SPEC 12a) | The user approves the look and every item on the list |
+| 14 | **Release** — demo-data script, first install on her MacBook (INSTALL.md), final check of all screens on the Mac, version 1.0 release | She uses it on real data |
+
+## 3a. Milestone 13 — change list (from the user, after seeing the app)
+1. **Navigation in a left sidebar** instead of the top row.
+2. **Simple home screen:** yearly status (threshold, room left, safe monthly average) and this
+   month's status only — no quick-action buttons, no "add" links.
+3. **"+" button, top right, on every screen**, opening a menu of three:
+   - **Private lesson** — the form starts with a choice: *a lesson that happened* (client, date,
+     number of lessons) or *a new package* (client, lessons, price, payment method, receipt).
+     A side option inside the form adds a new client without leaving it.
+   - **Class enrollment** — new child in a group, with an optional first payment (amount,
+     method, receipt). A side option inside the form adds a new group (school name, day, time,
+     hours, lessons, price) without leaving it.
+   - **Salary from the school** — month and net amount.
+4. Forms open as a **centered pop-up** over a dimmed screen; the side option (new client /
+   new group) opens inside the same pop-up and keeps what was already typed.
+5. **2027 is the first year** (SPEC 12a): home shows January 2027 until it starts; year pickers
+   start at 2027; 2026 entries only feed earned/prepaid.
+6. **New look for everything**, agreed on the home screen first, then applied to every screen.
+7. *(more items from the user to come)*
 
 ## 4. Testing
 - `pytest` for `storage.py` and `calc.py`, run on Windows and in the Mac build workflow.

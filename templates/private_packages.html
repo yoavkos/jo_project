@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+  {% with button_text = t("new_package"), button_dialog = "/dialog/private?tab=package" %}{% include "private_head.html" %}{% endwith %}
+
+  {% if rows %}
+    <table>
+      <tr><th>{{ t("date") }}</th><th>{{ t("client") }}</th><th class="number">{{ t("lesson_count") }}</th>
+          <th class="number">{{ t("used") }}</th><th class="number">{{ t("left") }}</th><th class="number">{{ t("total") }}</th>
+          <th>{{ t("method") }}</th><th>{{ t("receipt") }}</th><th></th></tr>
+      {% for p in rows %}
+        <tr>
+          <td>{{ day(p.date) }}</td>
+          <td><a href="/clients/{{ p.client.id }}">{{ p.client.name }}</a></td>
+          <td class="number">{{ p.lessons }} × {{ money(p.price) }}</td>
+          <td class="number">{{ p.used }}</td>
+          <td class="number"><strong>{{ p.left }}</strong></td>
+          <td class="number">{{ money(p.lessons * p.price) }}</td>
+          <td>{{ t("method_" + p.method) }}</td>
+          <td><span class="chip {{ 'warn' if p.receipt == 'pending' }}">{{ t("receipt_" + p.receipt) }}{% if p.receipt_no %} #{{ p.receipt_no }}{% endif %}</span></td>
+          <td class="row-actions">
+            <a href="#" data-dialog="/dialog/private?package_id={{ p.id }}">{{ t("edit") }}</a>
+            <form method="post" action="/packages/{{ p.id }}/delete" onsubmit='return confirm({{ t("confirm_delete")|tojson }})'>
+              <button class="link">{{ t("delete") }}</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <div class="empty"><p>{{ t("no_packages") }}</p>
+      <a href="#" class="btn" data-dialog="/dialog/private?tab=package">{{ t("new_package") }}</a></div>
+  {% endif %}
+{% endblock %}

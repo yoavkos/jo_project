@@ -21,7 +21,7 @@ def month():
     except FormError:
         month_value = this_month()
     data = storage.read_all()
-    client_ids = {row["client_id"] for row in data["Lessons"] if row["month"] == month_value}
+    client_ids = {row["client_id"] for row in data["Lessons"] if row["date"][:7] == month_value}
     private = sorted(({"client": find(data["Clients"], cid), **calc.client_month(data, cid, month_value)}
                       for cid in client_ids), key=lambda row: row["client"]["name"].lower())
     groups = []
