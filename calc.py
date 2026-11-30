@@ -288,6 +288,6 @@ def threshold(data, current_month, limit=THRESHOLD, include_cash=False):
         "percent": round(percent, 1),
         "room_left": round(room_left, 2),
         "months_left": months_left,
-        "safe_monthly": round(room_left / months_left, 2),
+        "safe_monthly": round(room_left / months_left),  # a guide figure: whole shekels
         "level": "green" if percent < 80 else "orange" if percent < 95 else "red",
     }
