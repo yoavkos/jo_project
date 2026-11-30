@@ -1,5 +1,6 @@
 <!doctype html>
 {% from "icons.html" import icon %}
+{% from "logo.html" import logo %}
 <html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
@@ -9,11 +10,12 @@
 </head>
 <body>
   <aside class="sidebar">
-    <div class="brand"><span class="logo">₪</span><span>{{ t("app_name") }}</span></div>
+    <a href="/" class="brand">{{ logo(96) }}<span>{{ t("app_name") }}</span></a>
     <nav class="nav">
       {# link, the path every page of that section starts with, text, icon #}
       {% for href, section, key, name in [("/", "/", "dashboard", "home"), ("/lessons", "/lessons", "lessons", "lesson"),
                                           ("/classes", "/classes", "classes", "classes"), ("/salary", "/salary", "salary", "salary"),
+                                          ("/expenses/", "/expenses", "expenses", "expense"),
                                           ("/summary/month", "/summary", "summaries", "chart"),
                                           ("/report/", "/report", "accountant_report", "report")] %}
         {% set active = request.path == "/" if section == "/" else request.path.startswith(section)
@@ -31,17 +33,6 @@
   </aside>
 
   <div class="page">
-    <header class="topbar">
-      <details class="add-menu">
-        <summary class="add-button">{{ icon("plus", 18) }}<span>{{ t("add") }}</span></summary>
-        <div class="menu">
-          <a href="/lessons" data-dialog="/dialog/private">{{ icon("lesson") }}<span><strong>{{ t("add_private_lesson") }}</strong><small>{{ t("add_private_lesson_hint") }}</small></span></a>
-          <a href="/classes/students" data-dialog="/classes/dialog/student">{{ icon("classes") }}<span><strong>{{ t("add_enrollment") }}</strong><small>{{ t("add_enrollment_hint") }}</small></span></a>
-          <a href="/classes/" data-dialog="/classes/dialog/enrollment">{{ icon("report") }}<span><strong>{{ t("new_class_payment") }}</strong><small>{{ t("new_class_payment_hint") }}</small></span></a>
-          <a href="/salary">{{ icon("salary") }}<span><strong>{{ t("add_school_salary") }}</strong><small>{{ t("add_school_salary_hint") }}</small></span></a>
-        </div>
-      </details>
-    </header>
     <main>
       {% block content %}{% endblock %}
     </main>

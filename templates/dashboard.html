@@ -1,62 +1,57 @@
 {% extends "base.html" %}
+{# Home: one screen, nothing to click except the three small links at the bottom. #}
 {% block content %}
-  <div class="page-head">
-    <p class="eyebrow">{{ month(month_value) }}</p>
+  <div class="dash-head">
     <h1>{{ t("dashboard") }}</h1>
+    <span class="muted">{{ month(month_value) }}</span>
   </div>
 
   {% set level = threshold.level %}
-  <section class="card hero">
-    <div class="hero-top">
-      <div>
+  <div class="dash">
+    <section class="card dash-threshold">
+      <div class="hero-top">
         <p class="label">{{ t("threshold_title") }} {{ month_value[:4] }}</p>
-        <p class="big-number">{{ money(threshold.received) }}<span class="of"> / {{ money(threshold.limit) }}</span></p>
+        <span class="pill {{ level }}">{{ t("level_" + level) }}</span>
       </div>
-      <span class="pill {{ level }}">{{ t("level_" + level) }}</span>
-    </div>
-    <div class="progress" role="img" aria-label="{{ percent(threshold.percent) }}">
-      <div class="progress-fill {{ level }}" style="width: {{ [threshold.percent, 100]|min }}%"></div>
-      <span class="progress-mark" style="left: 80%"></span>
-    </div>
-    <p class="progress-legend">
-      <span>{{ percent(threshold.percent) }} {{ t("of_the_limit") }}</span>
-      {% if not include_cash %}<span>{{ t("without_cash") }}</span>{% endif %}
-    </p>
-    <div class="stats two">
-      <div class="stat">
-        <span class="label">{{ t("room_left") }}</span>
-        <strong>{{ money(threshold.room_left) }}</strong>
+      <p class="dash-big">{{ money(threshold.received) }}<span class="of"> / {{ money(threshold.limit) }}</span></p>
+      <div class="progress" role="img" aria-label="{{ percent(threshold.percent) }}">
+        <div class="progress-fill {{ level }}" style="width: {{ [threshold.percent, 100]|min }}%"></div>
+        <span class="progress-mark" style="left: 80%"></span>
       </div>
-      <div class="stat">
-        <span class="label">{{ t("safe_monthly") }}</span>
-        <strong>{{ money(threshold.safe_monthly) }}</strong>
-        <small>{{ threshold.months_left }} {{ t("months_left") }}</small>
+      <p class="progress-legend">
+        <span>{{ percent(threshold.percent) }} {{ t("of_the_limit") }}</span>
+        {% if not include_cash %}<span>{{ t("without_cash") }}</span>{% endif %}
+      </p>
+      <div class="dash-pair">
+        <div><span class="label">{{ t("room_left") }}</span><strong>{{ money(threshold.room_left) }}</strong></div>
+        <div><span class="label">{{ t("safe_monthly") }}</span><strong>{{ money(threshold.safe_monthly) }}</strong>
+          <small>{{ threshold.months_left }} {{ t("months_left") }}</small></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="card">
-    <h2 class="card-title">{{ t("this_month") }} · {{ month(month_value) }}</h2>
-    <div class="stats four">
-      <div class="stat">
-        <span class="label">{{ t("earned") }}</span>
-        <strong>{{ money(totals.earned) }}</strong>
-        <small>{{ t("lessons") }} {{ money(earned.private) }} · {{ t("classes") }} {{ money(earned.classes) }}</small>
+    <section class="card dash-month">
+      <p class="label">{{ t("this_month") }}</p>
+      <div class="dash-grid">
+        <div><span class="label">{{ t("work_this_month") }}</span><strong>{{ money(totals.earned) }}</strong>
+          <small>{{ t("lessons") }} {{ money(earned.private) }} · {{ t("classes") }} {{ money(earned.classes) }}</small></div>
+        <div><span class="label">{{ t("in_this_month") }}</span><strong>{{ money(totals.received) }}</strong>
+          <small>{{ t("of_which_cash") }} {{ money(totals.cash) }}</small></div>
+        <div><span class="label">{{ t("salary") }}</span><strong>{{ money(totals.salary) }}</strong></div>
+        <div><span class="label">{{ t("expenses") }}</span><strong>{{ money(expenses.cost) }}</strong></div>
       </div>
-      <div class="stat">
-        <span class="label">{{ t("received") }}</span>
-        <strong>{{ money(totals.received) }}</strong>
-        <small>{{ t("of_which_cash") }} {{ money(totals.cash) }}</small>
-      </div>
-      <div class="stat">
-        <span class="label">{{ t("salary") }}</span>
-        <strong>{{ money(totals.salary) }}</strong>
-      </div>
-      <div class="stat highlight">
-        <span class="label">{{ t("total_in") }}</span>
+      <div class="dash-total">
+        <span>{{ t("total_in") }}<small>{{ t("total_in_hint") }}</small></span>
         <strong>{{ money(totals.total) }}</strong>
-        <small>{{ t("total_in_hint") }}</small>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
+
+  <div class="dash-tiles">
+    <a href="/summary/month?month={{ month_value }}" class="dash-tile">
+      <span class="label">{{ t("paid_in_advance") }}</span><strong>{{ money(prepaid.total) }}</strong></a>
+    <a href="/classes/" class="dash-tile {{ 'warn' if owed }}">
+      <span class="label">{{ t("owed") }}</span><strong>{{ money(owed) }}</strong></a>
+    <a href="/receipts" class="dash-tile {{ 'warn' if waiting }}">
+      <span class="label">{{ t("waiting_receipt_short") }}</span><strong>{{ waiting }}</strong></a>
+  </div>
 {% endblock %}

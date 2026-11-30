@@ -139,3 +139,18 @@ def test_pages_open(client):
         assert client.get(url).status_code == 200, url
     page = client.get("/classes/").get_data(as_text=True)
     assert "Ha-Ela" in page and "Adi" in page
+
+
+def test_expense_pages_and_saving(client):
+    """An expense spread over 12 months is saved; pages and the dashboard open."""
+    answer = client.post("/expenses/save", data={"name": "Zoom", "date": "2026-10-03", "amount": "600",
+                                                 "category": "software", "method": "card", "spread": "on",
+                                                 "months": "12", "invoice": "on"})
+    assert answer.get_json()["ok"]
+    assert storage.read("Expenses")[0]["months"] == 12
+    one_time = client.post("/expenses/save", data={"name": "Print", "date": "2026-10-04", "amount": "40",
+                                                   "category": "materials", "method": "cash", "months": "12"})
+    assert one_time.get_json()["ok"] and storage.read("Expenses")[1]["months"] == 1  # not ticked: one month
+    for url in ["/", "/expenses/?month=2026-10", "/expenses/dialog", "/expenses/dialog?id=1"]:
+        assert client.get(url).status_code == 200, url
+    assert "₪50" in client.get("/expenses/?month=2027-02").get_data(as_text=True)

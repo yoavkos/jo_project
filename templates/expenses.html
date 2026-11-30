@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% block content %}
+  <div class="page-head split">
+    <h1>{{ t("expenses") }}</h1>
+    <a href="#" class="btn primary" data-dialog="/expenses/dialog">{{ icon("plus", 16) }}{{ t("new_expense") }}</a>
+  </div>
+
+  <div class="toolbar">
+    <div class="month-nav">
+      <a href="?month={{ previous }}" class="icon-button" aria-label="←">‹</a>
+      <strong>{{ month(month_value) }}</strong>
+      <a href="?month={{ next }}" class="icon-button" aria-label="→">›</a>
+    </div>
+  </div>
+
+  <div class="stats three">
+    <div class="stat highlight"><small>{{ t("expense_cost_month") }}</small><strong>{{ money(totals.cost) }}</strong>
+      <small>{{ t("expense_cost_month_hint") }}</small></div>
+    <div class="stat"><small>{{ t("expense_paid_month") }}</small><strong>{{ money(totals.paid) }}</strong>
+      <small>{{ t("expense_paid_month_hint") }}</small></div>
+    <div class="stat"><small>{{ t("expense_year_so_far") }} {{ month_value[:4] }}</small><strong>{{ money(year_cost) }}</strong>
+      <small>{{ t("expense_year_hint") }}</small></div>
+  </div>
+
+  {% if rows %}
+    <table class="clickable spaced">
+      <tr><th>{{ t("date") }}</th><th>{{ t("expense") }}</th><th>{{ t("category") }}</th><th>{{ t("method") }}</th>
+          <th class="number">{{ t("amount") }}</th><th class="number">{{ t("this_month_share") }}</th><th>{{ t("invoice") }}</th></tr>
+      {% for e in rows %}
+        <tr data-dialog="/expenses/dialog?id={{ e.id }}">
+          <td class="nowrap">{{ day(e.date) }}</td>
+          <td><strong>{{ e.name }}</strong>{% if e.description %}<br><small class="muted">{{ e.description }}</small>{% endif %}</td>
+          <td><span class="chip">{{ t("category_" + e.category) }}</span></td>
+          <td>{{ t("method_" + e.method) }}</td>
+          <td class="number">{{ money(e.amount) }}</td>
+          <td class="number"><strong>{{ money(e.share) }}</strong>
+            {% if e.parts > 1 %}<br><small class="muted">{{ e.part }}/{{ e.parts }} {{ t("months_short") }}</small>{% endif %}</td>
+          <td>{% if e.invoice %}<span class="chip ok">✓</span>{% else %}<span class="chip warn">{{ t("no") }}</span>{% endif %}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <div class="empty"><p>{{ t("no_expenses_month") }}</p>
+      <a href="#" class="btn" data-dialog="/expenses/dialog">{{ t("new_expense") }}</a></div>
+  {% endif %}
+{% endblock %}

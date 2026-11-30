@@ -259,3 +259,16 @@ def test_group_paid_status_by_month(group):
     assert calc.group_paid_status(group, 1, "2026-11") == {"status": "paid", "unpaid": 0, "unpaid_work": 0}
     assert calc.group_paid_status(group, 1, "2026-12") == {"status": "advance", "unpaid": 0, "unpaid_work": 0}
     assert calc.group_paid_status(group, 1, "2027-03")["status"] == "paid"  # nobody in class: nothing owed
+
+
+# --- Expenses -------------------------------------------------------------------
+
+def test_expense_spread_over_a_year():
+    """A ₪1,200 Zoom subscription paid 10 Oct 2026 for 12 months: ₪100 a month Oct 2026 - Sep 2027."""
+    data = empty()
+    data["Expenses"] = [{"id": 1, "date": "2026-10-10", "amount": 1200, "months": 12},
+                        {"id": 2, "date": "2026-10-20", "amount": 50, "months": 1}]
+    assert calc.expenses_month(data, "2026-10") == {"cost": 150, "paid": 1250}
+    assert calc.expenses_month(data, "2027-09") == {"cost": 100, "paid": 0}
+    assert calc.expenses_month(data, "2027-10") == {"cost": 0, "paid": 0}
+    assert calc.expense_months(data["Expenses"][1]) == ["2026-10"]

@@ -3,6 +3,7 @@ from flask import Flask, abort, redirect, render_template, request
 
 import calc
 import classes
+import expenses
 import forms
 import private
 import report
@@ -17,6 +18,7 @@ app.register_blueprint(private.bp)
 app.register_blueprint(classes.bp)
 app.register_blueprint(summaries.bp)
 app.register_blueprint(report.bp)
+app.register_blueprint(expenses.bp)
 
 
 def language():
@@ -83,9 +85,12 @@ def dashboard():
     month = tracked_month()
     limit = setting(data, "threshold", calc.THRESHOLD)
     include_cash = bool(setting(data, "include_cash", False))
+    waiting = [p for p in calc.business_payments(data) if p["receipt"] == "pending"]
     return render_template("dashboard.html", month_value=month, include_cash=include_cash,
                            threshold=calc.threshold(data, month, limit, include_cash),
-                           totals=calc.month_totals(data, month), earned=calc.earned(data, month))
+                           totals=calc.month_totals(data, month), earned=calc.earned(data, month),
+                           expenses=calc.expenses_month(data, month), prepaid=calc.prepaid(data, month),
+                           owed=calc.owed(data), waiting=len(waiting))
 
 
 @app.route("/receipts")

@@ -142,6 +142,15 @@ receipt number, note.
   Example: Sep ₪196, Oct ₪203, Nov ₪196, Dec ₪203, Jan ₪203.
 - **Owed** = prices of the semesters not paid yet.
 
+## 5a. Expenses
+One row per expense: name, description, payment date, amount, category (teaching materials,
+software & subscriptions, equipment, travel, phone & internet, training, marketing, other),
+payment method (credit card, Bit, PayBox, transfer, cash, cheque), receipt / invoice yes/no.
+**Spread over months:** an expense can be spread over N months (a yearly Zoom subscription: 12);
+it then costs amount / N in each month from the month it was paid. The Expenses page shows, per
+month: the month's cost (spread parts), the money paid out, and the cost so far this year.
+Expenses don't change the income threshold.
+
 ## 6. Salary
 One entry per month: month, net amount (₪), note.
 Not part of the business threshold; included in the overall total.
@@ -253,3 +262,4 @@ None at the moment.
   carry-over, payments entered separately ("Class payment" in the + menu), earned spread by days.
 - v0.6: classes as a database (Schools / Groups / Students tabs) + Class management per semester;
   global S1/S2 semesters per school year; price per group; paid yes/no with payment details.
+- v0.7: the + button removed; one-screen dashboard; pink La Maitresse Decolle logo; Expenses.

@@ -46,6 +46,7 @@ def build(folder=DEMO_DIR):
         storage.set_setting("language", "en")
         add_private_lessons(storage)
         add_classes(storage)
+        add_expenses(storage)
         for month in ["2026-09", "2026-10", "2026-11", "2026-12", "2027-01", "2027-02", "2027-03"]:
             storage.add("Salary", {"month": month, "net": random.choice([6150, 6240, 6380, 6420])})
     return folder / "income.xlsx"
@@ -122,6 +123,25 @@ def class_payment(semester, start):
         return {"paid": False}
     method = random.choice(PAYMENT_METHODS)
     return {"paid": True, "pay_date": paid_on.isoformat(), "method": method, **receipt_for(method)}
+
+
+def add_expenses(storage):
+    """A yearly Zoom subscription, monthly phone bills, and a few one-time purchases."""
+    storage.add("Expenses", {"date": "2026-10-03", "name": "Zoom Pro", "description": "Yearly subscription",
+                             "category": "software", "amount": 590, "months": 12, "method": "card", "invoice": True})
+    storage.add("Expenses", {"date": "2026-09-15", "name": "Canva", "description": "Yearly plan",
+                             "category": "software", "amount": 420, "months": 12, "method": "card", "invoice": True})
+    for month in ["2026-10", "2026-11", "2026-12", "2027-01", "2027-02", "2027-03"]:
+        storage.add("Expenses", {"date": f"{month}-10", "name": "Phone", "description": "Monthly plan",
+                                 "category": "phone", "amount": 59, "months": 1, "method": "card", "invoice": True})
+    for when, name, description, category, amount, method in [
+            ("2026-10-12", "Workbooks", "French workbooks for the classes", "materials", 340, "card"),
+            ("2026-11-05", "Printing", "Worksheets, 300 pages", "materials", 75, "cash"),
+            ("2026-12-20", "Speaker", "Bluetooth speaker for class", "equipment", 249, "card"),
+            ("2027-01-14", "Training day", "Teaching French as a foreign language", "training", 380, "transfer"),
+            ("2027-02-08", "Parking", "Rimon School, February", "travel", 120, "paybox")]:
+        storage.add("Expenses", {"date": when, "name": name, "description": description, "category": category,
+                                 "amount": amount, "months": 1, "method": method, "invoice": method != "cash"})
 
 
 def receipt_for(method):

@@ -209,10 +209,4 @@ function showLessonsLeft(form) {
   box.querySelectorAll("[data-short-only]").forEach(el => el.hidden = !short);
 }
 
-// Close the "+" menu when clicking anywhere else, or on one of its choices.
-document.addEventListener("click", event => {
-  const menu = document.querySelector(".add-menu");
-  if (menu?.open && (!menu.contains(event.target) || event.target.closest(".menu a"))) menu.open = false;
-});
-
 wire(document);

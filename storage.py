@@ -23,6 +23,8 @@ SCHEMA = {
     "Enrollments": ["id", "student_id", "semester_id", "group_id", "start", "price", "paid", "pay_date", "method",
                     "receipt", "receipt_no", "note"],
     "Salary": ["id", "month", "net", "note"],
+    # months: 1 = counted in the month paid; 12 = spread over a year from that month (a yearly subscription)
+    "Expenses": ["id", "date", "name", "description", "category", "amount", "months", "method", "invoice"],
     "Settings": ["key", "value"],
 }
 CLASS_SHEETS = ["Schools", "Groups", "Semesters", "Students", "Enrollments"]

@@ -324,6 +324,28 @@ def _split(private, classes):
     return {"private": private, "classes": classes, "total": round(private + classes, 2)}
 
 
+# --- Expenses -------------------------------------------------------------------
+# An expense is paid on one date. It costs its whole amount in that month, or, spread over N
+# months (a yearly Zoom subscription: 12), amount / N in each month from that month on.
+
+def expense_months(expense):
+    """The months an expense is counted in."""
+    first = expense["date"][:7]
+    return months_between(first, add_months(first, (expense["months"] or 1) - 1))
+
+
+def expense_share(expense, month):
+    """What an expense costs in one month (0 outside its months)."""
+    months = expense_months(expense)
+    return expense["amount"] / len(months) if month in months else 0
+
+
+def expenses_month(data, month):
+    """{'cost': cost counted in the month (spread), 'paid': money that went out in the month}."""
+    return {"cost": round(sum(expense_share(e, month) for e in data["Expenses"]), 2),
+            "paid": round(sum(e["amount"] for e in data["Expenses"] if e["date"][:7] == month), 2)}
+
+
 # --- Threshold ----------------------------------------------------------------
 
 def threshold(data, current_month, limit=THRESHOLD, include_cash=False):
