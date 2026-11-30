@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+  {% with button_text = t("new_class_payment"), button_dialog = "/classes/dialog/payment" %}{% include "classes_head.html" %}{% endwith %}
+
+  <div class="toolbar">
+    <div class="month-nav">
+      <a href="?month={{ previous }}" class="icon-button" aria-label="←">‹</a>
+      <strong>{{ month(month_value) }}</strong>
+      <a href="?month={{ next }}" class="icon-button" aria-label="→">›</a>
+    </div>
+    <p class="muted">{{ rows|length }} {{ t("payments_short") }} · {{ money(total) }}</p>
+  </div>
+
+  {% if rows %}
+    <table>
+      <tr><th>{{ t("date") }}</th><th>{{ t("child") }}</th><th>{{ t("group_name") }}</th><th>{{ t("semester") }}</th>
+          <th class="number">{{ t("amount") }}</th><th>{{ t("method") }}</th><th>{{ t("receipt") }}</th><th></th></tr>
+      {% for p in rows %}
+        <tr>
+          <td>{{ day(p.date) }}</td>
+          <td><a href="/classes/child/{{ p.child.id }}">{{ p.child.name }}</a></td>
+          <td>{{ p.group.grades }} <small class="muted">· {{ p.group.school }}</small></td>
+          <td>{{ p.semester.name }}</td>
+          <td class="number">{{ money(p.amount) }}</td>
+          <td>{{ t("method_" + p.method) }}</td>
+          <td>{{ t("receipt_" + p.receipt) }}{% if p.receipt_no %} · {{ p.receipt_no }}{% endif %}</td>
+          <td class="row-actions"><a href="#" data-dialog="/classes/dialog/payment?id={{ p.id }}">{{ t("edit") }}</a></td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <div class="empty"><p>{{ t("no_payments_month") }}</p>
+      <a href="#" class="btn" data-dialog="/classes/dialog/payment">{{ t("new_class_payment") }}</a></div>
+  {% endif %}
+{% endblock %}

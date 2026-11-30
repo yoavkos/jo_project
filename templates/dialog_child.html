@@ -1,0 +1,29 @@
+{# Pop-up: edit a child's details or move them to another group. #}
+<div class="dialog-head">
+  <h2>{{ t("edit_child") }}</h2>
+  <button type="button" class="icon-button" data-close aria-label="{{ t('close') }}">✕</button>
+</div>
+<form data-ajax method="post" action="/classes/child/save">
+  <input type="hidden" name="id" value="{{ child.id }}">
+  <label>{{ t("child_name") }} <input type="text" name="name" value="{{ child.name }}" required autofocus></label>
+  <div class="form-grid">
+    <label>{{ t("parent") }} <input type="text" name="parent" value="{{ child.parent or '' }}"></label>
+    <label>{{ t("phone") }} <input type="tel" name="phone" value="{{ child.phone or '' }}"></label>
+  </div>
+  <label>{{ t("group_name") }}
+    <select name="group_id" required>
+      {% for g in groups %}<option value="{{ g.id }}" {{ "selected" if g.id == child.group_id }}>{{ g.label }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>{{ t("note") }} <input type="text" name="note" value="{{ child.note or '' }}"></label>
+  <p class="form-error" hidden></p>
+  <div class="dialog-actions">
+    <button type="button" class="btn" data-close>{{ t("cancel") }}</button>
+    <button class="btn primary">{{ t("save") }}</button>
+  </div>
+</form>
+{% if not in_use %}
+  <form method="post" action="/classes/child/{{ child.id }}/delete" onsubmit='return confirm({{ t("confirm_delete")|tojson }})'>
+    <button class="link">{{ t("delete_child") }}</button>
+  </form>
+{% endif %}

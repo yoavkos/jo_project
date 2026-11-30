@@ -6,7 +6,7 @@ import calc
 
 def empty():
     """Return data with every sheet calc reads, all empty."""
-    return {sheet: [] for sheet in ("Packages", "Lessons", "Semesters", "Groups", "Enrollments", "ClassPayments", "Salary")}
+    return {sheet: [] for sheet in ("Packages", "Lessons", "Semesters", "Groups", "Children", "Enrollments", "ClassPayments", "Salary")}
 
 
 def lesson(lesson_id, client_id, date, count=1, kind="package", price=None, method=None, receipt=None):
@@ -28,11 +28,13 @@ def dana():
 
 @pytest.fixture
 def group():
-    """SPEC 5.4: ₪1,000 per child for Sep-Jan; ₪600 by Bit in Sep, ₪400 cash in Nov."""
+    """SPEC 5.4: ₪1,000 per child for 1 Sep 2026 - 31 Jan 2027; ₪600 by Bit in Sep, ₪400 cash in Nov."""
     data = empty()
-    data["Semesters"] = [{"id": 1, "name": "Sem 1", "start": "2026-09", "end": "2027-01"}]
-    data["Groups"] = [{"id": 1, "semester_id": 1, "school_id": 1, "price": 1000}]
-    data["Enrollments"] = [{"id": 1, "group_id": 1, "start": None, "price": 1000}]
+    data["Groups"] = [{"id": 1, "school_id": 1, "grades": "1st-3rd", "day": "sun"}]
+    data["Semesters"] = [{"id": 1, "group_id": 1, "name": "Sem 1", "start": "2026-09-01", "end": "2027-01-31",
+                          "lessons": 18, "price": 1000}]
+    data["Children"] = [{"id": 1, "name": "Adi", "group_id": 1}]
+    data["Enrollments"] = [{"id": 1, "child_id": 1, "semester_id": 1, "start": None, "price": 1000}]
     data["ClassPayments"] = [
         {"id": 1, "enrollment_id": 1, "date": "2026-09-05", "amount": 600, "method": "bit", "receipt": "issued"},
         {"id": 2, "enrollment_id": 1, "date": "2026-11-10", "amount": 400, "method": "cash", "receipt": "none"},
@@ -111,17 +113,20 @@ def test_group_received_by_payment_month(group):
     assert calc.received(group, "2026-11", include_cash=False)["classes"] == 0
 
 
-def test_group_earned_spread_over_semester(group):
-    """₪1,000 over five months is ₪200 each month, and nothing outside the semester."""
-    for month in calc.months_between("2026-09", "2027-01"):
-        assert calc.earned(group, month)["classes"] == 200
+def test_group_earned_spread_by_days(group):
+    """SPEC 5.4: 153 days; Sep and Nov (30 days) ₪196, Oct, Dec, Jan (31 days) ₪203; nothing after."""
+    assert calc.days_between("2026-09-01", "2027-01-31") == 153
+    expected = {"2026-09": 196.08, "2026-10": 202.61, "2026-11": 196.08, "2026-12": 202.61, "2027-01": 202.61}
+    for month, amount in expected.items():
+        assert calc.earned(group, month)["classes"] == amount
     assert calc.earned(group, "2027-02")["classes"] == 0
+    assert sum(expected.values()) == pytest.approx(1000, abs=0.02)
 
 
-def test_group_in_october_prepaid_200_balance_400(group):
-    """In October: paid 600, earned 400, so 200 prepaid; 400 still to pay."""
+def test_group_in_october_prepaid_and_balance(group):
+    """End of October: paid 600, earned 61 days of 153 (₪398.69), so ₪201.31 prepaid; 400 still to pay."""
     group["ClassPayments"].pop()  # before the November payment
-    assert calc.prepaid(group, "2026-10")["classes"] == 200
+    assert calc.prepaid(group, "2026-10")["classes"] == 201.31
     assert calc.balance(group, group["Enrollments"][0]) == 400
     assert calc.owed(group) == 400
 
@@ -139,19 +144,23 @@ def test_payment_status(group):
     assert calc.owed(group) == 0
 
 
-def test_joining_in_november_pays_three_fifths(group):
-    """SPEC 5.2: joining in Nov leaves 3 of 5 months, so ₪600; earned ₪200 Nov-Jan only."""
+def test_joining_on_1_november_pays_pro_rata_by_days(group):
+    """SPEC 5.2: joining 1 Nov leaves 92 of 153 days, so ₪601; earned only from November."""
     semester = group["Semesters"][0]
-    assert calc.proportional_price(1000, semester, "2026-11") == 600
-    group["Enrollments"] = [{"id": 2, "group_id": 1, "start": "2026-11", "price": 600}]
+    assert calc.proportional_price(semester, "2026-11-01") == 601
+    assert calc.proportional_price(semester, "2026-08-15") == 1000  # before the start: the full price
+    assert calc.proportional_price(semester, "2027-02-01") == 0  # after the end: nothing
+    group["Enrollments"] = [{"id": 2, "child_id": 1, "semester_id": 1, "start": "2026-11-01", "price": 601}]
     assert calc.earned(group, "2026-10")["classes"] == 0
-    assert calc.earned(group, "2026-11")["classes"] == 200
+    assert calc.earned(group, "2026-11")["classes"] == round(601 * 30 / 92, 2)
 
 
-def test_proportional_price_rounds_to_whole_shekels():
-    """₪1,000 x 2/3 rounds to ₪667."""
-    semester = {"start": "2026-11", "end": "2027-01"}
-    assert calc.proportional_price(1000, semester, "2026-12") == 667
+def test_joining_mid_month_counts_from_that_day(group):
+    """A child starting on 16 Jan is in class in January for 16 of their 16 days."""
+    group["Enrollments"] = [{"id": 2, "child_id": 1, "semester_id": 1, "start": "2027-01-16", "price": 105}]
+    assert calc.earned(group, "2026-12")["classes"] == 0
+    assert calc.earned(group, "2027-01")["classes"] == 105
+    assert not calc.in_class(group, group["Enrollments"][0], "2026-12")
 
 
 def test_business_payments_link_back_to_their_rows(group, dana):
@@ -163,8 +172,8 @@ def test_business_payments_link_back_to_their_rows(group, dana):
 
 
 def test_group_month(group):
-    """In November the group has 1 child, earns ₪200 and received the ₪400 cash payment."""
-    assert calc.group_month(group, 1, "2026-11") == {"children": 1, "earned": 200, "received": 400}
+    """In November the group has 1 child, earns ₪196.08 and received the ₪400 cash payment."""
+    assert calc.group_month(group, 1, "2026-11") == {"children": 1, "earned": 196.08, "received": 400}
     assert calc.group_month(group, 1, "2027-03") == {"children": 0, "earned": 0, "received": 0}
 
 
@@ -177,13 +186,13 @@ def test_received_by_method(group, dana):
 
 
 def test_month_and_year_totals(group):
-    """November: earned 200, received 400 all cash, plus salary; the year adds up its months."""
+    """November: earned ₪196.08, received 400 all cash, plus salary; the year adds up its months."""
     group["Salary"] = [{"id": 1, "month": "2026-11", "net": 9000}]
-    assert calc.month_totals(group, "2026-11") == {"month": "2026-11", "earned": 200, "received": 400,
+    assert calc.month_totals(group, "2026-11") == {"month": "2026-11", "earned": 196.08, "received": 400,
                                                    "cash": 400, "salary": 9000, "total": 9400}
     rows, totals = calc.year_totals(group, "2026")
     assert len(rows) == 12
-    assert totals == {"earned": 800, "received": 1000, "cash": 400, "salary": 9000, "total": 10000}
+    assert totals == {"earned": 797.38, "received": 1000, "cash": 400, "salary": 9000, "total": 10000}
 
 
 def test_cumulative_received(group):

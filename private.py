@@ -114,7 +114,8 @@ def client_save():
             storage.update("Clients", client_id, row)
         else:
             client_id = storage.add("Clients", row)
-        return {"id": client_id, "name": row["name"], "price": row["price"], "left": 0}
+        return {"pick": [{"name": "client_id", "value": client_id, "label": row["name"],
+                          "data": {"price": row["price"], "left": 0}}]}
     return json_save(save)
 
 

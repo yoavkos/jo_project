@@ -1,0 +1,30 @@
+{# Pop-up: a payment for one child and one semester. Choosing them fills in what they still owe. #}
+<div class="dialog-head">
+  <h2>{{ t("edit") if payment.id else t("new_class_payment") }}</h2>
+  <button type="button" class="icon-button" data-close aria-label="{{ t('close') }}">✕</button>
+</div>
+<form data-ajax method="post" action="/classes/payment/save">
+  {% if payment.id %}<input type="hidden" name="id" value="{{ payment.id }}">{% endif %}
+  <label>{{ t("child_and_semester") }}
+    <select name="enrollment_id" data-enrollment required>
+      <option value="">{{ t("choose_child") }}</option>
+      {% for r in options %}
+        <option value="{{ r.id }}" data-balance="{{ r.balance }}" {{ "selected" if r.id == payment.enrollment_id }}>
+          {{ r.child.name }} — {{ r.semester.name }} · {{ r.group.grades }}{% if r.balance %} · {{ t("owed") }} {{ money(r.balance) }}{% endif %}
+        </option>
+      {% endfor %}
+    </select>
+  </label>
+  {% with today = payment.date %}{% include "class_payment_inputs.html" %}{% endwith %}
+  <label>{{ t("note") }} <input type="text" name="note" value="{{ payment.note or '' }}"></label>
+  <p class="form-error" hidden></p>
+  <div class="dialog-actions">
+    <button type="button" class="btn" data-close>{{ t("cancel") }}</button>
+    <button class="btn primary">{{ t("save") }}</button>
+  </div>
+</form>
+{% if payment.id %}
+  <form method="post" action="/classes/payment/{{ payment.id }}/delete" onsubmit='return confirm({{ t("confirm_delete")|tojson }})'>
+    <button class="link">{{ t("delete_payment") }}</button>
+  </form>
+{% endif %}

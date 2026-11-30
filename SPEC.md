@@ -169,10 +169,16 @@ Every screen: header with navigation and an **EN / FR** toggle.
    - **Monthly lessons grid**: pick a month → one row per active client → type the number
      of lessons → save. (Fast monthly entry.)
    - Client page: packages, lessons history, remaining.
-3. **Classes**
-   - Semester picker → schools → groups → children.
-   - Each child row: paid / balance / status color, and an "Add payment" button.
-   - Filter: show only children who still owe money.
+3. **Classes** (v0.5) — tabs **Groups | Still owe | Payments**:
+   - Groups: one card per group, by school — grades, day and time, current semester, children, still owed.
+   - Group page: one semester at a time; children with paid / balance / status and "Add payment";
+     "in the group, not in this semester" with checkboxes to enroll them.
+   - Child page: every semester they were in, with paid / owed, and their payments.
+   - Pop-ups: **Class enrollment** (group → semester → new child → start date → price pro rata by
+     days, optional first payment; "+ New group" on the side), **Class payment** (child + semester,
+     amount starts as what they owe), new group (with its first semester), new semester (ticking
+     last semester's children carries them over), edit child / enrollment.
+   - The "+" menu has both Class enrollment and Class payment.
 4. **Salary** — list of months + add/edit.
 5. **Monthly summary** — month picker:
    - Private lessons table (client, lessons, price, earned, left in package).
@@ -202,8 +208,9 @@ can be added, edited and deleted from the app.
 One Excel file `income.xlsx` in `Documents/Income Tracker/` of the user
 (Mac: `~/Documents/Income Tracker/`). It is kept **outside** the app itself, so updating
 the app never touches the data. One sheet per entity, first row = column headers:
-`Clients`, `Packages`, `Lessons`, `Semesters`, `Schools`, `Groups`, `Enrollments`,
-`ClassPayments`, `Salary`, `Settings`.
+`Clients`, `Packages`, `Lessons`, `Schools`, `Groups`, `Semesters`, `Children`, `Enrollments`,
+`ClassPayments`, `Salary`, `Settings`. A file from before v0.5 is converted on opening: each old
+group becomes a group with one semester of its own, each old enrollment a child and its enrollment.
 Each row has an `id` column so sheets can reference each other.
 All totals are calculated by the app — not stored.
 
@@ -252,7 +259,9 @@ None at the moment.
 ## 13. Decisions log
 - Cheques count on the date received; no due-date tracking.
 - Second semester (Feb–Jun) uses the same structure; number of lessons per group can vary.
-- Mid-semester join → proportional price by months, editable.
+- Mid-semester join → proportional price by **days** (v0.4), editable.
 - Runs on her MacBook (Apple M2 chip) as a real Mac app; she has Excel for Mac.
 - `income.xlsx` lives in `Documents/Income Tracker/` (moved out of the app folder for the Mac).
 - Every business payment has a receipt status (issued / pending / no receipt) + accountant report.
+- v0.5: classes rebuilt — semesters belong to each group, children enroll per semester with one-click
+  carry-over, payments entered separately ("Class payment" in the + menu), earned spread by days.

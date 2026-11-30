@@ -1,0 +1,36 @@
+{# Pop-up: a new semester for a group (ticking the last semester's children carries them over), or edit one. #}
+<div class="dialog-head">
+  <h2>{{ t("edit_semester") if semester.id else t("new_semester") }}</h2>
+  <button type="button" class="icon-button" data-close aria-label="{{ t('close') }}">✕</button>
+</div>
+<p class="muted">{{ group.grades }} · {{ group.school }}</p>
+<form data-ajax method="post" action="/classes/semester/save">
+  {% if semester.id %}<input type="hidden" name="id" value="{{ semester.id }}">
+  {% else %}<input type="hidden" name="group_id" value="{{ group.id }}">{% endif %}
+  {% include "semester_inputs.html" %}
+  {% if carry %}
+    <fieldset class="carry">
+      <legend>{{ t("carry_over") }}</legend>
+      <p class="hint">{{ t("carry_over_hint") }}</p>
+      <div class="check-list">
+        {% for c in carry %}
+          <label class="checkbox"><input type="checkbox" name="carry" value="{{ c.id }}" checked> {{ c.name }}</label>
+        {% endfor %}
+      </div>
+    </fieldset>
+  {% endif %}
+  <p class="form-error" hidden></p>
+  <div class="dialog-actions">
+    <button type="button" class="btn" data-close>{{ t("cancel") }}</button>
+    <button class="btn primary">{{ t("save") }}</button>
+  </div>
+</form>
+{% if semester.id %}
+  {% if in_use %}
+    <p class="hint">{{ t("semester_in_use_hint") }}</p>
+  {% else %}
+    <form method="post" action="/classes/semester/{{ semester.id }}/delete" onsubmit='return confirm({{ t("confirm_delete")|tojson }})'>
+      <button class="link">{{ t("delete_semester") }}</button>
+    </form>
+  {% endif %}
+{% endif %}

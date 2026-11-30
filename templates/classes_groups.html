@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+  {% with button_text = t("new_group"), button_dialog = "/classes/dialog/group" %}{% include "classes_head.html" %}{% endwith %}
+
+  {% if schools %}
+    <div class="stats three">
+      <div class="stat"><small>{{ t("expected_this_semester") }}</small><strong>{{ money(totals.expected) }}</strong></div>
+      <div class="stat"><small>{{ t("paid") }}</small><strong>{{ money(totals.paid) }}</strong></div>
+      <div class="stat {{ 'warn' if totals.owed }}"><small>{{ t("owed") }}</small><strong>{{ money(totals.owed) }}</strong></div>
+    </div>
+
+    {% for school in schools %}
+      <h2>{{ school.name }}</h2>
+      <div class="group-cards">
+        {% for g in school.groups %}
+          <a class="group-card {{ 'inactive' if not g.active }}" href="/classes/group/{{ g.id }}">
+            <div class="group-card-top">
+              <strong>{{ g.grades }}</strong>
+              {% if not g.active %}<span class="chip">{{ t("inactive") }}</span>{% endif %}
+            </div>
+            <span class="muted">{{ t("day_" + g.day) }} · {{ g.start_time }}–{{ g.end_time }}</span>
+            {% if g.semester %}
+              <span class="group-card-semester">{{ g.semester.name }} · {{ day(g.semester.start) }} – {{ day(g.semester.end) }}</span>
+              <div class="group-card-numbers">
+                <span><strong>{{ g.count }}</strong> {{ t("children_short") }}</span>
+                {% if g.owed %}<span class="chip warn">{{ t("owed") }} {{ money(g.owed) }}</span>
+                {% elif g.count %}<span class="chip ok">{{ t("all_paid") }}</span>{% endif %}
+              </div>
+            {% else %}
+              <span class="chip warn">{{ t("no_semester_yet") }}</span>
+            {% endif %}
+          </a>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty"><p>{{ t("no_groups") }}</p>
+      <a href="#" class="btn" data-dialog="/classes/dialog/group">{{ t("new_group") }}</a></div>
+  {% endif %}
+{% endblock %}

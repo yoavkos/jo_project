@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% block content %}
+  <p><a href="/classes/group/{{ group.id }}" class="back">← {{ group.grades }} · {{ group.school }}</a></p>
+  <div class="page-head split">
+    <h1>{{ child.name }}</h1>
+    <div class="head-actions">
+      <a href="#" class="btn" data-dialog="/classes/dialog/child?id={{ child.id }}">{{ t("edit_child") }}</a>
+      {% if enrollments %}
+        <a href="#" class="btn primary" data-dialog="/classes/dialog/payment?enrollment_id={{ enrollments[0].id }}">{{ icon("plus", 16) }}{{ t("add_payment") }}</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2 class="card-title">{{ t("details") }}</h2>
+      <dl class="details">
+        <dt>{{ t("group_name") }}</dt><dd><a href="/classes/group/{{ group.id }}">{{ group.grades }} · {{ group.school }}</a></dd>
+        <dt>{{ t("parent") }}</dt><dd>{{ child.parent or "—" }}</dd>
+        <dt>{{ t("phone") }}</dt><dd>{{ child.phone or "—" }}</dd>
+        {% if child.note %}<dt>{{ t("note") }}</dt><dd>{{ child.note }}</dd>{% endif %}
+      </dl>
+    </section>
+    <section class="card center">
+      <span class="label">{{ t("owed") }}</span>
+      <p class="big-number {{ 'warn-text' if owed }}">{{ money(owed) }}</p>
+    </section>
+  </div>
+
+  <h2>{{ t("semesters") }}</h2>
+  {% if enrollments %}
+    <table>
+      <tr><th>{{ t("semester") }}</th><th>{{ t("dates") }}</th><th class="number">{{ t("price") }}</th>
+          <th class="number">{{ t("paid") }}</th><th class="number">{{ t("owed") }}</th><th>{{ t("status") }}</th><th></th></tr>
+      {% for r in enrollments %}
+        <tr>
+          <td><a href="/classes/group/{{ r.group.id }}?semester={{ r.semester.id }}">{{ r.semester.name }}</a>
+            {% if r.group.id != group.id %}<br><small class="muted">{{ r.group.grades }}</small>{% endif %}</td>
+          <td>{{ day(r.start or r.semester.start) }} – {{ day(r.semester.end) }}</td>
+          <td class="number">{{ money(r.price) }}</td>
+          <td class="number">{{ money(r.paid) }}</td>
+          <td class="number">{{ money(r.balance) if r.balance else "" }}</td>
+          <td><span class="badge {{ r.status }}">{{ t("status_" + r.status) }}</span></td>
+          <td class="row-actions">
+            {% if r.balance %}<a href="#" data-dialog="/classes/dialog/payment?enrollment_id={{ r.id }}">{{ t("add_payment") }}</a>{% endif %}
+            <a href="#" data-dialog="/classes/dialog/enrollment?id={{ r.id }}">{{ t("edit") }}</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}<p class="muted">{{ t("not_enrolled_anywhere") }}</p>{% endif %}
+
+  <h2>{{ t("payments") }}</h2>
+  {% if payments %}
+    <table>
+      <tr><th>{{ t("date") }}</th><th>{{ t("semester") }}</th><th class="number">{{ t("amount") }}</th>
+          <th>{{ t("method") }}</th><th>{{ t("receipt") }}</th><th></th></tr>
+      {% for p in payments %}
+        <tr>
+          <td>{{ day(p.date) }}</td>
+          <td>{{ p.semester_name }}</td>
+          <td class="number">{{ money(p.amount) }}</td>
+          <td>{{ t("method_" + p.method) }}</td>
+          <td>{{ t("receipt_" + p.receipt) }}{% if p.receipt_no %} · {{ p.receipt_no }}{% endif %}</td>
+          <td class="row-actions"><a href="#" data-dialog="/classes/dialog/payment?id={{ p.id }}">{{ t("edit") }}</a></td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}<p class="muted">{{ t("no_payments_yet") }}</p>{% endif %}
+{% endblock %}

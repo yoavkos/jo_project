@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+  {% with button_text = t("new_class_payment"), button_dialog = "/classes/dialog/payment" %}{% include "classes_head.html" %}{% endwith %}
+
+  {% if rows %}
+    <p class="muted toolbar">{{ rows|length }} {{ t("children_short") }} · {{ t("owed") }} {{ money(total) }}</p>
+    <table>
+      <tr><th>{{ t("child") }}</th><th>{{ t("group_name") }}</th><th>{{ t("semester") }}</th>
+          <th class="number">{{ t("price") }}</th><th class="number">{{ t("paid") }}</th>
+          <th class="number">{{ t("owed") }}</th><th></th></tr>
+      {% for r in rows %}
+        <tr>
+          <td><a href="/classes/child/{{ r.child.id }}">{{ r.child.name }}</a>
+            {% if r.child.parent or r.child.phone %}<br><small class="muted">{{ r.child.parent or "" }} {{ r.child.phone or "" }}</small>{% endif %}</td>
+          <td><a href="/classes/group/{{ r.group.id }}">{{ r.group.grades }}</a><br><small class="muted">{{ r.group.school }}</small></td>
+          <td>{{ r.semester.name }}</td>
+          <td class="number">{{ money(r.price) }}</td>
+          <td class="number">{{ money(r.paid) }}</td>
+          <td class="number"><strong>{{ money(r.balance) }}</strong></td>
+          <td class="row-actions"><a href="#" data-dialog="/classes/dialog/payment?enrollment_id={{ r.id }}">{{ t("add_payment") }}</a></td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <div class="empty"><p>{{ t("nobody_owes") }}</p></div>
+  {% endif %}
+{% endblock %}

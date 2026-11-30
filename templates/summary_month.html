@@ -40,7 +40,7 @@
       {% for row in groups %}
         <tr>
           <td>{{ row.school.name }}</td>
-          <td><a href="/classes/group/{{ row.group.id }}">{{ row.group.name }}</a></td>
+          <td><a href="/classes/group/{{ row.group.id }}">{{ row.group.grades }}</a></td>
           <td class="number">{{ row.children }}</td>
           <td class="number">{{ money(row.earned) }}</td>
           <td class="number">{{ money(row.received) }}</td>

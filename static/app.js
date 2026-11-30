@@ -2,8 +2,8 @@
 // A link with data-dialog="/dialog/..." loads that form into a <dialog> and opens it.
 // A form with data-ajax saves in the background: on success the page reloads; on error the
 // message shows inside the pop-up and nothing typed is lost.
-// data-ajax="pick" (the small "new client" window) instead adds the new client to the
-// client list of the pop-up underneath and selects it.
+// data-ajax="pick" (the small "new client" / "new group" window) instead adds what it made to
+// the drop-downs of the pop-up underneath and selects it. An answer with `redirect` opens that page.
 
 async function openDialog(url, dialog) {
   const response = await fetch(url);
@@ -24,21 +24,26 @@ async function submitForm(event) {
     return;
   }
   if (form.dataset.ajax === "pick") {
-    pickNewClient(result);
+    pickNew(result.pick);
     form.closest("dialog").close();
+  } else if (result.redirect) {
+    location = result.redirect;
   } else {
     location.reload();
   }
 }
 
-function pickNewClient(client) {
-  document.querySelectorAll("#modal select[data-client]").forEach(select => {
-    select.add(new Option(client.name, client.id));
-    select.lastElementChild.dataset.price = client.price ?? "";
-    select.lastElementChild.dataset.left = client.left;
-    select.value = client.id;
+// pick: [{name: "client_id", value: 7, label: "Dana", data: {price: 150}}, ...] — in that order,
+// so a new group is chosen before its new semester.
+function pickNew(pick) {
+  pick.forEach(item => document.querySelectorAll(`#modal select[name=${item.name}]`).forEach(select => {
+    const option = new Option(item.label, item.value);
+    Object.entries(item.data).forEach(([key, value]) => option.dataset[key] = value ?? "");
+    if (select.allOptions) select.allOptions.push(option);  // a semester list filtered by group
+    select.add(option);
+    select.value = item.value;
     select.dispatchEvent(new Event("change"));
-  });
+  }));
 }
 
 function wire(root) {
@@ -81,6 +86,70 @@ function wire(root) {
   root.querySelectorAll("input[name=count]").forEach(input =>
     input.addEventListener("input", () => showLessonsLeft(input.form)));
   root.querySelectorAll("form[action='/lessons/save']").forEach(showLessonsLeft);  // client already chosen
+
+  // A checkbox with data-toggle shows (and enables) the fieldset with the same data-toggled.
+  root.querySelectorAll("input[data-toggle]").forEach(box => box.addEventListener("change", () => {
+    const part = box.form.querySelector(`[data-toggled="${box.dataset.toggle}"]`);
+    part.hidden = part.disabled = !box.checked;
+  }));
+
+  root.querySelectorAll("form[data-enroll]").forEach(wireEnrollment);
+
+  // Class payment: choosing a child and semester fills in what they still owe.
+  root.querySelectorAll("select[data-enrollment]").forEach(select => select.addEventListener("change", () => {
+    const balance = Number(select.selectedOptions[0]?.dataset.balance || 0);
+    if (balance > 0) select.form.querySelector("[data-amount]").value = balance;
+  }));
+}
+
+// Enrollment: the group's semesters only; the start date stays inside the semester; the price is
+// the semester price for the days left from the start date (SPEC 5.2), and the first payment
+// starts as that price.
+function wireEnrollment(form) {
+  const group = form.querySelector("select[data-group]");
+  const semester = form.querySelector("select[data-semester]");
+  const start = form.querySelector("[data-start-date]");
+  const price = form.querySelector("[data-pro-rata]");
+  const amount = form.querySelector("[data-amount]");
+  const editing = Boolean(price.value);  // editing keeps the saved price until the date changes
+  semester.allOptions = [...semester.options];
+
+  const chosen = () => semester.selectedOptions[0];
+  function showGroupSemesters() {
+    const keep = semester.value;
+    semester.replaceChildren(...semester.allOptions.filter(o => o.dataset.group === group.value));
+    const ids = [...semester.options].map(o => o.value);
+    semester.value = ids.includes(keep) ? keep : ids[ids.length - 1] ?? "";
+    semester.dispatchEvent(new Event("change"));
+  }
+  function setPrice() {
+    const option = chosen();
+    const hint = form.querySelector("[data-pro-rata-hint]");
+    if (!option || !start.value) return;
+    const days = (from, to) => (Date.parse(to) - Date.parse(from)) / 86400000 + 1;
+    const from = start.value < option.dataset.start ? option.dataset.start : start.value;
+    const full = Number(option.dataset.price);
+    const value = Math.max(0, Math.round(full * days(from, option.dataset.end) / days(option.dataset.start, option.dataset.end)));
+    price.value = value;
+    if (amount) amount.value = value;
+    hint.hidden = value === full;
+    hint.querySelector("[data-full-price]").textContent = `₪${full}`;
+  }
+  semester.addEventListener("change", () => {
+    const option = chosen();
+    if (!option) return;
+    start._flatpickr.set({ minDate: option.dataset.start, maxDate: option.dataset.end });
+    if (!editing) start._flatpickr.setDate(option.dataset.start, false);
+    if (!editing) setPrice();
+  });
+  start.addEventListener("change", setPrice);
+  price.addEventListener("input", () => { if (amount) amount.value = price.value; });
+  if (group) {
+    group.addEventListener("change", showGroupSemesters);
+    showGroupSemesters();
+  } else {
+    semester.dispatchEvent(new Event("change"));
+  }
 }
 
 // Lesson form, "from a package": always show the client's lessons left; in orange, with a link
@@ -97,10 +166,10 @@ function showLessonsLeft(form) {
   box.querySelectorAll("[data-short-only]").forEach(el => el.hidden = !short);
 }
 
-// Close the "+" menu when clicking anywhere else.
+// Close the "+" menu when clicking anywhere else, or on one of its choices.
 document.addEventListener("click", event => {
   const menu = document.querySelector(".add-menu");
-  if (menu?.open && !menu.contains(event.target)) menu.open = false;
+  if (menu?.open && (!menu.contains(event.target) || event.target.closest(".menu a"))) menu.open = false;
 });
 
 wire(document);

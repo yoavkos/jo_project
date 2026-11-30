@@ -1,0 +1,45 @@
+{# Pop-up: a new group with its first semester, or edit a group. With pick, it is the small window
+   opened from the enrollment pop-up: the new group and semester are then chosen there. #}
+<div class="dialog-head">
+  <h2>{{ t("edit_group") if group.id else t("new_group") }}</h2>
+  <button type="button" class="icon-button" data-close aria-label="{{ t('close') }}">✕</button>
+</div>
+<form data-ajax="{{ 'pick' if pick else 'reload' }}" method="post" action="/classes/group/save">
+  {% if group.id %}<input type="hidden" name="id" value="{{ group.id }}">{% endif %}
+  <label>{{ t("school") }}
+    <input type="text" name="school" value="{{ school }}" list="school-names" required autofocus>
+    <datalist id="school-names">{% for s in schools %}<option value="{{ s }}">{% endfor %}</datalist>
+  </label>
+  <label>{{ t("grades") }} <input type="text" name="grades" value="{{ group.grades or '' }}" placeholder="{{ t('grades_placeholder') }}" required></label>
+  <div class="form-grid three">
+    <label>{{ t("day") }}
+      <select name="day" required>
+        {% for d in days %}<option value="{{ d }}" {{ "selected" if group.day == d }}>{{ t("day_" + d) }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>{{ t("from_time") }} <input type="time" name="start_time" value="{{ group.start_time or '' }}" required></label>
+    <label>{{ t("to_time") }} <input type="time" name="end_time" value="{{ group.end_time or '' }}" required></label>
+  </div>
+  <label>{{ t("note") }} <input type="text" name="note" value="{{ group.note or '' }}"></label>
+  {% if group.id %}
+    <label class="checkbox"><input type="checkbox" name="active" {{ "checked" if group.active }}> {{ t("active") }}</label>
+  {% else %}
+    <input type="hidden" name="active" value="on">
+    <h3 class="form-section">{{ t("first_semester") }}</h3>
+    {% with semester = {} %}{% include "semester_inputs.html" %}{% endwith %}
+  {% endif %}
+  <p class="form-error" hidden></p>
+  <div class="dialog-actions">
+    <button type="button" class="btn" data-close>{{ t("cancel") }}</button>
+    <button class="btn primary">{{ t("save") }}</button>
+  </div>
+</form>
+{% if group.id %}
+  {% if in_use %}
+    <p class="hint">{{ t("group_in_use_hint") }}</p>
+  {% else %}
+    <form method="post" action="/classes/group/{{ group.id }}/delete" onsubmit='return confirm({{ t("confirm_delete")|tojson }})'>
+      <button class="link">{{ t("delete_group") }}</button>
+    </form>
+  {% endif %}
+{% endif %}

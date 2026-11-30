@@ -42,8 +42,8 @@ def describe_payments(data, payments):
             link = f"/clients/{client_id}"
         else:
             enrollment = find(data["Enrollments"], find(data["ClassPayments"], p["id"])["enrollment_id"])
-            payer = enrollment["child"]
-            link = f"/classes/child/{enrollment['id']}"
+            payer = find(data["Children"], enrollment["child_id"])["name"]
+            link = f"/classes/child/{enrollment['child_id']}"
         rows.append({**p, "payer": payer, "link": link})
     return rows
 
@@ -56,7 +56,3 @@ def json_save(save):
         key = problem.key if isinstance(problem, FormError) else "file_open"
         return jsonify(ok=False, error=translate(storage.get_setting("language", "en"), key)), 400
 
-
-def payment_defaults():
-    """Starting values for a new payment form: today, receipt pending."""
-    return {"date": date.today().isoformat(), "receipt": "pending"}

@@ -1,261 +1,463 @@
-"""Classes pages: semesters, schools, groups, children and their payments."""
+"""Classes (SPEC 5): schools and groups, each group's semesters, children, enrollments and payments.
+
+A group (grades + day + time, at a school) has its own semesters, each with dates and a price per
+child. A child belongs to a group and is enrolled per semester; payments belong to one enrollment.
+"""
+from datetime import date
+
 from flask import Blueprint, redirect, render_template, request
 
 import calc
 import forms
 import storage
-from common import METHODS, RECEIPTS, find, payment_defaults
+from common import METHODS, RECEIPTS, find, json_save, this_month
 from forms import FormError
 
 bp = Blueprint("classes", __name__, url_prefix="/classes")
 DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]
 
 
-# --- Semesters ----------------------------------------------------------------
+# --- Pages --------------------------------------------------------------------
 
 @bp.route("/")
 def index():
-    """Open the newest semester, or the form for the first one."""
-    semesters = storage.read("Semesters")
-    if not semesters:
-        return redirect("/classes/semester/new")
-    newest = max(semesters, key=lambda s: s["start"])
-    owing = "?owing=1" if request.args.get("owing") else ""
-    return redirect(f"/classes/semester/{newest['id']}{owing}")
-
-
-@bp.route("/semester/new", methods=["GET", "POST"])
-def semester_new():
-    """Add a semester, optionally copying the groups of an earlier one."""
-    semesters = sorted(storage.read("Semesters"), key=lambda s: s["start"], reverse=True)
-    error = None
-    if request.method == "POST":
-        try:
-            row = semester_form()
-            copy_from = forms.choice(request.form, "copy_from", [""] + [str(s["id"]) for s in semesters])
-            with storage.batch():
-                semester_id = storage.add("Semesters", row)
-                for group in storage.read("Groups"):
-                    if str(group["semester_id"]) == copy_from:
-                        storage.add("Groups", {**group, "semester_id": semester_id})
-            return redirect(f"/classes/semester/{semester_id}")
-        except FormError as problem:
-            error = problem.key
-    return render_template("semester_new.html", semesters=semesters, error=error, form=request.form)
-
-
-@bp.route("/semester/<int:semester_id>", methods=["GET", "POST"])
-def semester(semester_id):
-    """One semester: schools, groups and children with what they paid; add a group here."""
+    """Every group, by school, with its current semester and what its parents paid and owe."""
     data = storage.read_all()
-    current = find(data["Semesters"], semester_id)
-    error = None
-    if request.method == "POST":
-        try:
-            save_group(data, {**group_form(), "semester_id": semester_id})
-            return redirect(f"/classes/semester/{semester_id}")
-        except FormError as problem:
-            error = problem.key
-    owing_only = bool(request.args.get("owing"))
-    enrollments = [e for e in data["Enrollments"] if group_of(data, e)["semester_id"] == semester_id]
-    totals = {"expected": sum(e["price"] for e in enrollments),
-              "paid": sum(calc.paid(data, e["id"]) for e in enrollments),
-              "owed": sum(calc.balance(data, e) for e in enrollments)}
-    semesters = sorted(data["Semesters"], key=lambda s: s["start"], reverse=True)
-    return render_template("semester.html", semester=current, semesters=semesters, totals=totals,
-                           schools=semester_view(data, semester_id, owing_only), owing_only=owing_only,
-                           school_names=sorted(s["name"] for s in data["Schools"]),
-                           error=error, form=request.form)
+    schools = []
+    for school in sorted(data["Schools"], key=lambda s: s["name"].lower()):
+        groups = [group_card(data, g) for g in sorted_groups(data, school["id"])]
+        if groups:
+            schools.append({**school, "groups": groups})
+    current = [e for g in data["Groups"] if (s := current_semester(data, g["id"]))
+               for e in data["Enrollments"] if e["semester_id"] == s["id"]]
+    return render_template("classes_groups.html", tab="groups", schools=schools, totals=totals_of(data, current))
 
 
-@bp.route("/semester/<int:semester_id>/edit", methods=["GET", "POST"])
-def semester_edit(semester_id):
-    """Rename a semester or change its months; delete it while it has no groups."""
+@bp.route("/owing")
+def owing():
+    """Every child who still owes money, for any semester, biggest balance first."""
     data = storage.read_all()
-    current = find(data["Semesters"], semester_id)
-    error = None
-    if request.method == "POST":
-        try:
-            storage.update("Semesters", semester_id, semester_form())
-            return redirect(f"/classes/semester/{semester_id}")
-        except FormError as problem:
-            error = problem.key
-    has_groups = any(g["semester_id"] == semester_id for g in data["Groups"])
-    form = request.form if request.method == "POST" else current
-    return render_template("semester_edit.html", semester=current, has_groups=has_groups, error=error, form=form)
+    rows = [enrollment_row(data, e) for e in data["Enrollments"] if calc.balance(data, e) > 0]
+    rows.sort(key=lambda r: (-r["balance"], r["child"]["name"].lower()))
+    return render_template("classes_owing.html", tab="owing", rows=rows,
+                           total=round(sum(r["balance"] for r in rows), 2))
+
+
+@bp.route("/payments")
+def payments():
+    """Class payments of one month, newest first."""
+    try:
+        month = forms.month(request.args)
+    except FormError:
+        month = this_month()
+    data = storage.read_all()
+    rows = [{**p, **enrollment_row(data, find(data["Enrollments"], p["enrollment_id"]))}
+            for p in sorted(data["ClassPayments"], key=lambda p: (p["date"], p["id"]), reverse=True)
+            if p["date"][:7] == month]
+    return render_template("classes_payments.html", tab="payments", rows=rows, month_value=month,
+                           total=round(sum(r["amount"] for r in rows), 2),
+                           previous=calc.add_months(month, -1), next=calc.add_months(month, 1))
+
+
+@bp.route("/group/<int:group_id>")
+def group(group_id):
+    """One group: its semesters (one shown at a time), the children enrolled, and those who aren't."""
+    data = storage.read_all()
+    current = find(data["Groups"], group_id)
+    semesters = semesters_of(data, group_id)
+    shown = (find(semesters, request.args.get("semester", type=int)) if request.args.get("semester")
+             else current_semester(data, group_id))
+    enrolled, others = [], []
+    if shown:
+        enrollments = [e for e in data["Enrollments"] if e["semester_id"] == shown["id"]]
+        enrolled = sorted((enrollment_row(data, e) for e in enrollments), key=lambda r: r["child"]["name"].lower())
+        enrolled_ids = {e["child_id"] for e in enrollments}
+        others = [c for c in children_of(data, group_id) if c["id"] not in enrolled_ids]
+    return render_template("classes_group.html", tab="groups", group=group_view(data, current),
+                           semesters=semesters, semester=shown, enrolled=enrolled, others=others,
+                           totals=totals_of(data, [r for r in enrolled]))
+
+
+@bp.route("/child/<int:child_id>")
+def child(child_id):
+    """One child: details, every semester they were enrolled in, and their payments."""
+    data = storage.read_all()
+    current = find(data["Children"], child_id)
+    enrollments = sorted((enrollment_row(data, e) for e in data["Enrollments"] if e["child_id"] == child_id),
+                         key=lambda r: r["semester"]["start"], reverse=True)
+    names = {r["id"]: r["semester"]["name"] for r in enrollments}
+    payments = sorted(({**p, "semester_name": names[p["enrollment_id"]]} for p in data["ClassPayments"]
+                       if p["enrollment_id"] in names), key=lambda p: p["date"], reverse=True)
+    return render_template("classes_child.html", tab="groups", child=current, enrollments=enrollments,
+                           payments=payments, group=group_view(data, find(data["Groups"], current["group_id"])),
+                           owed=round(sum(r["balance"] for r in enrollments), 2))
+
+
+# --- Pop-up forms -----------------------------------------------------------------
+
+@bp.route("/dialog/enroll")
+def enroll_dialog():
+    """Enroll a new child in a group's semester, with an optional first payment. ?group_id / ?semester_id choose."""
+    data = storage.read_all()
+    group_id = request.args.get("group_id", type=int)
+    semester_id = request.args.get("semester_id", type=int)
+    if semester_id and not group_id:
+        group_id = find(data["Semesters"], semester_id)["group_id"]
+    if group_id and not semester_id and (s := current_semester(data, group_id)):
+        semester_id = s["id"]
+    return render_template("dialog_enroll.html", groups=group_options(data), semesters=semester_options(data),
+                           group_id=group_id, semester_id=semester_id, today=date.today().isoformat())
+
+
+@bp.route("/dialog/group")
+def group_dialog():
+    """Add a group with its first semester, or edit a group (?id). ?pick=1 opens from the enrollment pop-up."""
+    data = storage.read_all()
+    current = find(data["Groups"], int(request.args["id"])) if request.args.get("id") else {"active": True}
+    school = find(data["Schools"], current["school_id"])["name"] if current.get("school_id") else ""
+    in_use = current.get("id") and (any(s["group_id"] == current["id"] for s in data["Semesters"])
+                                    or any(c["group_id"] == current["id"] for c in data["Children"]))
+    return render_template("dialog_group.html", group=current, school=school, pick=bool(request.args.get("pick")),
+                           schools=sorted(s["name"] for s in data["Schools"]), in_use=in_use)
+
+
+@bp.route("/dialog/semester")
+def semester_dialog():
+    """Add a semester to a group (?group_id) — carrying over the last semester's children — or edit one (?id)."""
+    data = storage.read_all()
+    if request.args.get("id"):
+        current = find(data["Semesters"], int(request.args["id"]))
+        carry = []
+    else:
+        group_id = find(data["Groups"], request.args.get("group_id", type=int))["id"]
+        previous = semesters_of(data, group_id)[-1:]  # the newest one, if any
+        current = {"group_id": group_id, **({"lessons": previous[0]["lessons"], "price": previous[0]["price"]}
+                                            if previous else {})}
+        carry = [find(data["Children"], e["child_id"]) for e in data["Enrollments"]
+                 if previous and e["semester_id"] == previous[0]["id"]]
+        carry.sort(key=lambda c: c["name"].lower())
+    in_use = current.get("id") and any(e["semester_id"] == current["id"] for e in data["Enrollments"])
+    return render_template("dialog_semester.html", semester=current, carry=carry, in_use=in_use,
+                           group=group_view(data, find(data["Groups"], current["group_id"])))
+
+
+@bp.route("/dialog/child")
+def child_dialog():
+    """Edit a child: name, parent, phone, group."""
+    data = storage.read_all()
+    current = find(data["Children"], request.args.get("id", type=int))
+    in_use = any(e["child_id"] == current["id"] for e in data["Enrollments"])
+    return render_template("dialog_child.html", child=current, groups=group_options(data), in_use=in_use)
+
+
+@bp.route("/dialog/enrollment")
+def enrollment_dialog():
+    """Edit one enrollment (child + semester): start date, price, note."""
+    data = storage.read_all()
+    row = enrollment_row(data, find(data["Enrollments"], request.args.get("id", type=int)))
+    in_use = any(p["enrollment_id"] == row["id"] for p in data["ClassPayments"])
+    return render_template("dialog_enrollment.html", enrollment=row, in_use=in_use)
+
+
+@bp.route("/dialog/payment")
+def payment_dialog():
+    """Add a class payment (?enrollment_id chooses the child and semester) or edit one (?id)."""
+    data = storage.read_all()
+    if request.args.get("id"):
+        payment = find(data["ClassPayments"], int(request.args["id"]))
+    else:
+        payment = {"date": date.today().isoformat(), "receipt": "pending",
+                   "enrollment_id": request.args.get("enrollment_id", type=int)}
+    options = sorted((enrollment_row(data, e) for e in data["Enrollments"]),
+                     key=lambda r: (r["child"]["name"].lower(), r["semester"]["start"]))
+    if not payment.get("id") and payment["enrollment_id"]:
+        payment["amount"] = next((r["balance"] for r in options if r["id"] == payment["enrollment_id"]), None) or None
+    return render_template("dialog_class_payment.html", payment=payment, options=options)
+
+
+# --- Saving (JSON answers for the pop-ups) -----------------------------------------
+
+@bp.post("/enroll/save")
+def enroll_save():
+    """Add a child to a group, enroll them in a semester, and save the first payment if one was given."""
+    def save():
+        data = storage.read_all()
+        semester = find(data["Semesters"], int(forms.choice(request.form, "semester_id",
+                                                            [str(s["id"]) for s in data["Semesters"]],
+                                                            error="error_semester")))
+        child_row = child_form(data, group_id=semester["group_id"])
+        enrollment = enrollment_form(semester)
+        payment = payment_form() if request.form.get("paid_now") else None
+        with storage.batch():
+            child_id = storage.add("Children", child_row)
+            enrollment_id = storage.add("Enrollments", {**enrollment, "child_id": child_id, "semester_id": semester["id"]})
+            if payment:
+                storage.add("ClassPayments", {**payment, "enrollment_id": enrollment_id})
+    return json_save(save)
+
+
+@bp.post("/group/save")
+def group_save():
+    """Add a group with its first semester, or update a group. The school is typed by name."""
+    def save():
+        data = storage.read_all()
+        group_id = request.form.get("id", type=int)
+        row = {"grades": forms.text(request.form, "grades", required=True, error="error_grades"),
+               "day": forms.choice(request.form, "day", DAYS), "start_time": forms.time(request.form, "start_time"),
+               "end_time": forms.time(request.form, "end_time"), "note": forms.text(request.form, "note"),
+               "active": bool(request.form.get("active"))}
+        if row["end_time"] <= row["start_time"]:
+            raise FormError("error_times")
+        school_name = forms.text(request.form, "school", required=True, error="error_school")
+        semester = None if group_id else semester_form()
+        with storage.batch():
+            school = next((s for s in data["Schools"] if s["name"].lower() == school_name.lower()), None)
+            row["school_id"] = school["id"] if school else storage.add("Schools", {"name": school_name})
+            if group_id:
+                find(data["Groups"], group_id)
+                storage.update("Groups", group_id, row)
+                return {}
+            group_id = storage.add("Groups", row)
+            semester_id = storage.add("Semesters", {**semester, "group_id": group_id})
+        label = f"{row['grades']} · {school_name}"
+        return {"pick": [{"name": "group_id", "value": group_id, "label": label, "data": {}},
+                         {"name": "semester_id", "value": semester_id, "label": semester["name"],
+                          "data": {"group": group_id, "start": semester["start"], "end": semester["end"],
+                                   "price": semester["price"]}}]}
+    return json_save(save)
+
+
+@bp.post("/semester/save")
+def semester_save():
+    """Add a semester to a group, enrolling the children ticked from the last semester, or update one."""
+    def save():
+        data = storage.read_all()
+        row = semester_form()
+        semester_id = request.form.get("id", type=int)
+        if semester_id:
+            find(data["Semesters"], semester_id)
+            storage.update("Semesters", semester_id, row)
+            return {"redirect": None}
+        group_id = find(data["Groups"], request.form.get("group_id", type=int))["id"]
+        with storage.batch():
+            semester_id = storage.add("Semesters", {**row, "group_id": group_id})
+            enroll_children(data, semester_id, request.form.getlist("carry"), {**row, "id": semester_id})
+        return {"redirect": f"/classes/group/{group_id}?semester={semester_id}"}
+    return json_save(save)
+
+
+@bp.post("/semester/<int:semester_id>/enroll")
+def semester_enroll(semester_id):
+    """Enroll the ticked children of the group in this semester (the 'not enrolled yet' list)."""
+    data = storage.read_all()
+    semester = find(data["Semesters"], semester_id)
+    with storage.batch():
+        enroll_children(data, semester_id, request.form.getlist("child"), semester)
+    return redirect(f"/classes/group/{semester['group_id']}?semester={semester_id}")
+
+
+@bp.post("/child/save")
+def child_save():
+    """Update a child's details or group."""
+    def save():
+        data = storage.read_all()
+        child_id = find(data["Children"], request.form.get("id", type=int))["id"]
+        storage.update("Children", child_id, child_form(data))
+    return json_save(save)
+
+
+@bp.post("/enrollment/save")
+def enrollment_save():
+    """Update an enrollment's start date, price and note."""
+    def save():
+        data = storage.read_all()
+        enrollment = find(data["Enrollments"], request.form.get("id", type=int))
+        storage.update("Enrollments", enrollment["id"],
+                       enrollment_form(find(data["Semesters"], enrollment["semester_id"])))
+    return json_save(save)
+
+
+@bp.post("/payment/save")
+def payment_save():
+    """Add or update a class payment."""
+    def save():
+        ids = [str(e["id"]) for e in storage.read("Enrollments")]
+        row = {**payment_form(), "note": forms.text(request.form, "note"),
+               "enrollment_id": int(forms.choice(request.form, "enrollment_id", ids, error="error_enrollment"))}
+        payment_id = request.form.get("id", type=int)
+        if payment_id:
+            find(storage.read("ClassPayments"), payment_id)
+            storage.update("ClassPayments", payment_id, row)
+        else:
+            storage.add("ClassPayments", row)
+    return json_save(save)
+
+
+# --- Deleting (only what nothing else points to) ----------------------------------
+
+@bp.post("/group/<int:group_id>/delete")
+def group_delete(group_id):
+    """Delete a group with no semesters and no children."""
+    data = storage.read_all()
+    find(data["Groups"], group_id)
+    if any(s["group_id"] == group_id for s in data["Semesters"]) or any(c["group_id"] == group_id for c in data["Children"]):
+        return render_template("message.html", key="error_has_records"), 409
+    storage.delete("Groups", group_id)
+    return redirect("/classes/")
 
 
 @bp.post("/semester/<int:semester_id>/delete")
 def semester_delete(semester_id):
-    """Delete a semester that has no groups."""
+    """Delete a semester nobody is enrolled in."""
     data = storage.read_all()
-    find(data["Semesters"], semester_id)
-    if any(g["semester_id"] == semester_id for g in data["Groups"]):
+    semester = find(data["Semesters"], semester_id)
+    if any(e["semester_id"] == semester_id for e in data["Enrollments"]):
         return render_template("message.html", key="error_has_records"), 409
     storage.delete("Semesters", semester_id)
-    return redirect("/classes")
+    return redirect(f"/classes/group/{semester['group_id']}")
 
 
-def semester_form():
-    """Read and check the semester form."""
-    row = {"name": forms.text(request.form, "name", required=True),
-           "start": forms.month(request.form, "start"), "end": forms.month(request.form, "end")}
-    if row["end"] < row["start"]:
-        raise FormError("error_semester_months")
-    return row
-
-
-def semester_view(data, semester_id, owing_only):
-    """Schools -> groups -> children of a semester, with paid / balance / status per child."""
-    schools = []
-    for school in sorted(data["Schools"], key=lambda s: s["name"].lower()):
-        groups = []
-        for group in sorted((g for g in data["Groups"] if g["semester_id"] == semester_id
-                             and g["school_id"] == school["id"]), key=lambda g: (DAYS.index(g["day"]), g["time"])):
-            children = children_of(data, group["id"])
-            shown = [c for c in children if c["balance"] > 0] if owing_only else children
-            if shown or not owing_only:
-                groups.append({**group, "children": shown, "count": len(children)})
-        if groups:
-            schools.append({**school, "groups": groups})
-    return schools
-
-
-# --- Groups -------------------------------------------------------------------
-
-@bp.route("/group/<int:group_id>", methods=["GET", "POST"])
-def group(group_id):
-    """One group: edit it, see its children, add a child."""
+@bp.post("/child/<int:child_id>/delete")
+def child_delete(child_id):
+    """Delete a child who was never enrolled."""
     data = storage.read_all()
-    current = find(data["Groups"], group_id)
-    current_semester = find(data["Semesters"], current["semester_id"])
-    months = calc.months_between(current_semester["start"], current_semester["end"])
-    error = None
-    if request.method == "POST":
-        try:
-            if request.form.get("action") == "group":
-                save_group(data, group_form(), group_id)
-            else:
-                storage.add("Enrollments", {**enrollment_form(current, current_semester, months), "group_id": group_id})
-            return redirect(f"/classes/group/{group_id}")
-        except FormError as problem:
-            error = problem.key
-    school = find(data["Schools"], current["school_id"])
-    group_form_values = request.form if error and request.form.get("action") == "group" else {**current, "school": school["name"]}
-    child_form_values = request.form if error and request.form.get("action") != "group" else {"start": months[0]}
-    return render_template("group.html", group=current, semester=current_semester, school=school, months=months,
-                           children=children_of(data, group_id), error=error, group_values=group_form_values,
-                           form=child_form_values, school_names=sorted(s["name"] for s in data["Schools"]))
-
-
-@bp.post("/group/<int:group_id>/delete")
-def group_delete(group_id):
-    """Delete a group that has no children."""
-    data = storage.read_all()
-    current = find(data["Groups"], group_id)
-    if any(e["group_id"] == group_id for e in data["Enrollments"]):
+    current = find(data["Children"], child_id)
+    if any(e["child_id"] == child_id for e in data["Enrollments"]):
         return render_template("message.html", key="error_has_records"), 409
-    storage.delete("Groups", group_id)
-    return redirect(f"/classes/semester/{current['semester_id']}")
+    storage.delete("Children", child_id)
+    return redirect(f"/classes/group/{current['group_id']}")
 
 
-def group_form():
-    """Read and check the group form; the school is given by name."""
-    return {"school": forms.text(request.form, "school", required=True, error="error_school"),
-            "name": forms.text(request.form, "name", required=True),
-            "day": forms.choice(request.form, "day", DAYS), "time": forms.time(request.form),
-            "hours": forms.amount(request.form, "hours"), "lessons": forms.count(request.form, "lessons"),
-            "price": forms.amount(request.form, "price")}
-
-
-def save_group(data, row, group_id=None):
-    """Add or update a group, creating its school first if the name is new."""
-    name = row.pop("school")
-    with storage.batch():
-        school = next((s for s in data["Schools"] if s["name"].lower() == name.lower()), None)
-        row["school_id"] = school["id"] if school else storage.add("Schools", {"name": name})
-        if group_id:
-            storage.update("Groups", group_id, row)
-        else:
-            storage.add("Groups", row)
-
-
-def group_of(data, enrollment):
-    """Return the group of an enrollment."""
-    return find(data["Groups"], enrollment["group_id"])
-
-
-def children_of(data, group_id):
-    """Children of a group, by name, with paid / balance / status."""
-    children = [e for e in data["Enrollments"] if e["group_id"] == group_id]
-    return [{**e, "paid": calc.paid(data, e["id"]), "balance": calc.balance(data, e),
-             "status": calc.payment_status(data, e)}
-            for e in sorted(children, key=lambda e: e["child"].lower())]
-
-
-# --- Children and payments ----------------------------------------------------
-
-@bp.route("/child/<int:enrollment_id>", methods=["GET", "POST"])
-def child(enrollment_id):
-    """One child: payments (add / delete) and details (edit)."""
+@bp.post("/enrollment/<int:enrollment_id>/delete")
+def enrollment_delete(enrollment_id):
+    """Take a child out of a semester (only before they paid anything for it)."""
     data = storage.read_all()
-    current = find(data["Enrollments"], enrollment_id)
-    current_group = group_of(data, current)
-    current_semester = find(data["Semesters"], current_group["semester_id"])
-    months = calc.months_between(current_semester["start"], current_semester["end"])
-    error = None
-    if request.method == "POST":
-        try:
-            if request.form.get("action") == "child":
-                storage.update("Enrollments", enrollment_id, enrollment_form(current_group, current_semester, months))
-            else:
-                storage.add("ClassPayments", {**payment_form(), "enrollment_id": enrollment_id})
-            return redirect(f"/classes/child/{enrollment_id}")
-        except FormError as problem:
-            error = problem.key
-    payments = sorted((p for p in data["ClassPayments"] if p["enrollment_id"] == enrollment_id),
-                      key=lambda p: p["date"])
-    is_child_form = request.form.get("action") == "child"
-    return render_template("child.html", child=current, group=current_group, semester=current_semester,
-                           school=find(data["Schools"], current_group["school_id"]), months=months,
-                           payments=payments, paid=calc.paid(data, enrollment_id),
-                           balance=calc.balance(data, current), status=calc.payment_status(data, current),
-                           error=error, form=request.form if error and not is_child_form else payment_defaults(),
-                           child_values=request.form if error and is_child_form else current)
-
-
-@bp.post("/child/<int:enrollment_id>/delete")
-def child_delete(enrollment_id):
-    """Delete a child who has no payments."""
-    data = storage.read_all()
-    current = find(data["Enrollments"], enrollment_id)
+    enrollment = find(data["Enrollments"], enrollment_id)
     if any(p["enrollment_id"] == enrollment_id for p in data["ClassPayments"]):
         return render_template("message.html", key="error_has_records"), 409
     storage.delete("Enrollments", enrollment_id)
-    return redirect(f"/classes/group/{current['group_id']}")
+    return redirect(request.referrer or f"/classes/child/{enrollment['child_id']}")
 
 
 @bp.post("/payment/<int:payment_id>/delete")
 def payment_delete(payment_id):
     """Delete one class payment."""
-    payment = find(storage.read("ClassPayments"), payment_id)
+    find(storage.read("ClassPayments"), payment_id)
     storage.delete("ClassPayments", payment_id)
-    return redirect(f"/classes/child/{payment['enrollment_id']}")
+    return redirect(request.referrer or "/classes/payments")
 
 
-def enrollment_form(group_row, semester_row, months):
-    """Read and check the child form; an empty price becomes the proportional price."""
-    start = forms.choice(request.form, "start", months)
-    price = (forms.amount(request.form, "price") if request.form.get("price", "").strip()
-             else calc.proportional_price(group_row["price"], semester_row, start))
-    return {"child": forms.text(request.form, "child", required=True),
-            "parent": forms.text(request.form, "parent"), "phone": forms.text(request.form, "phone"),
-            "start": start, "price": price, "note": forms.text(request.form, "note")}
+# --- Forms ---------------------------------------------------------------------------
+
+def semester_form():
+    """Read and check the semester fields (also the 'first semester' part of a new group)."""
+    row = {"name": forms.text(request.form, "semester_name", required=True, error="error_semester_name"),
+           "start": forms.date(request.form, "start"), "end": forms.date(request.form, "end"),
+           "lessons": forms.count(request.form, "lessons"), "price": forms.amount(request.form, "price", whole=True)}
+    if row["end"] < row["start"]:
+        raise FormError("error_semester_dates")
+    return row
+
+
+def child_form(data, group_id=None):
+    """Read and check the child fields; the group comes from the form unless given."""
+    if group_id is None:
+        group_id = int(forms.choice(request.form, "group_id", [str(g["id"]) for g in data["Groups"]],
+                                    error="error_group"))
+    return {"name": forms.text(request.form, "name", required=True), "parent": forms.text(request.form, "parent"),
+            "phone": forms.text(request.form, "phone"), "group_id": group_id, "note": forms.text(request.form, "note")}
+
+
+def enrollment_form(semester):
+    """Start date (inside the semester) and price; an empty price is the pro rata price by days."""
+    start = forms.date(request.form, "start") if request.form.get("start") else semester["start"]
+    if not semester["start"] <= start <= semester["end"]:
+        raise FormError("error_start_in_semester")
+    price = (forms.amount(request.form, "price", whole=True) if request.form.get("price", "").strip()
+             else calc.proportional_price(semester, start))
+    return {"start": None if start == semester["start"] else start, "price": price,
+            "note": forms.text(request.form, "enrollment_note")}
 
 
 def payment_form():
-    """Read and check the class payment form."""
-    return {"date": forms.date(request.form), "amount": forms.amount(request.form, "amount"),
+    """Date, amount, method and receipt of a class payment."""
+    return {"date": forms.date(request.form, "pay_date"), "amount": forms.amount(request.form, "amount"),
             "method": forms.choice(request.form, "method", METHODS),
             "receipt": forms.choice(request.form, "receipt", RECEIPTS),
-            "receipt_no": forms.text(request.form, "receipt_no"), "note": forms.text(request.form, "note")}
+            "receipt_no": forms.text(request.form, "receipt_no")}
+
+
+def enroll_children(data, semester_id, child_ids, semester):
+    """Enroll children (ids as strings from the form) in a semester for its full price; skip those already in."""
+    already = {e["child_id"] for e in data["Enrollments"] if e["semester_id"] == semester_id}
+    for child_id in {int(c) for c in child_ids if c.isdigit()} - already:
+        find(data["Children"], child_id)
+        storage.add("Enrollments", {"child_id": child_id, "semester_id": semester_id, "price": semester["price"]})
+
+
+# --- Building rows for the pages ---------------------------------------------------
+
+def semesters_of(data, group_id):
+    """A group's semesters, oldest first."""
+    return sorted((s for s in data["Semesters"] if s["group_id"] == group_id), key=lambda s: s["start"])
+
+
+def current_semester(data, group_id, today=None):
+    """The semester running today; else the last one that started; else the first one coming."""
+    today = today or date.today().isoformat()
+    semesters = semesters_of(data, group_id)
+    started = [s for s in semesters if s["start"] <= today]
+    return (next((s for s in started if s["end"] >= today), None) or (started[-1] if started else None)
+            or (semesters[0] if semesters else None))
+
+
+def sorted_groups(data, school_id):
+    """A school's groups: active first, then by weekday and time."""
+    return sorted((g for g in data["Groups"] if g["school_id"] == school_id),
+                  key=lambda g: (not g["active"], DAYS.index(g["day"]), g["start_time"]))
+
+
+def group_view(data, group_row):
+    """A group with its school name."""
+    return {**group_row, "school": find(data["Schools"], group_row["school_id"])["name"]}
+
+
+def group_card(data, group_row):
+    """A group for the overview: its current semester and that semester's children and money."""
+    semester = current_semester(data, group_row["id"])
+    enrollments = [e for e in data["Enrollments"] if semester and e["semester_id"] == semester["id"]]
+    return {**group_view(data, group_row), "semester": semester, "count": len(enrollments),
+            **totals_of(data, enrollments)}
+
+
+def children_of(data, group_id):
+    """The children who belong to a group, by name."""
+    return sorted((c for c in data["Children"] if c["group_id"] == group_id), key=lambda c: c["name"].lower())
+
+
+def enrollment_row(data, enrollment):
+    """An enrollment with its child, semester, group, and what was paid and is still owed."""
+    semester = find(data["Semesters"], enrollment["semester_id"])
+    return {**enrollment, "child": find(data["Children"], enrollment["child_id"]), "semester": semester,
+            "group": group_view(data, find(data["Groups"], semester["group_id"])),
+            "paid": calc.paid(data, enrollment["id"]), "balance": calc.balance(data, enrollment),
+            "status": calc.payment_status(data, enrollment)}
+
+
+def totals_of(data, enrollments):
+    """Expected, paid and owed for a list of enrollments."""
+    return {"expected": round(sum(e["price"] for e in enrollments), 2),
+            "paid": round(sum(calc.paid(data, e["id"]) for e in enrollments), 2),
+            "owed": round(sum(calc.balance(data, e) for e in enrollments), 2)}
+
+
+def group_options(data):
+    """Active groups for a drop-down, by school, day and time."""
+    return [{"id": g["id"], "label": f"{g['grades']} · {find(data['Schools'], g['school_id'])['name']}"}
+            for s in sorted(data["Schools"], key=lambda s: s["name"].lower())
+            for g in sorted_groups(data, s["id"]) if g["active"]]
+
+
+def semester_options(data):
+    """Every semester, oldest first, with what the enrollment form needs to work out the price."""
+    return sorted(data["Semesters"], key=lambda s: s["start"])
