@@ -10,7 +10,7 @@
     <label>{{ t("parent") }} <input type="text" name="parent" value="{{ client.parent or '' }}"></label>
     <label>{{ t("phone") }} <input type="tel" name="phone" value="{{ client.phone or '' }}"></label>
     <label>{{ t("email") }} <input type="email" name="email" value="{{ client.email or '' }}"></label>
-    <label>{{ t("usual_price") }} (₪) <input type="number" name="price" min="0.01" step="0.01" value="{{ client.price or '' }}"></label>
+    <label>{{ t("usual_price") }} (₪) <input type="number" name="price" min="1" step="1" value="{{ client.price or '' }}"></label>
   </div>
   <label>{{ t("address") }} <input type="text" name="address" value="{{ client.address or '' }}"></label>
   <label>{{ t("note") }} <input type="text" name="note" value="{{ client.note or '' }}"></label>

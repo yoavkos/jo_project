@@ -1,4 +1,4 @@
-<label>{{ t("date") }} <input type="date" name="date" value="{{ form.get('date') or '' }}" required></label>
+<label>{{ t("date") }} <input type="text" data-date name="date" value="{{ form.get('date') or '' }}" required></label>
 <label>{{ t("amount") }} ₪ <input type="number" name="amount" value="{{ form.get('amount') or '' }}" min="0.01" step="0.01" required></label>
 <label>{{ t("method") }}
   <select name="method" required>

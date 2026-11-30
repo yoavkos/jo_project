@@ -42,6 +42,13 @@ function pickNewClient(client) {
 }
 
 function wire(root) {
+  // Dates: a calendar that shows day/month/year (31/12/2027) and sends 2027-12-31 to the server.
+  root.querySelectorAll("input[data-date]").forEach(input => flatpickr(input, {
+    dateFormat: "Y-m-d", altInput: true, altFormat: "d/m/Y", allowInput: true,
+    static: Boolean(input.closest("dialog")),  // keep the calendar inside a pop-up, not behind it
+    locale: document.documentElement.lang === "fr" ? "fr" : "default",
+  }));
+
   root.querySelectorAll("[data-dialog]").forEach(link => link.addEventListener("click", event => {
     event.preventDefault();
     openDialog(link.dataset.dialog, document.getElementById(link.dataset.target || "modal"));
@@ -73,16 +80,21 @@ function wire(root) {
   }));
   root.querySelectorAll("input[name=count]").forEach(input =>
     input.addEventListener("input", () => showLessonsLeft(input.form)));
+  root.querySelectorAll("form[action='/lessons/save']").forEach(showLessonsLeft);  // client already chosen
 }
 
+// Lesson form, "from a package": always show the client's lessons left; in orange, with a link
+// to add a package, when there aren't enough for this lesson.
 function showLessonsLeft(form) {
-  const warning = form.querySelector("[data-left-warning]");
-  if (!warning) return;
+  const box = form.querySelector("[data-left-warning]");
+  if (!box) return;
   const option = form.client_id.selectedOptions[0];
   const left = Number(option?.dataset.left ?? 0);
-  const needs = Number(form.count.value || 1);
-  warning.hidden = !(option?.value && form.kind.value === "package" && left < needs);
-  warning.querySelector("[data-left-count]").textContent = left;
+  const short = left < Number(form.count.value || 1);
+  box.hidden = !(option?.value && form.kind.value === "package");
+  box.classList.toggle("short", short);
+  box.querySelector("[data-left-count]").textContent = left;
+  box.querySelectorAll("[data-short-only]").forEach(el => el.hidden = !short);
 }
 
 // Close the "+" menu when clicking anywhere else.

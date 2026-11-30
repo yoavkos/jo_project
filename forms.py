@@ -48,14 +48,19 @@ def time(form, name="time"):
     return value
 
 
-def amount(form, name):
-    """Return a positive shekel amount (whole numbers as int, otherwise 2 decimals)."""
+def amount(form, name, whole=False):
+    """Return a positive shekel amount (whole numbers as int, otherwise 2 decimals).
+
+    whole=True accepts only whole shekels (lesson prices).
+    """
     try:
         value = float(form.get(name, ""))
     except ValueError:
         raise FormError("error_amount")
     if not (math.isfinite(value) and value > 0):
         raise FormError("error_amount")
+    if whole and not value.is_integer():
+        raise FormError("error_whole_amount")
     return int(value) if value.is_integer() else round(value, 2)
 
 

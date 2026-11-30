@@ -106,7 +106,7 @@ def client_save():
         row = {"name": forms.text(request.form, "name", required=True),
                "parent": forms.text(request.form, "parent"), "phone": forms.text(request.form, "phone"),
                "email": forms.email(request.form, "email"), "address": forms.text(request.form, "address"),
-               "price": forms.amount(request.form, "price") if request.form.get("price", "").strip() else None,
+               "price": forms.amount(request.form, "price", whole=True) if request.form.get("price", "").strip() else None,
                "note": forms.text(request.form, "note"), "active": bool(request.form.get("active"))}
         client_id = request.form.get("id", type=int)
         if client_id:
@@ -180,7 +180,7 @@ def client_field():
 
 def payment_fields():
     """Price, method and receipt, shared by packages and lessons paid on the spot."""
-    return {"price": forms.amount(request.form, "price"), "method": forms.choice(request.form, "method", METHODS),
+    return {"price": forms.amount(request.form, "price", whole=True), "method": forms.choice(request.form, "method", METHODS),
             "receipt": forms.choice(request.form, "receipt", RECEIPTS), "receipt_no": forms.text(request.form, "receipt_no")}
 
 

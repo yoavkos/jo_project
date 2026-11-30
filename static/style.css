@@ -146,6 +146,9 @@ main { padding: 4px 40px 48px; max-width: 1080px; width: 100%; }
 .chip { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--surface-soft); color: var(--muted); border: 1px solid var(--border); }
 .chip.warn { background: var(--orange-soft); color: var(--orange); border-color: transparent; }
 .muted { color: var(--muted); margin: 0; }
+.tabs-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.tabs-row .tabs { margin: 0; }
+.btn.selected { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
 .back { color: var(--muted); font-size: 14px; }
 .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 .toolbar .month-nav { gap: 10px; }
@@ -194,7 +197,8 @@ fieldset.choice legend { font-size: 13px; font-weight: 500; color: var(--muted);
 .radio-card input { margin-top: 3px; accent-color: var(--accent); }
 .radio-card strong { display: block; font-size: 14px; }
 .radio-card small { color: var(--muted); font-size: 12px; font-weight: 400; }
-.warning-box { background: var(--orange-soft); color: #92400e; border-radius: 10px; padding: 10px 14px; margin: 0; font-size: 14px; }
+.left-box { background: var(--green-soft); color: #166534; border-radius: 10px; padding: 10px 14px; margin: 0; font-size: 14px; }
+.left-box.short { background: var(--orange-soft); color: #92400e; }
 .form-error { background: var(--red-soft); color: var(--red); border-radius: 10px; padding: 10px 14px; margin: 0; font-size: 14px; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
 .dialog > form:last-child { margin-top: 14px; }

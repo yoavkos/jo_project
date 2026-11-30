@@ -1,7 +1,7 @@
 {# Price, payment method and receipt, shared by packages and lessons paid on the spot. Needs: row, price_label, chosen #}
 <div class="form-grid">
   <label>{{ price_label }} (₪)
-    <input type="number" name="price" min="0.01" step="0.01" data-client-price
+    <input type="number" name="price" min="1" step="1" data-client-price
            value="{{ row.price if row.price else (chosen.price if chosen and chosen.price else '') }}" required>
   </label>
   <label>{{ t("method") }}

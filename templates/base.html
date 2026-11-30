@@ -4,6 +4,7 @@
 <head>
   <meta charset="utf-8">
   <title>{{ t("app_name") }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/flatpickr/flatpickr.min.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -46,6 +47,8 @@
   </div>
   <dialog id="modal" class="dialog"></dialog>
   <dialog id="subdialog" class="dialog small"></dialog>
+  <script src="{{ url_for('static', filename='vendor/flatpickr/flatpickr.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/flatpickr/l10n/fr.min.js') }}"></script>
   <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>
