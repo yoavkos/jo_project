@@ -1,0 +1,25 @@
+{# Pop-up: add or edit a school. #}
+<div class="dialog-head">
+  <h2>{{ t("edit_school") if school.id else t("new_school") }}</h2>
+  <button type="button" class="icon-button" data-close aria-label="{{ t('close') }}">✕</button>
+</div>
+<form data-ajax method="post" action="/classes/schools/save">
+  {% if school.id %}<input type="hidden" name="id" value="{{ school.id }}">{% endif %}
+  <label>{{ t("name") }} <input type="text" name="name" value="{{ school.name or '' }}" required autofocus></label>
+  <label>{{ t("address") }} <input type="text" name="address" value="{{ school.address or '' }}"></label>
+  <label>{{ t("note") }} <input type="text" name="note" value="{{ school.note or '' }}"></label>
+  <p class="form-error" hidden></p>
+  <div class="dialog-actions">
+    <button type="button" class="btn" data-close>{{ t("cancel") }}</button>
+    <button class="btn primary">{{ t("save") }}</button>
+  </div>
+</form>
+{% if school.id %}
+  {% if in_use %}
+    <p class="hint">{{ t("school_in_use_hint") }}</p>
+  {% else %}
+    <form method="post" action="/classes/schools/{{ school.id }}/delete" onsubmit='return confirm({{ t("confirm_delete")|tojson }})'>
+      <button class="link">{{ t("delete_school") }}</button>
+    </form>
+  {% endif %}
+{% endif %}

@@ -1,14 +1,14 @@
-{# Pop-up: one child's enrollment in one semester — start date, price, note. #}
+{# Pop-up: one student in one semester — start date, price (pro rata by days), and the payment. #}
 <div class="dialog-head">
-  <h2>{{ enrollment.child.name }}</h2>
+  <h2>{{ enrollment.student.name }}</h2>
   <button type="button" class="icon-button" data-close aria-label="{{ t('close') }}">✕</button>
 </div>
-<p class="muted">{{ enrollment.semester.name }} · {{ enrollment.group.grades }} · {{ enrollment.group.school }}</p>
+<p class="muted">{{ enrollment.semester.name }} · {{ enrollment.group.label }} · {{ enrollment.group.school }}</p>
 <form data-ajax method="post" action="/classes/enrollment/save" data-enroll>
   <input type="hidden" name="id" value="{{ enrollment.id }}">
   <select data-semester hidden>
-    <option value="{{ enrollment.semester.id }}" data-start="{{ enrollment.semester.start }}" data-end="{{ enrollment.semester.end }}"
-            data-price="{{ enrollment.semester.price }}" selected></option>
+    <option data-start="{{ enrollment.semester.start }}" data-end="{{ enrollment.semester.end }}"
+            data-price="{{ enrollment.group.price }}" selected></option>
   </select>
   <div class="form-grid">
     <label>{{ t("start_date") }} <input type="text" data-date name="start" data-start-date
@@ -16,16 +16,34 @@
     <label>{{ t("price") }} (₪) <input type="number" name="price" min="1" step="1" data-pro-rata value="{{ enrollment.price }}" required></label>
   </div>
   <p class="hint" data-pro-rata-hint hidden>{{ t("pro_rata_hint") }} <strong data-full-price></strong></p>
-  <label>{{ t("note") }} <input type="text" name="enrollment_note" value="{{ enrollment.note or '' }}"></label>
+
+  <label class="checkbox paid-check"><input type="checkbox" name="paid" data-toggle="payment" {{ "checked" if enrollment.paid }}> {{ t("paid_semester") }}</label>
+  <fieldset data-toggled="payment" {{ "hidden disabled" if not enrollment.paid }}>
+    <div class="form-grid">
+      <label>{{ t("payment_date") }} <input type="text" data-date name="pay_date" value="{{ enrollment.pay_date or today }}" required></label>
+      <label>{{ t("method") }}
+        <select name="method" required>
+          <option value=""></option>
+          {% for m in methods %}<option value="{{ m }}" {{ "selected" if enrollment.method == m }}>{{ t("method_" + m) }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>{{ t("receipt") }}
+        <select name="receipt">
+          {% for r in receipts %}<option value="{{ r }}" {{ "selected" if (enrollment.receipt or "pending") == r }}>{{ t("receipt_" + r) }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>{{ t("receipt_no") }} <input type="text" name="receipt_no" value="{{ enrollment.receipt_no or '' }}"></label>
+    </div>
+  </fieldset>
+
+  <label>{{ t("note") }} <input type="text" name="note" value="{{ enrollment.note or '' }}"></label>
   <p class="form-error" hidden></p>
   <div class="dialog-actions">
     <button type="button" class="btn" data-close>{{ t("cancel") }}</button>
     <button class="btn primary">{{ t("save") }}</button>
   </div>
 </form>
-{% if in_use %}
-  <p class="hint">{{ t("enrollment_in_use_hint") }}</p>
-{% else %}
+{% if not enrollment.paid %}
   <form method="post" action="/classes/enrollment/{{ enrollment.id }}/delete" onsubmit='return confirm({{ t("confirm_delete")|tojson }})'>
     <button class="link">{{ t("remove_from_semester") }}</button>
   </form>

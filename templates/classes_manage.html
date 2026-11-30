@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% block content %}
+  {% include "classes_head.html" %}
+
+  {% if semester %}
+    <div class="toolbar">
+      <nav class="tabs semester-tabs">
+        {% for s in semesters %}
+          <a href="?semester={{ s.id }}" class="{{ 'current' if s.id == semester.id }}">{{ name(s) }}</a>
+        {% endfor %}
+      </nav>
+      <form method="post" action="/classes/year/add">
+        <input type="hidden" name="year" value="{{ next_year }}">
+        <button class="btn">{{ icon("plus", 16) }}{{ t("school_year") }} {{ next_year }}–{{ (next_year + 1) % 100 }}</button>
+      </form>
+    </div>
+
+    <section class="card semester-card">
+      <div class="semester-top">
+        <div>
+          <h2 class="card-title">{{ name(semester) }}</h2>
+          <p class="muted">{{ day(semester.start) }} – {{ day(semester.end) }}</p>
+        </div>
+        <a href="#" class="link-button" data-dialog="/classes/dialog/semester?id={{ semester.id }}">{{ t("edit_dates") }}</a>
+      </div>
+      <div class="stats four">
+        <div class="stat"><small>{{ t("students") }}</small><strong>{{ totals.count }}</strong></div>
+        <div class="stat"><small>{{ t("expected") }}</small><strong>{{ money(totals.expected) }}</strong></div>
+        <div class="stat"><small>{{ t("paid") }}</small><strong>{{ money(totals.paid) }}</strong></div>
+        <div class="stat {{ 'warn' if totals.owed }}"><small>{{ t("owed") }}</small><strong>{{ money(totals.owed) }}</strong></div>
+      </div>
+    </section>
+
+    {% for school in schools %}
+      <details class="fold school-fold" data-fold="school-{{ school.id }}">
+        <summary>
+          <span class="fold-title">{{ school.name }}</span>
+          <span class="muted">{{ school.groups|length }} {{ t("groups_short") }} · {{ school.count }} {{ t("students_short") }}</span>
+          <span class="fold-end">{% if school.owed %}<span class="chip warn">{{ t("owed") }} {{ money(school.owed) }}</span>
+                                 {% else %}<span class="chip ok">{{ t("all_paid") }}</span>{% endif %}</span>
+        </summary>
+        {% for g in school.groups %}
+          <details class="fold group-fold" data-fold="group-{{ semester.id }}-{{ g.id }}">
+            <summary>
+              <span class="fold-title">{{ g.label }}</span>
+              <span class="muted">{{ t("day_" + g.day) }} · {{ g.start_time }}–{{ g.end_time }}</span>
+              <span class="fold-end"><span class="muted">{{ g.paid_count }}/{{ g.count }} {{ t("paid_short") }}</span>
+                {% if g.owed %}<span class="chip warn">{{ money(g.owed) }}</span>{% endif %}</span>
+            </summary>
+            <table>
+              <tr><th>{{ t("student") }}</th><th>{{ t("parent") }}</th><th>{{ t("phone") }}</th>
+                  <th class="number">{{ t("price") }}</th><th>{{ t("paid") }}</th><th>{{ t("payment") }}</th><th></th></tr>
+              {% for r in g.students %}
+                <tr>
+                  <td>{{ r.student.name }}{% if r.start %}<br><small class="muted">{{ t("from_date") }} {{ day(r.start) }}</small>{% endif %}</td>
+                  <td>{{ r.student.parent or "" }}</td>
+                  <td>{{ r.student.phone or "" }}</td>
+                  <td class="number">{{ money(r.price) }}</td>
+                  <td>{% if r.paid %}<span class="badge paid">✓ {{ t("yes") }}</span>{% else %}<span class="badge unpaid">{{ t("no") }}</span>{% endif %}</td>
+                  <td>{% if r.paid %}<small>{{ day(r.pay_date) }} · {{ t("method_" + r.method) }} · {{ t("receipt_" + r.receipt) }}{% if r.receipt_no %} {{ r.receipt_no }}{% endif %}</small>{% endif %}</td>
+                  <td class="row-actions">
+                    {% if not r.paid %}<a href="#" data-dialog="/classes/dialog/enrollment?id={{ r.id }}&pay=1">{{ t("mark_paid") }}</a>{% endif %}
+                    <a href="#" data-dialog="/classes/dialog/enrollment?id={{ r.id }}">{{ t("edit") }}</a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </table>
+          </details>
+        {% endfor %}
+      </details>
+    {% else %}
+      <div class="empty"><p>{{ t("no_students_in_semester") }}</p>
+        <a href="#" class="btn" data-dialog="/classes/dialog/student">{{ t("new_student") }}</a></div>
+    {% endfor %}
+  {% else %}
+    <div class="empty"><p>{{ t("no_semesters") }}</p>
+      <form method="post" action="/classes/year/add">
+        <input type="hidden" name="year" value="{{ next_year }}">
+        <button class="btn primary">{{ icon("plus", 16) }}{{ t("school_year") }} {{ next_year }}–{{ (next_year + 1) % 100 }}</button>
+      </form></div>
+  {% endif %}
+{% endblock %}

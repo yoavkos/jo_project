@@ -126,30 +126,24 @@ def test_old_file_is_upgraded_by_column_name(data_folder):
     assert not (data_folder / "backups").exists()  # reading alone never writes
 
 
-def test_old_classes_become_groups_with_their_own_semester(data_folder):
-    """Before v0.5: global semesters by month, a group per semester, a child per enrollment row."""
+def test_old_classes_layout_opens_empty_and_keeps_the_rest(data_folder):
+    """Classes from before v0.6 are not converted: their sheets start empty; private lessons stay."""
     from openpyxl import Workbook
     old = Workbook()
-    old.active.title = "Semesters"
-    old["Semesters"].append(["id", "name", "start", "end"])
-    old["Semesters"].append([1, "Sem 1", "2026-09", "2027-02"])
+    old.active.title = "Clients"
+    old["Clients"].append(storage.SCHEMA["Clients"])
+    old["Clients"].append([1, "Dana", None, None, None, None, 150, None, True])
     old.create_sheet("Groups").append(["id", "semester_id", "school_id", "name", "day", "time", "hours", "lessons", "price"])
     old["Groups"].append([4, 1, 1, "Grades 1-2", "sun", "14:00", 1.5, 18, 950])
-    old.create_sheet("Enrollments").append(["id", "group_id", "child", "parent", "phone", "start", "price", "note"])
-    old["Enrollments"].append([7, 4, "Adi", "Michal", "050", "2026-11", 600, None])
-    old.create_sheet("ClassPayments").append(["id", "enrollment_id", "date", "amount", "method", "receipt", "receipt_no", "note"])
-    old["ClassPayments"].append([1, 7, "2026-11-03", 600, "bit", "issued", None, None])
+    old.create_sheet("ClassPayments").append(["id", "enrollment_id", "date", "amount"])
+    old["ClassPayments"].append([1, 7, "2026-11-03", 600])
     old.save(data_folder / "income.xlsx")
 
     data = storage.read_all()
-    assert data["Groups"] == [{"id": 4, "school_id": 1, "grades": "Grades 1-2", "day": "sun", "start_time": "14:00",
-                               "end_time": "15:30", "active": True, "note": None}]
-    assert data["Semesters"] == [{"id": 4, "group_id": 4, "name": "Sem 1", "start": "2026-09-01", "end": "2027-02-28",
-                                  "lessons": 18, "price": 950}]
-    assert data["Children"] == [{"id": 7, "name": "Adi", "parent": "Michal", "phone": "050", "group_id": 4, "note": None}]
-    assert data["Enrollments"] == [{"id": 7, "child_id": 7, "semester_id": 4, "start": "2026-11-01", "price": 600,
-                                    "note": None}]
-    assert data["ClassPayments"][0]["enrollment_id"] == 7
+    assert data["Clients"][0]["name"] == "Dana"
+    assert data["Groups"] == [] and data["Enrollments"] == []
+    storage.add("Salary", {"month": "2027-01", "net": 6000})  # the next write saves the new layout
+    assert "ClassPayments" not in load_workbook(data_folder / "income.xlsx").sheetnames
 
 
 def test_backup_before_each_write_keeps_newest(data_folder, monkeypatch):

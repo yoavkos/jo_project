@@ -99,7 +99,7 @@ def receipts():
 @app.post("/receipts/<sheet>/<int:row_id>")
 def receipt_issued(sheet, row_id):
     """Mark one payment as 'receipt issued', with an optional receipt number."""
-    if sheet not in ("Packages", "Lessons", "ClassPayments"):
+    if sheet not in ("Packages", "Lessons", "Enrollments"):
         abort(404)
     find(storage.read(sheet), row_id)
     storage.update(sheet, row_id, {"receipt": "issued", "receipt_no": forms.text(request.form, "receipt_no")})

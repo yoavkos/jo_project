@@ -41,9 +41,9 @@ def describe_payments(data, payments):
             payer = find(data["Clients"], client_id)["name"]
             link = f"/clients/{client_id}"
         else:
-            enrollment = find(data["Enrollments"], find(data["ClassPayments"], p["id"])["enrollment_id"])
-            payer = find(data["Children"], enrollment["child_id"])["name"]
-            link = f"/classes/child/{enrollment['child_id']}"
+            enrollment = find(data["Enrollments"], p["id"])
+            payer = find(data["Students"], enrollment["student_id"])["name"]
+            link = f"/classes/?semester={enrollment['semester_id']}"
         rows.append({**p, "payer": payer, "link": link})
     return rows
 

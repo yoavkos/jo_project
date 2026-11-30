@@ -1,5 +1,5 @@
-{# Title; under it: Groups | Still owe | Payments with the page's blue button right after them, and
-   "enroll a child" on the far right. Needs: tab, button_text, button_dialog #}
+{# Title; under it: Schools | Groups | Students | Class management, with the page's blue button
+   right after them. Needs: tab; optional button_text, button_dialog #}
 {% from "icons.html" import icon %}
 <div class="page-head">
   <h1>{{ t("classes") }}</h1>
@@ -7,11 +7,13 @@
 <div class="tabs-row">
   <div class="tabs-group">
     <nav class="tabs">
-      <a href="/classes/" class="{{ 'current' if tab == 'groups' }}">{{ t("groups") }}</a>
-      <a href="/classes/owing" class="{{ 'current' if tab == 'owing' }}">{{ t("still_owe") }}</a>
-      <a href="/classes/payments" class="{{ 'current' if tab == 'payments' }}">{{ t("payments") }}</a>
+      <a href="/classes/schools" class="{{ 'current' if tab == 'schools' }}">{{ t("schools") }}</a>
+      <a href="/classes/groups" class="{{ 'current' if tab == 'groups' }}">{{ t("groups") }}</a>
+      <a href="/classes/students" class="{{ 'current' if tab == 'students' }}">{{ t("students") }}</a>
+      <a href="/classes/" class="{{ 'current' if tab == 'manage' }}">{{ t("class_management") }}</a>
     </nav>
-    <a href="#" class="btn primary" data-dialog="{{ button_dialog }}">{{ icon("plus", 16) }}{{ button_text }}</a>
+    {% if button_text %}
+      <a href="#" class="btn primary" data-dialog="{{ button_dialog }}">{{ icon("plus", 16) }}{{ button_text }}</a>
+    {% endif %}
   </div>
-  <a href="#" class="btn" data-dialog="/classes/dialog/enroll">{{ icon("classes", 16) }}{{ t("add_enrollment") }}</a>
 </div>

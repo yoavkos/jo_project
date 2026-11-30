@@ -267,22 +267,27 @@ td.down { color: var(--red); }
 code { background: var(--surface-soft); border: 1px solid var(--border); padding: 2px 6px; border-radius: 6px; font-size: 12px; }
 
 /* --- Classes ------------------------------------------------------------------------- */
-.group-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
-.group-card {
-  display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; color: var(--text);
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
-  transition: border-color 0.15s, transform 0.15s;
-}
-.group-card:hover { border-color: var(--accent); transform: translateY(-1px); }
-.group-card.inactive { opacity: 0.6; }
-.group-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 16px; }
-.group-card .muted { font-size: 14px; }
-.group-card-semester { font-size: 13px; color: var(--muted); margin-top: 6px; }
-.group-card-numbers { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
-.group-card > .chip { align-self: flex-start; margin-top: 8px; }
-.semester-card { padding: 20px 24px; margin-top: 4px; }
+.semester-tabs { margin: 0; flex-wrap: wrap; }
+.toolbar form { margin: 0; }
+.semester-card { padding: 20px 24px; }
 .semester-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
 .semester-top .card-title { margin-bottom: 2px; }
-.card.carry { padding: 18px 22px; }
-.page-head.split .muted { margin-top: 4px; }
-.page-head.split .eyebrow + h1 { margin: 0; }
+.fold { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 12px; }
+.fold > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 14px 18px; user-select: none;
+}
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "›"; color: var(--faint); font-size: 20px; line-height: 1; transition: transform 0.15s; width: 10px; }
+.fold[open] > summary::before { transform: rotate(90deg); }
+.fold > summary:hover { background: var(--surface-soft); border-radius: var(--radius); }
+.fold-title { font-weight: 700; }
+.fold-end { margin-inline-start: auto; display: flex; gap: 10px; align-items: center; }
+.school-fold > summary .fold-title { font-size: 16px; }
+.school-fold[open] { padding-bottom: 6px; }
+.group-fold { margin: 0 14px 10px; box-shadow: none; background: var(--surface-soft); }
+.group-fold table { border-radius: 0 0 var(--radius) var(--radius); border-inline: none; border-bottom: none; }
+.field-legend { font-size: 13px; font-weight: 500; color: var(--muted); padding: 0; }
+label.checkbox.locked { color: var(--muted) !important; }
+.paid-check { font-weight: 600 !important; }
+.badge, td.nowrap, .group-fold td:nth-child(3), .group-fold td:nth-child(4) { white-space: nowrap; }
+td.nowrap .chip { margin: 1px 0; }

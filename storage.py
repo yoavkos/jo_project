@@ -1,5 +1,4 @@
 """Read and write income.xlsx: one sheet per kind of record, one row per record."""
-import calendar
 import os
 import shutil
 from contextlib import contextmanager
@@ -14,17 +13,20 @@ SCHEMA = {
     "Packages": ["id", "client_id", "date", "lessons", "price", "method", "receipt", "receipt_no", "note"],
     # kind: "package" (taken from the client's packages) or "spot" (paid on the spot: price, method, receipt)
     "Lessons": ["id", "client_id", "date", "count", "kind", "price", "method", "receipt", "receipt_no", "note"],
-    # Classes (SPEC 5): school -> group -> its semesters; a child belongs to a group and is
-    # enrolled per semester; payments belong to one enrollment (child + semester).
-    "Schools": ["id", "name", "note"],
-    "Groups": ["id", "school_id", "grades", "day", "start_time", "end_time", "active", "note"],
-    "Semesters": ["id", "group_id", "name", "start", "end", "lessons", "price"],
-    "Children": ["id", "name", "parent", "phone", "group_id", "note"],
-    "Enrollments": ["id", "child_id", "semester_id", "start", "price", "note"],
-    "ClassPayments": ["id", "enrollment_id", "date", "amount", "method", "receipt", "receipt_no", "note"],
+    # Classes (SPEC 5): schools, groups (with a price per semester) and students are the database;
+    # semesters are S1/S2 of a school year; an enrollment is one student in one semester, with
+    # its group, price and payment (paid yes/no + date, method, receipt).
+    "Schools": ["id", "name", "address", "note"],
+    "Groups": ["id", "school_id", "grades", "level", "day", "start_time", "end_time", "price", "note", "active"],
+    "Semesters": ["id", "year", "term", "start", "end"],
+    "Students": ["id", "name", "parent", "phone", "email", "address", "group_id", "note", "active"],
+    "Enrollments": ["id", "student_id", "semester_id", "group_id", "start", "price", "paid", "pay_date", "method",
+                    "receipt", "receipt_no", "note"],
     "Salary": ["id", "month", "net", "note"],
     "Settings": ["key", "value"],
 }
+CLASS_SHEETS = ["Schools", "Groups", "Semesters", "Students", "Enrollments"]
+OLD_CLASS_SHEETS = ["Children", "ClassPayments"]
 BACKUPS_KEPT = 30
 _batch_workbook = None  # the workbook held open while inside batch()
 
@@ -140,8 +142,9 @@ def _upgrade(workbook):
     Missing sheets are added, new columns start empty, removed columns are dropped. The change is
     made in memory and saved with the next write, so just opening the app never writes the file.
     """
-    if "Groups" in workbook.sheetnames and "semester_id" in [cell.value for cell in workbook["Groups"][1]]:
-        _upgrade_classes(workbook)
+    if any(sheet in workbook.sheetnames and [c.value for c in workbook[sheet][1]] != SCHEMA[sheet]
+           for sheet in CLASS_SHEETS):
+        _clear_old_classes(workbook)
     for sheet, columns in SCHEMA.items():
         if sheet not in workbook.sheetnames:
             workbook.create_sheet(sheet).append(columns)
@@ -160,50 +163,12 @@ def _upgrade(workbook):
             worksheet.append([row.get(column) for column in columns])
 
 
-def _upgrade_classes(workbook):
-    """Before v0.5 a group belonged to one global semester and a row of Enrollments was the child.
-
-    Now each old group becomes a group with one semester of its own (same id), each old
-    enrollment becomes a child and their enrollment in that semester (same id, so class payments
-    still point to it). Months become dates: first day of the first month, last day of the last.
-    """
-    def rows(sheet):
-        worksheet = workbook[sheet]
-        headers = [cell.value for cell in worksheet[1]]
-        return [dict(zip(headers, values)) for values in worksheet.iter_rows(min_row=2, values_only=True)]
-
-    def write(sheet, new_rows):
-        if sheet not in workbook.sheetnames:
-            workbook.create_sheet(sheet)
-        worksheet = workbook[sheet]
-        worksheet.delete_rows(1, worksheet.max_row)
-        worksheet.append(SCHEMA[sheet])
-        for row in new_rows:
-            worksheet.append([row.get(column) for column in SCHEMA[sheet]])
-
-    def end_of(month):
-        year, number = map(int, month.split("-"))
-        return f"{month}-{calendar.monthrange(year, number)[1]:02}"
-
-    def add_hours(time, hours):
-        minutes = int(time[:2]) * 60 + int(time[3:]) + round(float(hours or 1) * 60)
-        return f"{minutes // 60 % 24:02}:{minutes % 60:02}"
-
-    semesters = {s["id"]: s for s in rows("Semesters")}
-    old_groups = rows("Groups")
-    old_enrollments = rows("Enrollments")
-    write("Groups", [{"id": g["id"], "school_id": g["school_id"], "grades": g["name"], "day": g["day"],
-                      "start_time": g["time"], "end_time": add_hours(g["time"], g["hours"]), "active": True}
-                     for g in old_groups])
-    write("Semesters", [{"id": g["id"], "group_id": g["id"], "name": semesters[g["semester_id"]]["name"],
-                         "start": f"{semesters[g['semester_id']]['start']}-01",
-                         "end": end_of(semesters[g["semester_id"]]["end"]),
-                         "lessons": g["lessons"], "price": g["price"]} for g in old_groups])
-    write("Children", [{"id": e["id"], "name": e["child"], "parent": e["parent"], "phone": e["phone"],
-                        "group_id": e["group_id"], "note": e["note"]} for e in old_enrollments])
-    write("Enrollments", [{"id": e["id"], "child_id": e["id"], "semester_id": e["group_id"],
-                           "start": f"{e['start']}-01" if e["start"] else None, "price": e["price"]}
-                          for e in old_enrollments])
+def _clear_old_classes(workbook):
+    """Classes from before v0.6 had another layout and are not converted (there was no real data):
+    their sheets start empty, and the sheets that no longer exist are removed."""
+    for sheet in CLASS_SHEETS + OLD_CLASS_SHEETS:
+        if sheet in workbook.sheetnames:
+            workbook.remove(workbook[sheet])
 
 
 def _find(worksheet, row_id):

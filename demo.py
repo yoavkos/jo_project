@@ -21,15 +21,13 @@ CLIENTS = [  # name, parent, phone, address, usual price, weekday (0 = Monday)
     ("Tamar Azoulay", "Orit Azoulay", "054-2205587", "Rothschild 3, Kfar Saba", 170, 0),
     ("Omer Friedman", None, "058-4470921", "Sokolov 55, Hod Hasharon", 200, 2),
 ]
-SCHOOLS = ["Ha-Ela School", "Rimon School"]
-GROUPS = [  # school index, grades, weekday, from, to, lessons per semester, price per child
-    (0, "1st–2nd", "sun", "14:00", "15:00", 18, 950),
-    (0, "3rd–4th", "sun", "15:15", "16:45", 18, 1100),
-    (1, "2nd–3rd", "tue", "13:45", "14:45", 17, 900),
-    (1, "4th–6th", "wed", "14:30", "16:00", 17, 1200),
+SCHOOLS = [("Ha-Ela School", "Ha-Ela 5, Raanana"), ("Rimon School", "Ha-Rimon 12, Kfar Saba")]
+GROUPS = [  # school index, grades, level, weekday, from, to, price per semester
+    (0, "1st–2nd", "A1", "sun", "14:00", "15:00", 950),
+    (0, "3rd–4th", "A2", "sun", "15:15", "16:45", 1100),
+    (1, "2nd–3rd", "A1", "tue", "13:45", "14:45", 900),
+    (1, "4th–6th", "B1", "wed", "14:30", "16:00", 1200),
 ]
-SEMESTERS = [("Sem. 1 2026–27", date(2026, 9, 1), date(2027, 1, 31)),
-             ("Sem. 2 2026–27", date(2027, 2, 1), date(2027, 6, 30))]
 CHILDREN = ["Adi", "Lior", "Eden", "Roni", "Yael", "Guy", "Ella", "Ofri", "Noam", "Tal", "Gali", "Ariel",
             "Hila", "Uri", "Neta", "Amit", "Romi", "Itamar", "Shaked", "Ido", "Maayan", "Yuval", "Agam", "Ben"]
 SURNAMES = ["Shapira", "Golan", "Biton", "Dahan", "Avraham", "Segal", "Klein", "Harel", "Oren", "Sasson"]
@@ -82,49 +80,48 @@ def add_private_lessons(storage):
 
 
 def add_classes(storage):
-    """Two schools, four groups, two semesters each. Most children carry over to the second
-    semester; a few join late (pro rata by days); most parents pay in full early, some in two
-    parts, a few still owe. Payments stop at the end of the demo (March 2027)."""
+    """School year 2026-27 at two schools, four groups of six. Most students study both semesters
+    (one leaves after S1, one joins in S2, one joins S1 late, pro rata by days). Most parents
+    pay early; a few haven't paid yet. Payments stop at the end of the demo (March 2027)."""
     import calc
-    school_ids = [storage.add("Schools", {"name": name}) for name in SCHOOLS]
+    school_ids = [storage.add("Schools", {"name": name, "address": address}) for name, address in SCHOOLS]
+    semesters = [{"id": storage.add("Semesters", calc.default_semester(2026, term)), **calc.default_semester(2026, term)}
+                 for term in calc.TERMS]
     kids = iter(f"{first} {random.choice(SURNAMES)}" for first in CHILDREN * 2)
-    for school, grades, weekday, start_time, end_time, lessons, price in GROUPS:
-        group_id = storage.add("Groups", {"school_id": school_ids[school], "grades": grades, "day": weekday,
-                                          "start_time": start_time, "end_time": end_time, "active": True})
-        children = [add_child(storage, next(kids), group_id) for _ in range(6)]
-        for number, (name, first, last) in enumerate(SEMESTERS):
-            semester = {"name": name, "start": first.isoformat(), "end": last.isoformat(), "lessons": lessons,
-                        "price": price + number * 50}
-            semester_id = storage.add("Semesters", {**semester, "group_id": group_id})
-            if number:  # second semester: one child left, one new child joins
-                children = children[1:] + [add_child(storage, next(kids), group_id)]
-            for index, child_id in enumerate(children):
-                late = index == 5 and not number  # the last child of the first semester joins on 1 Nov
-                start = date(2026, 11, 1) if late else first
-                child_price = calc.proportional_price(semester, start.isoformat())
-                enrollment_id = storage.add("Enrollments", {"child_id": child_id, "semester_id": semester_id,
-                                                            "start": start.isoformat() if late else None,
-                                                            "price": child_price})
-                add_class_payments(storage, enrollment_id, child_price, start)
+    for school, grades, level, weekday, start_time, end_time, price in GROUPS:
+        group_id = storage.add("Groups", {"school_id": school_ids[school], "grades": grades, "level": level,
+                                          "day": weekday, "start_time": start_time, "end_time": end_time,
+                                          "price": price, "active": True})
+        names = [next(kids) for _ in range(7)]
+        for index, name in enumerate(names):
+            terms = [0] if index == 0 else [1] if index == 6 else [0, 1]  # one leaves, one joins in S2
+            student_id = add_student(storage, name, group_id)
+            for term in terms:
+                semester = semesters[term]
+                start = "2026-11-01" if index == 5 and term == 0 else None  # joins S1 late
+                student_price = calc.proportional_price(price, semester, start) if start else price
+                storage.add("Enrollments", {"student_id": student_id, "semester_id": semester["id"],
+                                            "group_id": group_id, "start": start, "price": student_price,
+                                            **class_payment(semester, start)})
 
 
-def add_child(storage, name, group_id):
-    """A child with a parent and a phone, in a group."""
-    parent = f"{random.choice(['Michal', 'Yossi', 'Keren', 'Eyal', 'Liat', 'Gil'])} {name.split()[1]}"
-    return storage.add("Children", {"name": name, "parent": parent, "group_id": group_id,
-                                    "phone": f"05{random.randint(0, 4)}-{random.randint(1000000, 9999999)}"})
+def add_student(storage, name, group_id):
+    """A student with a parent, a phone and an email, in a group."""
+    surname = name.split()[1]
+    return storage.add("Students", {"name": name, "group_id": group_id, "active": True,
+                                    "parent": f"{random.choice(['Michal', 'Yossi', 'Keren', 'Eyal', 'Liat', 'Gil'])} {surname}",
+                                    "phone": f"05{random.randint(0, 4)}-{random.randint(1000000, 9999999)}",
+                                    "email": f"{surname.lower()}.family@gmail.com"})
 
 
-def add_class_payments(storage, enrollment_id, price, pay_from):
-    """One payment in full, two halves, or nothing yet; nothing after the end of the demo."""
-    plan = random.choices(["full", "halves", "half_only", "none"], weights=[60, 20, 12, 8])[0]
-    parts = {"full": [price], "halves": [price / 2, price / 2], "half_only": [price / 2], "none": []}[plan]
-    for number, amount in enumerate(parts):
-        method = random.choice(PAYMENT_METHODS)
-        paid_on = pay_from + timedelta(days=random.randint(2, 20) + number * 60)
-        if paid_on <= LAST_DAY:
-            storage.add("ClassPayments", {"enrollment_id": enrollment_id, "date": paid_on.isoformat(),
-                                          "amount": round(amount), "method": method, **receipt_for(method)})
+def class_payment(semester, start):
+    """Paid a few days into the semester (or after joining), or not yet — never after March 2027."""
+    first = date.fromisoformat(start or semester["start"])
+    paid_on = first + timedelta(days=random.choices([random.randint(1, 14), random.randint(20, 60)], weights=[75, 25])[0])
+    if random.random() < 0.12 or paid_on > LAST_DAY:
+        return {"paid": False}
+    method = random.choice(PAYMENT_METHODS)
+    return {"paid": True, "pay_date": paid_on.isoformat(), "method": method, **receipt_for(method)}
 
 
 def receipt_for(method):

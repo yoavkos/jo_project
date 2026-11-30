@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+  {% with button_text = t("new_student"), button_dialog = "/classes/dialog/student" %}{% include "classes_head.html" %}{% endwith %}
+
+  {% if rows %}
+    <table class="clickable">
+      <tr><th>{{ t("name") }}</th><th>{{ t("parent") }}</th><th>{{ t("phone") }}</th><th>{{ t("email") }}</th>
+          <th>{{ t("address") }}</th><th>{{ t("group_name") }}</th><th>{{ t("semesters") }}</th></tr>
+      {% for s in rows %}
+        <tr class="{{ 'inactive' if not s.active }}" data-dialog="/classes/dialog/student?id={{ s.id }}">
+          <td><strong>{{ s.name }}</strong>{% if not s.active %} <span class="chip">{{ t("inactive") }}</span>{% endif %}</td>
+          <td>{{ s.parent or "" }}</td>
+          <td class="nowrap">{{ s.phone or "" }}</td>
+          <td>{{ s.email or "" }}</td>
+          <td>{{ s.address or "" }}</td>
+          <td class="nowrap">{% if s.group %}{{ s.group.label }}<br><small class="muted">{{ s.group.school }}</small>{% endif %}</td>
+          <td class="nowrap">{% for sem in s.semesters %}<span class="chip {{ 'ok' if sem.paid }}">{{ sem.name }}</span><br>{% endfor %}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <div class="empty"><p>{{ t("no_students") }}</p>
+      <a href="#" class="btn" data-dialog="/classes/dialog/student">{{ t("new_student") }}</a></div>
+  {% endif %}
+{% endblock %}

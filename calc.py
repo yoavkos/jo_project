@@ -99,8 +99,30 @@ def _packages_by(data, until_month):
 
 
 # --- Classes ------------------------------------------------------------------
-# A child's price is spread over their days in class: from their start date (the semester start
-# by default) to the semester end, both included (SPEC 5.2, 5.3).
+# A school year has S1 (1 Sep - 31 Jan) and S2 (1 Feb - 30 Jun). An enrollment is one student in
+# one semester; its price is spread over the student's days in class, from their start date (the
+# semester start by default) to the semester end, both included (SPEC 5.4).
+
+TERMS = ("S1", "S2")
+
+
+def school_year(day):
+    """The school year a date falls in, named by the year it starts: '2027-01-15' -> 2026."""
+    year, month = int(day[:4]), int(day[5:7])
+    return year if month >= 8 else year - 1
+
+
+def default_semester(year, term):
+    """Default dates of a semester of the school year starting in `year`."""
+    if term == "S1":
+        return {"year": year, "term": term, "start": f"{year}-09-01", "end": f"{year + 1}-01-31"}
+    return {"year": year, "term": term, "start": f"{year + 1}-02-01", "end": f"{year + 1}-06-30"}
+
+
+def semester_name(semester):
+    """'S1 2026–27'."""
+    return f"{semester['term']} {semester['year']}–{str(semester['year'] + 1)[2:]}"
+
 
 def days_between(start, end):
     """Days from start to end, both included: days_between('2026-09-01', '2026-09-30') == 30."""
@@ -113,23 +135,22 @@ def month_bounds(month):
     return f"{month}-01", f"{month}-{calendar.monthrange(year, number)[1]:02}"
 
 
-def proportional_price(semester, start):
-    """Price for a child starting on `start`: the semester price times the share of its days left, to ₪1."""
+def proportional_price(price, semester, start):
+    """Price for a student starting on `start`: the price times the share of semester days left, to ₪1."""
     start = max(start, semester["start"])
     if start > semester["end"]:
         return 0
-    return round(semester["price"] * days_between(start, semester["end"])
-                 / days_between(semester["start"], semester["end"]))
+    return round(price * days_between(start, semester["end"]) / days_between(semester["start"], semester["end"]))
 
 
 def class_period(data, enrollment):
-    """First and last day a child is in class for this enrollment."""
+    """First and last day a student is in class for this enrollment."""
     semester = _by_id(data["Semesters"], enrollment["semester_id"])
     return enrollment["start"] or semester["start"], semester["end"]
 
 
 def _class_earned_between(data, enrollment, first, last):
-    """How much of the child's price was earned on the days from first to last."""
+    """How much of the price was earned on the days from first to last."""
     start, end = class_period(data, enrollment)
     overlap_start, overlap_end = max(start, first), min(end, last)
     if overlap_start > overlap_end:
@@ -138,39 +159,20 @@ def _class_earned_between(data, enrollment, first, last):
 
 
 def class_earned(data, enrollment, month):
-    """What a child's enrollment earned in one month."""
+    """What an enrollment earned in one month."""
     return _class_earned_between(data, enrollment, *month_bounds(month))
 
 
 def in_class(data, enrollment, month):
-    """True if the child is in class on at least one day of the month."""
+    """True if the student is in class on at least one day of the month."""
     start, end = class_period(data, enrollment)
     first, last = month_bounds(month)
     return start <= last and end >= first
 
 
-def paid(data, enrollment_id, until_month="9999-12"):
-    """Total paid for an enrollment up to the end of until_month."""
-    return sum(p["amount"] for p in data["ClassPayments"]
-               if p["enrollment_id"] == enrollment_id and p["date"][:7] <= until_month)
-
-
-def balance(data, enrollment):
-    """What the parent still owes for this enrollment (never below 0)."""
-    return max(0, enrollment["price"] - paid(data, enrollment["id"]))
-
-
-def payment_status(data, enrollment):
-    """'paid', 'partial' or 'unpaid'."""
-    amount = paid(data, enrollment["id"])
-    if amount >= enrollment["price"]:
-        return "paid"
-    return "partial" if amount > 0 else "unpaid"
-
-
-def group_of_enrollment(data, enrollment):
-    """The group id of an enrollment (through its semester)."""
-    return _by_id(data["Semesters"], enrollment["semester_id"])["group_id"]
+def paid_by(enrollment, until_month="9999-12"):
+    """The amount paid for an enrollment by the end of until_month: its price, or 0."""
+    return enrollment["price"] if enrollment["paid"] and enrollment["pay_date"][:7] <= until_month else 0
 
 
 def _by_id(rows, row_id):
@@ -188,7 +190,7 @@ def earned(data, month):
 
 
 def business_payments(data):
-    """Every business payment in one list: packages, lessons paid on the spot, and class payments.
+    """Every business payment in one list: packages, lessons paid on the spot, and paid class semesters.
 
     Each keeps the sheet and id of the row it came from, so pages can link back to it.
     """
@@ -198,9 +200,9 @@ def business_payments(data):
     spot = [{"date": l["date"], "amount": l["count"] * l["price"], "method": l["method"],
              "receipt": l["receipt"], "receipt_no": l.get("receipt_no"), "source": "private",
              "sheet": "Lessons", "id": l["id"]} for l in data["Lessons"] if l["kind"] == "spot"]
-    classes = [{"date": p["date"], "amount": p["amount"], "method": p["method"],
-                "receipt": p["receipt"], "receipt_no": p.get("receipt_no"), "source": "classes",
-                "sheet": "ClassPayments", "id": p["id"]} for p in data["ClassPayments"]]
+    classes = [{"date": e["pay_date"], "amount": e["price"], "method": e["method"],
+                "receipt": e["receipt"], "receipt_no": e.get("receipt_no"), "source": "classes",
+                "sheet": "Enrollments", "id": e["id"]} for e in data["Enrollments"] if e["paid"]]
     return packages + spot + classes
 
 
@@ -218,25 +220,23 @@ def prepaid(data, until_month):
     used = used_per_package(data, until_month)
     private = sum((p["lessons"] - used.get(p["id"], 0)) * p["price"] for p in _packages_by(data, until_month))
     last_day = month_bounds(until_month)[1]
-    classes = sum(max(0, paid(data, e["id"], until_month) - _class_earned_between(data, e, "0000-01-01", last_day))
+    classes = sum(max(0, paid_by(e, until_month) - _class_earned_between(data, e, "0000-01-01", last_day))
                   for e in data["Enrollments"])
     return _split(private, classes)
 
 
 def owed(data):
-    """What parents still owe for classes."""
-    return round(sum(balance(data, e) for e in data["Enrollments"]), 2)
+    """What parents still owe for classes: the semesters not paid yet."""
+    return round(sum(e["price"] for e in data["Enrollments"] if not e["paid"]), 2)
 
 
 def group_month(data, group_id, month):
-    """One group's month: children in class, value earned, and money received from its parents."""
-    enrollments = [e for e in data["Enrollments"] if group_of_enrollment(data, e) == group_id]
-    ids = {e["id"] for e in enrollments}
+    """One group's month: students in class, value earned, and money received from its parents."""
+    enrollments = [e for e in data["Enrollments"] if e["group_id"] == group_id]
     return {
         "children": sum(1 for e in enrollments if in_class(data, e, month)),
         "earned": round(sum(class_earned(data, e, month) for e in enrollments), 2),
-        "received": round(sum(p["amount"] for p in data["ClassPayments"]
-                              if p["enrollment_id"] in ids and p["date"][:7] == month), 2),
+        "received": round(sum(e["price"] for e in enrollments if e["paid"] and e["pay_date"][:7] == month), 2),
     }
 
 

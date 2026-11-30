@@ -1,8 +1,0 @@
-{# Semester fields, shared by the semester pop-up and the "first semester" part of a new group. Needs: semester #}
-<label>{{ t("semester_name") }} <input type="text" name="semester_name" value="{{ semester.name or '' }}" placeholder="{{ t('semester_placeholder') }}" required></label>
-<div class="form-grid">
-  <label>{{ t("first_day") }} <input type="text" data-date name="start" value="{{ semester.start or '' }}" required></label>
-  <label>{{ t("last_day") }} <input type="text" data-date name="end" value="{{ semester.end or '' }}" required></label>
-  <label>{{ t("lessons_in_semester") }} <input type="number" name="lessons" min="1" step="1" value="{{ semester.lessons or '' }}" required></label>
-  <label>{{ t("price_per_child") }} (₪) <input type="number" name="price" min="1" step="1" value="{{ semester.price or '' }}" required></label>
-</div>

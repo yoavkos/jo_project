@@ -95,16 +95,29 @@ function wire(root) {
 
   root.querySelectorAll("form[data-enroll]").forEach(wireEnrollment);
 
-  // Class payment: choosing a child and semester fills in what they still owe.
-  root.querySelectorAll("select[data-enrollment]").forEach(select => select.addEventListener("change", () => {
-    const balance = Number(select.selectedOptions[0]?.dataset.balance || 0);
-    if (balance > 0) select.form.querySelector("[data-amount]").value = balance;
+  // "Class payment" from the + menu: choosing a student's unpaid semester opens its payment form.
+  root.querySelectorAll("select[data-open-payment]").forEach(select => select.addEventListener("change", () => {
+    if (select.value) openDialog(`/classes/dialog/enrollment?id=${select.value}&pay=1`, select.closest("dialog"));
   }));
+
+  // Class management: schools and groups that were open stay open after saving.
+  root.querySelectorAll("details[data-fold]").forEach(fold => {
+    if (openFolds().includes(fold.dataset.fold)) fold.open = true;
+    fold.addEventListener("toggle", () => {
+      const open = openFolds().filter(id => id !== fold.dataset.fold);
+      if (fold.open) open.push(fold.dataset.fold);
+      try { sessionStorage.setItem("folds", JSON.stringify(open)); } catch { /* not kept: fine */ }
+    });
+  });
 }
 
-// Enrollment: the group's semesters only; the start date stays inside the semester; the price is
-// the semester price for the days left from the start date (SPEC 5.2), and the first payment
-// starts as that price.
+function openFolds() {
+  try { return JSON.parse(sessionStorage.getItem("folds")) || []; } catch { return []; }
+}
+
+// One student in one semester: the start date stays inside the semester, and changing it sets the
+// price to the group's price for the days left (SPEC 5.4). (With a group drop-down, it also shows
+// only that group's semesters.)
 function wireEnrollment(form) {
   const group = form.querySelector("select[data-group]");
   const semester = form.querySelector("select[data-semester]");

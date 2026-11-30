@@ -1,0 +1,56 @@
+{# Pop-up: add or edit a class student — the same details as a private client, plus group and semesters. #}
+<div class="dialog-head">
+  <h2>{{ t("edit_student") if student.id else t("new_student") }}</h2>
+  <button type="button" class="icon-button" data-close aria-label="{{ t('close') }}">✕</button>
+</div>
+<form data-ajax method="post" action="/classes/students/save">
+  {% if student.id %}<input type="hidden" name="id" value="{{ student.id }}">{% endif %}
+  <label>{{ t("name") }} <input type="text" name="name" value="{{ student.name or '' }}" required autofocus></label>
+  <div class="form-grid">
+    <label>{{ t("parent") }} <input type="text" name="parent" value="{{ student.parent or '' }}"></label>
+    <label>{{ t("phone") }} <input type="tel" name="phone" value="{{ student.phone or '' }}"></label>
+    <label>{{ t("email") }} <input type="email" name="email" value="{{ student.email or '' }}"></label>
+    <label>{{ t("address") }} <input type="text" name="address" value="{{ student.address or '' }}"></label>
+  </div>
+
+  <div class="picker-row">
+    <label class="grow">{{ t("group_name") }}
+      <select name="group_id" required>
+        <option value="">{{ t("choose_group") }}</option>
+        {% for g in groups %}<option value="{{ g.id }}" {{ "selected" if g.id == student.group_id }}>{{ g.label }}</option>{% endfor %}
+      </select>
+    </label>
+    <a href="#" class="link-button" data-dialog="/classes/dialog/group?pick=1" data-target="subdialog">+ {{ t("new_group") }}</a>
+  </div>
+
+  <fieldset>
+    <legend class="field-legend">{{ t("semesters") }}</legend>
+    <div class="check-list">
+      {% for s in semesters %}
+        <label class="checkbox {{ 'locked' if s.paid }}" {% if s.paid %}title="{{ t('paid_semester_locked') }}"{% endif %}>
+          <input type="checkbox" name="semesters" value="{{ s.key }}" {{ "checked" if s.ticked }} {{ "disabled" if s.paid }}>
+          {% if s.paid %}<input type="hidden" name="semesters" value="{{ s.key }}">{% endif %}
+          {{ s.name }}{% if s.paid %} <span class="chip ok">{{ t("paid") }}</span>{% endif %}
+        </label>
+      {% endfor %}
+    </div>
+    <p class="hint">{{ t("semesters_hint") }}</p>
+  </fieldset>
+
+  <label>{{ t("note") }} <input type="text" name="note" value="{{ student.note or '' }}"></label>
+  {% if student.id %}
+    <label class="checkbox"><input type="checkbox" name="active" {{ "checked" if student.active }}> {{ t("active") }}</label>
+  {% else %}
+    <input type="hidden" name="active" value="on">
+  {% endif %}
+  <p class="form-error" hidden></p>
+  <div class="dialog-actions">
+    <button type="button" class="btn" data-close>{{ t("cancel") }}</button>
+    <button class="btn primary">{{ t("save") }}</button>
+  </div>
+</form>
+{% if student.id and not has_paid %}
+  <form method="post" action="/classes/students/{{ student.id }}/delete" onsubmit='return confirm({{ t("confirm_delete")|tojson }})'>
+    <button class="link">{{ t("delete_student") }}</button>
+  </form>
+{% endif %}

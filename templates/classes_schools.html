@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+  {% with button_text = t("new_school"), button_dialog = "/classes/dialog/school" %}{% include "classes_head.html" %}{% endwith %}
+
+  {% if rows %}
+    <table class="clickable">
+      <tr><th>{{ t("school") }}</th><th>{{ t("address") }}</th><th class="number">{{ t("groups") }}</th>
+          <th class="number">{{ t("students") }}</th><th>{{ t("note") }}</th></tr>
+      {% for s in rows %}
+        <tr data-dialog="/classes/dialog/school?id={{ s.id }}">
+          <td><strong>{{ s.name }}</strong></td>
+          <td>{{ s.address or "" }}</td>
+          <td class="number">{{ s.groups }}</td>
+          <td class="number">{{ s.students }}</td>
+          <td>{{ s.note or "" }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <div class="empty"><p>{{ t("no_schools") }}</p>
+      <a href="#" class="btn" data-dialog="/classes/dialog/school">{{ t("new_school") }}</a></div>
+  {% endif %}
+{% endblock %}

@@ -1,14 +1,19 @@
-"""Tests for the classes pop-ups: a group with its first semester, enrolling, carrying over, paying."""
+"""Tests for the classes pop-ups and pages: schools, groups, students with semesters, payments."""
+from datetime import date
+
 import pytest
 
+import calc
+import classes
 import storage
 from app import app
 
 
 @pytest.fixture(autouse=True)
 def data_folder(tmp_path, monkeypatch):
-    """Point the app at an empty temp folder instead of Documents."""
+    """Point the app at an empty temp folder, and fix 'today' to 15 Oct 2026 (in S1 2026-27)."""
     monkeypatch.setenv("INCOME_TRACKER_DATA", str(tmp_path))
+    monkeypatch.setattr(classes, "today", lambda: "2026-10-15")
     return tmp_path
 
 
@@ -17,77 +22,111 @@ def client():
     return app.test_client()
 
 
-GROUP = {"school": "Ha-Ela", "grades": "1st–3rd", "day": "sun", "start_time": "16:00", "end_time": "17:00",
-         "active": "on", "semester_name": "Sem 1", "start": "2026-09-01", "end": "2027-01-31",
-         "lessons": "18", "price": "1000"}
+GROUP = {"school": "Ha-Ela", "grades": "1st–3rd", "level": "A1", "day": "sun", "start_time": "16:00",
+         "end_time": "17:00", "price": "1000", "active": "on"}
+STUDENT = {"name": "Adi", "parent": "Michal", "phone": "050", "group_id": "1", "active": "on",
+           "semesters": ["2026-S1", "2026-S2"]}
 
 
-def test_new_group_comes_with_its_first_semester_and_school(client):
-    """Saving a new group adds the school, the group and its semester, and answers what to pick."""
-    answer = client.post("/classes/group/save", data=GROUP).get_json()
-    assert answer["ok"]
-    assert [p["name"] for p in answer["pick"]] == ["group_id", "semester_id"]
-    data = storage.read_all()
-    assert data["Schools"][0]["name"] == "Ha-Ela"
-    assert data["Groups"][0]["grades"] == "1st–3rd"
-    assert data["Semesters"][0] == {"id": 1, "group_id": 1, "name": "Sem 1", "start": "2026-09-01",
-                                    "end": "2027-01-31", "lessons": 18, "price": 1000}
-    client.post("/classes/group/save", data={**GROUP, "school": "ha-ela", "grades": "4th–6th"})
-    assert len(storage.read("Schools")) == 1  # the same school, whatever the capitals
+def test_group_adds_its_school_by_name(client):
+    """A new school name adds the school; the same name in other capitals reuses it."""
+    assert client.post("/classes/groups/save", data=GROUP).get_json()["ok"]
+    client.post("/classes/groups/save", data={**GROUP, "school": "ha-ela", "grades": "4th–6th"})
+    assert [s["name"] for s in storage.read("Schools")] == ["Ha-Ela"]
+    assert storage.read("Groups")[0]["level"] == "A1"
 
 
 def test_group_end_time_must_be_after_start(client):
     """16:00 to 15:00 is refused and nothing is saved."""
-    answer = client.post("/classes/group/save", data={**GROUP, "end_time": "15:00"})
-    assert answer.status_code == 400
+    assert client.post("/classes/groups/save", data={**GROUP, "end_time": "15:00"}).status_code == 400
     assert storage.read("Groups") == []
 
 
-def test_enroll_late_child_with_first_payment(client):
-    """SPEC 5.2: joining 1 Nov with no price typed costs ₪601; the first payment is saved with it."""
-    client.post("/classes/group/save", data=GROUP)
-    answer = client.post("/classes/enroll/save", data={
-        "semester_id": "1", "name": "Adi", "parent": "Michal", "start": "2026-11-01", "price": "",
-        "paid_now": "on", "pay_date": "2026-11-03", "amount": "300", "method": "bit", "receipt": "pending"})
-    assert answer.get_json()["ok"]
+def test_school_names_are_unique(client):
+    client.post("/classes/schools/save", data={"name": "Rimon"})
+    assert client.post("/classes/schools/save", data={"name": "rimon"}).status_code == 400
+
+
+def test_student_ticks_semesters_which_are_made_with_default_dates(client):
+    """Ticking S1 and S2 of 2026-27 makes both semesters and enrolls the student at the group price."""
+    client.post("/classes/groups/save", data=GROUP)
+    assert client.post("/classes/students/save", data=STUDENT).get_json()["ok"]
     data = storage.read_all()
-    assert data["Children"][0]["group_id"] == 1
-    assert data["Enrollments"][0] == {"id": 1, "child_id": 1, "semester_id": 1, "start": "2026-11-01",
-                                      "price": 601, "note": None}
-    assert data["ClassPayments"][0]["amount"] == 300
+    assert [(s["term"], s["start"], s["end"]) for s in data["Semesters"]] == [
+        ("S1", "2026-09-01", "2027-01-31"), ("S2", "2027-02-01", "2027-06-30")]
+    assert [(e["semester_id"], e["group_id"], e["price"], e["paid"]) for e in data["Enrollments"]] == [
+        (1, 1, 1000, False), (2, 1, 1000, False)]
 
 
-def test_enroll_start_outside_semester_is_refused(client):
-    """A start date after the semester ends saves nothing at all."""
-    client.post("/classes/group/save", data=GROUP)
-    answer = client.post("/classes/enroll/save", data={"semester_id": "1", "name": "Adi", "start": "2027-03-01",
-                                                       "price": "500"})
+def test_unticking_removes_an_unpaid_semester_but_not_a_paid_one(client):
+    client.post("/classes/groups/save", data=GROUP)
+    client.post("/classes/students/save", data=STUDENT)
+    client.post("/classes/enrollment/save", data={"id": "1", "start": "2026-09-01", "price": "1000", "paid": "on",
+                                                  "pay_date": "2026-09-05", "method": "bit", "receipt": "issued"})
+    client.post("/classes/students/save", data={**STUDENT, "id": "1", "semesters": ["2026-S1"]})
+    assert [e["semester_id"] for e in storage.read("Enrollments")] == [1]
+    answer = client.post("/classes/students/save", data={**STUDENT, "id": "1", "semesters": []})
     assert answer.status_code == 400
-    assert storage.read("Children") == []
+    assert len(storage.read("Enrollments")) == 1
 
 
-def test_new_semester_carries_over_ticked_children(client):
-    """Children ticked from the last semester are enrolled in the new one at its full price."""
-    client.post("/classes/group/save", data=GROUP)
-    for name in ("Adi", "Lior"):
-        client.post("/classes/enroll/save", data={"semester_id": "1", "name": name, "start": "2026-09-01"})
-    answer = client.post("/classes/semester/save", data={
-        "group_id": "1", "semester_name": "Sem 2", "start": "2027-02-01", "end": "2027-06-30",
-        "lessons": "17", "price": "1100", "carry": ["2"]}).get_json()
-    assert answer["redirect"] == "/classes/group/1?semester=2"
-    new = [e for e in storage.read("Enrollments") if e["semester_id"] == 2]
-    assert [(e["child_id"], e["price"]) for e in new] == [(2, 1100)]
+def test_moving_group_moves_current_and_coming_semesters_only(client):
+    """Today is in S1 2026-27: S1 and S2 move to the new group; last year's S2 stays."""
+    client.post("/classes/groups/save", data=GROUP)
+    client.post("/classes/groups/save", data={**GROUP, "grades": "4th–6th"})
+    client.post("/classes/students/save", data={**STUDENT, "semesters": ["2025-S2", "2026-S1", "2026-S2"]})
+    client.post("/classes/students/save", data={**STUDENT, "id": "1", "group_id": "2",
+                                                "semesters": ["2025-S2", "2026-S1", "2026-S2"]})
+    groups = {calc.semester_name(s): None for s in storage.read("Semesters")}
+    data = storage.read_all()
+    for e in data["Enrollments"]:
+        groups[calc.semester_name(next(s for s in data["Semesters"] if s["id"] == e["semester_id"]))] = e["group_id"]
+    assert groups == {"S2 2025–26": 1, "S1 2026–27": 2, "S2 2026–27": 2}
+
+
+def test_mark_paid_late_start_and_payment_details(client):
+    """Starting 1 Nov at ₪601 (pro rata), paid in cash: it counts as received in November."""
+    client.post("/classes/groups/save", data=GROUP)
+    client.post("/classes/students/save", data=STUDENT)
+    answer = client.post("/classes/enrollment/save", data={
+        "id": "1", "start": "2026-11-01", "price": "601", "paid": "on", "pay_date": "2026-11-03",
+        "method": "cash", "receipt": "none", "receipt_no": ""})
+    assert answer.get_json()["ok"]
+    enrollment = storage.read("Enrollments")[0]
+    assert (enrollment["start"], enrollment["price"], enrollment["paid"], enrollment["method"]) == ("2026-11-01", 601, True, "cash")
+    assert calc.received(storage.read_all(), "2026-11")["classes"] == 601
+    client.post("/classes/enrollment/save", data={"id": "1", "start": "2026-11-01", "price": "601"})  # unticked
+    assert storage.read("Enrollments")[0]["pay_date"] is None
+
+
+def test_start_date_outside_semester_is_refused(client):
+    client.post("/classes/groups/save", data=GROUP)
+    client.post("/classes/students/save", data=STUDENT)
+    answer = client.post("/classes/enrollment/save", data={"id": "1", "start": "2027-03-01", "price": "500"})
+    assert answer.status_code == 400
+
+
+def test_add_school_year(client):
+    """'+ School year' adds S1 and S2 with their default dates, once."""
+    client.post("/classes/year/add", data={"year": "2027"})
+    client.post("/classes/year/add", data={"year": "2027"})
+    assert [(s["year"], s["term"]) for s in storage.read("Semesters")] == [(2027, "S1"), (2027, "S2")]
 
 
 def test_pages_open(client):
-    """Every classes page and pop-up opens once there is data."""
-    client.post("/classes/group/save", data=GROUP)
-    client.post("/classes/enroll/save", data={"semester_id": "1", "name": "Adi", "start": "2026-09-01"})
-    client.post("/classes/payment/save", data={"enrollment_id": "1", "pay_date": "2026-09-05", "amount": "400",
-                                               "method": "cash", "receipt": "none"})
-    for url in ["/classes/", "/classes/owing", "/classes/payments?month=2026-09", "/classes/group/1",
-                "/classes/child/1", "/classes/dialog/enroll", "/classes/dialog/group?id=1",
-                "/classes/dialog/semester?group_id=1", "/classes/dialog/child?id=1",
-                "/classes/dialog/enrollment?id=1", "/classes/dialog/payment?enrollment_id=1", "/receipts"]:
+    """Every classes page and pop-up opens, empty and with data."""
+    urls = ["/classes/", "/classes/schools", "/classes/groups", "/classes/students", "/classes/dialog/school",
+            "/classes/dialog/group", "/classes/dialog/student", "/classes/dialog/enrollment"]
+    for url in urls:
         assert client.get(url).status_code == 200, url
-    assert "₪600" in client.get("/classes/owing").get_data(as_text=True)
+    client.post("/classes/groups/save", data=GROUP)
+    client.post("/classes/students/save", data=STUDENT)
+    client.post("/classes/enrollment/save", data={"id": "1", "start": "2026-09-01", "price": "1000", "paid": "on",
+                                                  "pay_date": "2026-09-05", "method": "bit", "receipt": "pending"})
+    urls += ["/classes/?semester=2", "/classes/dialog/school?id=1", "/classes/dialog/group?id=1",
+             "/classes/dialog/student?id=1", "/classes/dialog/enrollment?id=2&pay=1", "/classes/dialog/semester?id=1",
+             "/receipts", "/summary/month?month=2026-09", "/report/"]
+    for url in urls:
+        assert client.get(url).status_code == 200, url
+    page = client.get("/classes/").get_data(as_text=True)
+    assert "Ha-Ela" in page and "Adi" in page

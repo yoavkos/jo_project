@@ -102,51 +102,43 @@ the package; on 2 Feb one extra lesson paid on the spot in cash.
 
 ## 5. Business source B — Classes (chugim)
 
-*(v0.4 — rebuilt after the user's review: groups are defined by grades + time, semesters belong
-to each group with exact dates and their own price, children enroll per semester.)*
+*(v0.6 — rebuilt after the user's review: a database of schools, groups and students in separate
+tabs, plus a "Class management" tab per semester.)*
 
-### 5.1 Structure
-```
-School
-  └─ Group            grades (e.g. "1st–3rd") + day + time window
-       ├─ Semester     start date, end date, number of lessons, price per child
-       └─ Child        name, parent, phone — belongs to one group
-            └─ Enrollment   child × semester (price, start date)
-                 └─ Payment   date, amount, method, receipt — for that child and that semester
-```
+### 5.1 School year and semesters
+A school year has two semesters, the same for every school:
+- **S1**: 1 September (previous year) – 31 January. **S2**: 1 February – 30 June.
+- These are the default dates; they can be changed for each semester.
+- A school year is created with its two semesters ("+ School year"), or on its own the first time
+  a student is put in one of its semesters.
 
-| Entity     | Fields |
-|------------|--------|
-| School     | name, note |
-| Group      | school, grades (free text, e.g. "1st–3rd"), day, start time, end time, active |
-| Semester   | group, name (e.g. "Sem. 1 2026–27"), start date, end date, number of lessons, price per child |
-| Child      | name, parent name, parent phone, group, note |
-| Enrollment | child, semester, start date (default = semester start), price (default = pro rata by days, editable), note |
-| Payment    | enrollment (= child + semester), date, amount, method, receipt status, receipt number, note |
+### 5.2 Database (separate tabs)
+| Tab       | Fields |
+|-----------|--------|
+| Schools   | name, address, note |
+| Groups    | school, grades (e.g. "1st–3rd"), level (e.g. A1), day, from–to time, **price per semester**, note, active |
+| Students  | the same details as a private client (name, parent, phone, email, address, note, active) + **group** + **semesters** (tick S1, S2, …) |
 
-- Each group has its own semesters, so schools and age groups can start and end on different dates
-  and change price from one semester to the next.
-- A child belongs to one group, and is **enrolled per semester**. When a group starts a new
-  semester, one click carries over the children who continue; a child who left is simply not
-  enrolled and owes nothing for it.
-- **Payments are entered separately**, for a child and one of their semesters (the current one by
-  default). A first payment can also be entered while enrolling.
+- Students are a separate list from the private-lesson clients.
+- Ticking a semester enrolls the student in it, in their group, at the group's price.
+  Unticking is refused once that semester is marked paid.
+- Moving a student to another group moves their current and coming semesters; past semesters keep
+  the group they were in.
 
-### 5.2 Joining late — pro rata by days
-Default price = semester price × days from the child's start date to the semester end ÷ days in
-the semester. Rounded to ₪1, editable.
-Example: ₪1,000 for 1 Sep 2026 – 31 Jan 2027 (153 days); joins 1 Nov (92 days left) → ₪601.
+### 5.3 Class management (one semester at a time)
+Pick a semester → the schools that have students in it → open a school → its groups → open a group
+→ its students with the semester's payment: **Paid ✓ / Not paid**, and **Edit**.
+Edit (one student, one semester): start date, price, paid yes/no with date, method, receipt and
+receipt number, note.
 
-### 5.3 Calculations per child and semester
-- **Paid** = payments for that enrollment. **Balance** = price − paid → Paid ✓ / Partial / Not paid.
-- **Earned per month** = price × days of the month inside the child's period ÷ days in the period.
-
-### 5.4 Example
-School A, group "1st–3rd, Sunday 16:00–17:00", semester 1 Sep 2026 – 31 Jan 2027, ₪1,000.
-Parent pays ₪600 on 5 Sep (Bit) and ₪400 on 10 Nov (cash).
-- **Received:** Sep ₪600 (threshold), Nov ₪400 (cash table, not in threshold).
-- **Earned:** Sep 30/153 × 1,000 = ₪196; Oct and Dec ₪203 (31 days); Nov ₪196; Jan ₪203.
-- Only January 2027 belongs to the tracked year (SPEC 12a); the 2026 months feed earned/prepaid only.
+### 5.4 Money
+- **Price** = the group's price per semester. A student who starts late pays pro rata by days:
+  price × days from their start date to the semester end ÷ days in the semester, rounded to ₪1,
+  editable. Example: ₪1,000 for 1 Sep 2026 – 31 Jan 2027 (153 days); starts 1 Nov (92 days) → ₪601.
+- **Paid** = yes/no for the whole price (no partial payments). Received counts on the payment date.
+- **Earned per month** = price × days of the month inside the student's period ÷ days in the period.
+  Example: Sep ₪196, Oct ₪203, Nov ₪196, Dec ₪203, Jan ₪203.
+- **Owed** = prices of the semesters not paid yet.
 
 ## 6. Salary
 One entry per month: month, net amount (₪), note.
@@ -169,16 +161,8 @@ Every screen: header with navigation and an **EN / FR** toggle.
    - **Monthly lessons grid**: pick a month → one row per active client → type the number
      of lessons → save. (Fast monthly entry.)
    - Client page: packages, lessons history, remaining.
-3. **Classes** (v0.5) — tabs **Groups | Still owe | Payments**:
-   - Groups: one card per group, by school — grades, day and time, current semester, children, still owed.
-   - Group page: one semester at a time; children with paid / balance / status and "Add payment";
-     "in the group, not in this semester" with checkboxes to enroll them.
-   - Child page: every semester they were in, with paid / owed, and their payments.
-   - Pop-ups: **Class enrollment** (group → semester → new child → start date → price pro rata by
-     days, optional first payment; "+ New group" on the side), **Class payment** (child + semester,
-     amount starts as what they owe), new group (with its first semester), new semester (ticking
-     last semester's children carries them over), edit child / enrollment.
-   - The "+" menu has both Class enrollment and Class payment.
+3. **Classes** (v0.6) — see section 5: tabs **Schools | Groups | Students | Class management**.
+   The "+" menu: **Class enrollment** (a new student) and **Class payment** (mark a semester paid).
 4. **Salary** — list of months + add/edit.
 5. **Monthly summary** — month picker:
    - Private lessons table (client, lessons, price, earned, left in package).
@@ -208,9 +192,9 @@ can be added, edited and deleted from the app.
 One Excel file `income.xlsx` in `Documents/Income Tracker/` of the user
 (Mac: `~/Documents/Income Tracker/`). It is kept **outside** the app itself, so updating
 the app never touches the data. One sheet per entity, first row = column headers:
-`Clients`, `Packages`, `Lessons`, `Schools`, `Groups`, `Semesters`, `Children`, `Enrollments`,
-`ClassPayments`, `Salary`, `Settings`. A file from before v0.5 is converted on opening: each old
-group becomes a group with one semester of its own, each old enrollment a child and its enrollment.
+`Clients`, `Packages`, `Lessons`, `Schools`, `Groups`, `Semesters`, `Students`, `Enrollments`
+(student × semester, with the payment), `Salary`, `Settings`. Class data from an older version is
+not converted (there was none to keep); a file with an older classes layout opens with empty classes.
 Each row has an `id` column so sheets can reference each other.
 All totals are calculated by the app — not stored.
 
@@ -265,3 +249,5 @@ None at the moment.
 - Every business payment has a receipt status (issued / pending / no receipt) + accountant report.
 - v0.5: classes rebuilt — semesters belong to each group, children enroll per semester with one-click
   carry-over, payments entered separately ("Class payment" in the + menu), earned spread by days.
+- v0.6: classes as a database (Schools / Groups / Students tabs) + Class management per semester;
+  global S1/S2 semesters per school year; price per group; paid yes/no with payment details.
