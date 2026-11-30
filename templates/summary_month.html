@@ -8,9 +8,12 @@
   </p>
 
   <div class="cards">
-    <div class="card"><span>{{ t("earned") }}</span><strong>{{ money(totals.earned) }}</strong></div>
-    <div class="card"><span>{{ t("received") }}</span><strong>{{ money(totals.received) }}</strong>
-      <small>{{ t("of_which_cash") }} {{ money(totals.cash) }}</small></div>
+    <div class="card"><span>{{ t("work_this_month") }}</span><strong>{{ money(totals.earned) }}</strong>
+      <small>{{ t("work_this_month_hint") }}</small></div>
+    <div class="card"><span>{{ t("in_this_month") }}</span><strong>{{ money(totals.received) }}</strong>
+      <small>{{ t("in_this_month_hint") }} · {{ t("of_which_cash") }} {{ money(totals.cash) }}</small></div>
+    <div class="card"><span>{{ t("paid_in_advance") }}</span><strong>{{ money(prepaid.total) }}</strong>
+      <small>{{ t("paid_in_advance_hint") }}</small></div>
     <div class="card"><span>{{ t("salary") }}</span><strong>{{ money(totals.salary) }}</strong></div>
     <div class="card"><span>{{ t("total_in") }}</span><strong>{{ money(totals.total) }}</strong></div>
   </div>
@@ -18,7 +21,7 @@
   <h2>{{ t("lessons") }}</h2>
   {% if private %}
     <table>
-      <tr><th>{{ t("name") }}</th><th class="number">{{ t("lesson_count") }}</th><th class="number">{{ t("earned") }}</th><th class="number">{{ t("left_after") }}</th></tr>
+      <tr><th>{{ t("name") }}</th><th class="number">{{ t("lesson_count") }}</th><th class="number">{{ t("work_this_month") }}</th><th class="number">{{ t("left_after") }}</th></tr>
       {% for row in private %}
         <tr>
           <td><a href="/clients/{{ row.client.id }}">{{ row.client.name }}</a></td>
@@ -29,24 +32,29 @@
       {% endfor %}
       <tr class="sum"><td>{{ t("total") }}</td><td></td><td class="number">{{ money(earned.private) }}</td><td></td></tr>
     </table>
-    <p class="hint-inline">{{ t("received") }}: {{ money(received.private) }}</p>
+    <p class="hint-inline">{{ t("in_this_month") }}: {{ money(received.private) }}</p>
   {% else %}<p>{{ t("no_rows") }}</p>{% endif %}
 
   <h2>{{ t("classes") }}</h2>
   {% if groups %}
     <table>
-      <tr><th>{{ t("school") }}</th><th>{{ t("group_name") }}</th><th class="number">{{ t("children") }}</th>
-          <th class="number">{{ t("earned") }}</th><th class="number">{{ t("received") }}</th></tr>
+      <tr><th>{{ t("school") }}</th><th>{{ t("group_name") }}</th><th class="number">{{ t("students") }}</th>
+          <th class="number">{{ t("work_this_month") }}</th><th class="number">{{ t("in_this_month") }}</th><th>{{ t("paid_question") }}</th></tr>
       {% for row in groups %}
         <tr>
           <td>{{ row.school.name }}</td>
-          <td><a href="/classes/group/{{ row.group.id }}">{{ row.group.grades }}</a></td>
+          <td>{{ row.group.grades }}{% if row.group.level %} · {{ row.group.level }}{% endif %}</td>
           <td class="number">{{ row.children }}</td>
           <td class="number">{{ money(row.earned) }}</td>
           <td class="number">{{ money(row.received) }}</td>
+          <td>
+            {% if row.status == "unpaid" %}<span class="chip warn">{{ row.unpaid }} {{ t("not_paid_short") }} · {{ money(row.unpaid_work) }}</span>
+            {% elif row.status == "advance" %}<span class="chip ok">✓ {{ t("paid_in_advance") }}</span>
+            {% elif row.children %}<span class="chip ok">✓ {{ t("paid") }}</span>{% endif %}
+          </td>
         </tr>
       {% endfor %}
-      <tr class="sum"><td>{{ t("total") }}</td><td></td><td></td><td class="number">{{ money(earned.classes) }}</td><td class="number">{{ money(received.classes) }}</td></tr>
+      <tr class="sum"><td>{{ t("total") }}</td><td></td><td></td><td class="number">{{ money(earned.classes) }}</td><td class="number">{{ money(received.classes) }}</td><td></td></tr>
     </table>
   {% else %}<p>{{ t("no_rows") }}</p>{% endif %}
 

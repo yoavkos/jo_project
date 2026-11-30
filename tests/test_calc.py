@@ -251,3 +251,11 @@ def test_threshold_levels_and_over_the_limit(amount, level):
     status = calc.threshold(data, "2026-12")
     assert status["level"] == level
     assert status["room_left"] == max(0, 120_000 - amount)
+
+
+def test_group_paid_status_by_month(group):
+    """Adi paid 5 Sep, Noa 10 Nov: Sep and Oct have Noa unpaid; Nov is paid; Dec was all paid in advance."""
+    assert calc.group_paid_status(group, 1, "2026-09") == {"status": "unpaid", "unpaid": 1, "unpaid_work": 78.43}
+    assert calc.group_paid_status(group, 1, "2026-11") == {"status": "paid", "unpaid": 0, "unpaid_work": 0}
+    assert calc.group_paid_status(group, 1, "2026-12") == {"status": "advance", "unpaid": 0, "unpaid_work": 0}
+    assert calc.group_paid_status(group, 1, "2027-03")["status"] == "paid"  # nobody in class: nothing owed

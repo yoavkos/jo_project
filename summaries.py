@@ -29,13 +29,13 @@ def month():
         row = calc.group_month(data, group["id"], month_value)
         if row["children"] or row["received"]:
             school = find(data["Schools"], group["school_id"])
-            groups.append({"group": group, "school": school, **row})
+            groups.append({"group": group, "school": school, **row, **calc.group_paid_status(data, group["id"], month_value)})
     groups.sort(key=lambda row: (row["school"]["name"].lower(), row["group"]["grades"].lower()))
     by_method = calc.received_by_method(data, month_value)
     return render_template("summary_month.html", month_value=month_value, private=private, groups=groups,
                            by_method=[(m, by_method[m]) for m in METHODS if m in by_method],
                            earned=calc.earned(data, month_value), received=calc.received(data, month_value),
-                           totals=calc.month_totals(data, month_value),
+                           totals=calc.month_totals(data, month_value), prepaid=calc.prepaid(data, month_value),
                            previous=calc.add_months(month_value, -1), next=calc.add_months(month_value, 1))
 
 

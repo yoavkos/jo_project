@@ -240,6 +240,23 @@ def group_month(data, group_id, month):
     }
 
 
+def group_paid_status(data, group_id, month):
+    """Is this month's work in a group paid for? Looks at the students in class this month.
+
+    'paid'      - every one of them had paid by the end of the month (some or all this month);
+    'advance'   - every one of them had paid before this month (nothing new was due now);
+    'unpaid'    - `unpaid` students had not paid by the end of the month; their share of this
+                  month's work is `unpaid_work`.
+    """
+    in_month = [e for e in data["Enrollments"] if e["group_id"] == group_id and in_class(data, e, month)]
+    unpaid = [e for e in in_month if not paid_by(e, month)]
+    if unpaid:
+        return {"status": "unpaid", "unpaid": len(unpaid),
+                "unpaid_work": round(sum(class_earned(data, e, month) for e in unpaid), 2)}
+    advance = bool(in_month) and all(e["pay_date"][:7] < month for e in in_month)
+    return {"status": "advance" if advance else "paid", "unpaid": 0, "unpaid_work": 0}
+
+
 def received_by_method(data, month):
     """Money received in a month per payment method: {'bit': 600, ...}."""
     totals = {}

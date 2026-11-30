@@ -246,5 +246,13 @@
   "student_and_semester": "Student and semester",
   "choose_student": "Choose a student…",
   "choose_school": "Choose a school…",
-  "add_school_first": "Add a school first (Schools tab), then its groups."
+  "add_school_first": "Add a school first (Schools tab), then its groups.",
+  "work_this_month": "Work this month",
+  "work_this_month_hint": "what the lessons given this month are worth",
+  "in_this_month": "Came in this month",
+  "in_this_month_hint": "money received this month",
+  "paid_in_advance": "Paid in advance",
+  "paid_in_advance_hint": "received for work not done yet",
+  "paid_question": "Paid?",
+  "not_paid_short": "not paid"
 }

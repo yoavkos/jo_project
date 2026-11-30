@@ -246,5 +246,13 @@
   "student_and_semester": "Élève et semestre",
   "choose_student": "Choisir un élève…",
   "choose_school": "Choisir une école…",
-  "add_school_first": "Ajoutez d'abord une école (onglet Écoles), puis ses groupes."
+  "add_school_first": "Ajoutez d'abord une école (onglet Écoles), puis ses groupes.",
+  "work_this_month": "Travail du mois",
+  "work_this_month_hint": "la valeur des cours donnés ce mois-ci",
+  "in_this_month": "Encaissé ce mois-ci",
+  "in_this_month_hint": "argent reçu ce mois-ci",
+  "paid_in_advance": "Payé d'avance",
+  "paid_in_advance_hint": "encaissé pour un travail pas encore fait",
+  "paid_question": "Payé ?",
+  "not_paid_short": "non payé"
 }
