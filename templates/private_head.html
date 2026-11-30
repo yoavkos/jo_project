@@ -1,14 +1,16 @@
-{# Title and main button; under them, Lessons | Packages on the left and the client database on the right.
-   Needs: tab, button_text, button_dialog #}
+{# Title; under it: Lessons | Packages with the page's blue button right after them, and the client
+   database on the far right. Needs: tab, button_text, button_dialog #}
 {% from "icons.html" import icon %}
-<div class="page-head split">
+<div class="page-head">
   <h1>{{ t("lessons") }}</h1>
-  <a href="#" class="btn primary" data-dialog="{{ button_dialog }}">{{ icon("plus", 16) }}{{ button_text }}</a>
 </div>
 <div class="tabs-row">
-  <nav class="tabs">
-    <a href="/lessons" class="{{ 'current' if tab == 'lessons' }}">{{ t("lessons_tab") }}</a>
-    <a href="/lessons/packages" class="{{ 'current' if tab == 'packages' }}">{{ t("packages") }}</a>
-  </nav>
+  <div class="tabs-group">
+    <nav class="tabs">
+      <a href="/lessons" class="{{ 'current' if tab == 'lessons' }}">{{ t("lessons_tab") }}</a>
+      <a href="/lessons/packages" class="{{ 'current' if tab == 'packages' }}">{{ t("packages") }}</a>
+    </nav>
+    <a href="#" class="btn primary" data-dialog="{{ button_dialog }}">{{ icon("plus", 16) }}{{ button_text }}</a>
+  </div>
   <a href="/clients" class="btn {{ 'selected' if tab == 'clients' }}">{{ icon("lesson", 16) }}{{ t("client_database") }}</a>
 </div>
