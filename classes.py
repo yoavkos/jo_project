@@ -17,7 +17,7 @@ from i18n import translate
 
 bp = Blueprint("classes", __name__, url_prefix="/classes")
 DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]
-LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"]  # suggestions; any text is fine
+LEVELS = [f"Module {n}" for n in range(1, 7)]  # the levels she teaches by
 
 
 def today():
@@ -374,7 +374,7 @@ def sorted_groups(data, school_id):
 
 
 def group_label(group):
-    """'1st–3rd · A1'."""
+    """'1st–3rd · Module 1'."""
     return " · ".join(part for part in (group["grades"], group.get("level")) if part)
 
 
@@ -385,7 +385,7 @@ def group_options(data, keep=None):
 
 
 def group_option_label(group, day):
-    """'1st–3rd · A1 · Sunday 16:00–16:45' (day already translated)."""
+    """'1st–3rd · Module 1 · Sunday 16:00–16:45' (day already translated)."""
     return f"{group_label(group)} · {day} {group['start_time']}–{group['end_time']}"
 
 

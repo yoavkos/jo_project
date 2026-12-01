@@ -22,7 +22,7 @@ def client():
     return app.test_client()
 
 
-GROUP = {"school_id": "1", "grades": "1st–3rd", "level": "A1", "day": "sun", "start_time_h": "16",
+GROUP = {"school_id": "1", "grades": "1st–3rd", "level": "Module 1", "day": "sun", "start_time_h": "16",
          "start_time_m": "00", "end_time_h": "16", "end_time_m": "45", "price": "1000", "active": "on"}
 
 
@@ -39,7 +39,7 @@ def test_group_school_must_be_from_the_list(client):
     answer = client.post("/classes/groups/save", data=GROUP).get_json()
     assert [p["name"] for p in answer["pick"]] == ["school_id", "group_id"]
     group = storage.read("Groups")[0]
-    assert (group["school_id"], group["level"], group["start_time"], group["end_time"]) == (1, "A1", "16:00", "16:45")
+    assert (group["school_id"], group["level"], group["start_time"], group["end_time"]) == (1, "Module 1", "16:00", "16:45")
     assert client.post("/classes/groups/save", data={**GROUP, "school_id": "9"}).status_code == 400
     assert client.post("/classes/groups/save", data={**GROUP, "school_id": ""}).status_code == 400
     assert len(storage.read("Groups")) == 1

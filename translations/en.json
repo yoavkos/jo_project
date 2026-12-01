@@ -1,7 +1,7 @@
 {
   "app_name": "Income Tracker",
   "dashboard": "Dashboard",
-  "salary": "Salary",
+  "salary": "School salary",
   "lessons": "Private lessons",
   "month": "Month",
   "net": "Net",
@@ -211,7 +211,7 @@
   "school_in_use_hint": "This school has groups, so it can't be deleted.",
   "no_schools": "No schools yet.",
   "error_school_exists": "There is already a school with this name.",
-  "level": "Level",
+  "level": "Module",
   "hours": "Hours",
   "price_per_semester": "Price per semester",
   "group_price_hint": "A new price applies to students added from now on; semesters already set keep their price.",

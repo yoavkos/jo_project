@@ -23,8 +23,11 @@
   <div class="form-grid">
     <label>{{ t("grades") }} <input type="text" name="grades" value="{{ group.grades or '' }}" placeholder="{{ t('grades_placeholder') }}" required></label>
     <label>{{ t("level") }}
-      <input type="text" name="level" value="{{ group.level or '' }}" list="levels" placeholder="A1">
-      <datalist id="levels">{% for l in levels %}<option value="{{ l }}">{% endfor %}</datalist>
+      <select name="level">
+        <option value=""></option>
+        {% for l in levels %}<option value="{{ l }}" {{ "selected" if group.level == l }}>{{ l }}</option>{% endfor %}
+        {% if group.level and group.level not in levels %}<option value="{{ group.level }}" selected>{{ group.level }}</option>{% endif %}
+      </select>
     </label>
   </div>
   <div class="form-grid three">

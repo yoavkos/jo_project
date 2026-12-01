@@ -36,12 +36,12 @@ CLIENTS = [
 SCHOOLS = [("Ha-Ela School", "Ha-Ela 5, Raanana"), ("Rimon School", "Ha-Rimon 12, Kfar Saba"),
            ("Alon School", "Ha-Alon 3, Hod Hasharon")]
 GROUPS = [  # school index, grades, level, weekday, from, to, price per semester, students
-    (0, "1st–2nd", "A1", "sun", "14:00", "14:45", 950, 15),
-    (0, "3rd–4th", "A2", "sun", "15:00", "16:00", 1100, 16),
-    (1, "2nd–3rd", "A1", "tue", "13:45", "14:30", 900, 14),
-    (1, "4th–6th", "B1", "tue", "14:45", "16:00", 1200, 15),
-    (2, "1st–3rd", "A1", "wed", "13:30", "14:15", 1000, 17),
-    (2, "4th–5th", "A2", "thu", "14:00", "15:00", 1150, 13),
+    (0, "1st–2nd", "Module 1", "sun", "14:00", "14:45", 950, 15),
+    (0, "3rd–4th", "Module 2", "sun", "15:00", "16:00", 1100, 16),
+    (1, "2nd–3rd", "Module 1", "tue", "13:45", "14:30", 900, 14),
+    (1, "4th–6th", "Module 3", "tue", "14:45", "16:00", 1200, 15),
+    (2, "1st–3rd", "Module 1", "wed", "13:30", "14:15", 1000, 17),
+    (2, "4th–5th", "Module 2", "thu", "14:00", "15:00", 1150, 13),
 ]
 FIRST_NAMES = ["Adi", "Lior", "Eden", "Roni", "Yael", "Guy", "Ella", "Ofri", "Noam", "Tal", "Gali", "Ariel", "Hila",
                "Uri", "Neta", "Amit", "Romi", "Itamar", "Shaked", "Ido", "Maayan", "Yuval", "Agam", "Ben", "Shira",

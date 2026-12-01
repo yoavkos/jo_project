@@ -1,7 +1,7 @@
 {
   "app_name": "Suivi des revenus",
   "dashboard": "Tableau de bord",
-  "salary": "Salaire",
+  "salary": "Salaire de l'école",
   "lessons": "Cours particuliers",
   "month": "Mois",
   "net": "Net",
@@ -211,7 +211,7 @@
   "school_in_use_hint": "Cette école a des groupes, elle ne peut pas être supprimée.",
   "no_schools": "Aucune école pour l'instant.",
   "error_school_exists": "Une école porte déjà ce nom.",
-  "level": "Niveau",
+  "level": "Module",
   "hours": "Horaires",
   "price_per_semester": "Prix par semestre",
   "group_price_hint": "Un nouveau prix s'applique aux élèves ajoutés désormais ; les semestres déjà fixés gardent leur prix.",
