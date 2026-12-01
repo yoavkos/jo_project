@@ -1,0 +1,8356 @@
+{
+ "data": {
+  "Clients": [
+   {
+    "id": 1,
+    "name": "Noa Levi",
+    "parent": "Ronit Levi",
+    "phone": "050-4412873",
+    "email": "noa.levi@gmail.com",
+    "address": "Herzl 12, Raanana",
+    "price": 160,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 2,
+    "name": "Itai Cohen",
+    "parent": "Avi Cohen",
+    "phone": "052-3318840",
+    "email": "itai.cohen@gmail.com",
+    "address": "Ahuza 101, Raanana",
+    "price": 150,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 3,
+    "name": "Maya Ben David",
+    "parent": "Sigal Ben David",
+    "phone": "054-7720115",
+    "email": "maya.ben.david@gmail.com",
+    "address": "Weizmann 4, Kfar Saba",
+    "price": 180,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 4,
+    "name": "Yonatan Mizrahi",
+    "parent": null,
+    "phone": "053-9031164",
+    "email": "yonatan.mizrahi@gmail.com",
+    "address": "Tchernichovsky 30, Kfar Saba",
+    "price": 200,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 5,
+    "name": "Shira Katz",
+    "parent": "Dana Katz",
+    "phone": "050-6627409",
+    "email": "shira.katz@gmail.com",
+    "address": "Hadar 7, Hod Hasharon",
+    "price": 160,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 6,
+    "name": "Daniel Peretz",
+    "parent": "Moshe Peretz",
+    "phone": "052-1189306",
+    "email": "daniel.peretz@gmail.com",
+    "address": "Bialik 18, Raanana",
+    "price": 150,
+    "note": null,
+    "active": false
+   },
+   {
+    "id": 7,
+    "name": "Tamar Azoulay",
+    "parent": "Orit Azoulay",
+    "phone": "054-2205587",
+    "email": "tamar.azoulay@gmail.com",
+    "address": "Rothschild 3, Kfar Saba",
+    "price": 170,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 8,
+    "name": "Omer Friedman",
+    "parent": null,
+    "phone": "058-4470921",
+    "email": "omer.friedman@gmail.com",
+    "address": "Sokolov 55, Hod Hasharon",
+    "price": 220,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 9,
+    "name": "Lia Shalom",
+    "parent": "Yael Shalom",
+    "phone": "050-3391207",
+    "email": "lia.shalom@gmail.com",
+    "address": "Ha-Banim 8, Raanana",
+    "price": 140,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 10,
+    "name": "Ariel Ben Ami",
+    "parent": null,
+    "phone": "052-6640385",
+    "email": "ariel.ben.ami@gmail.com",
+    "address": "Arlozorov 21, Kfar Saba",
+    "price": 180,
+    "note": null,
+    "active": true
+   }
+  ],
+  "Packages": [
+   {
+    "id": 1,
+    "client_id": 1,
+    "date": "2026-09-06",
+    "lessons": 10,
+    "price": 160,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1407",
+    "note": null
+   },
+   {
+    "id": 2,
+    "client_id": 2,
+    "date": "2026-09-02",
+    "lessons": 8,
+    "price": 150,
+    "method": "transfer",
+    "receipt": "pending",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 3,
+    "client_id": 2,
+    "date": "2026-10-09",
+    "lessons": 8,
+    "price": 150,
+    "method": "cheque",
+    "receipt": "issued",
+    "receipt_no": "1096",
+    "note": null
+   },
+   {
+    "id": 4,
+    "client_id": 2,
+    "date": "2026-11-07",
+    "lessons": 8,
+    "price": 150,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1473",
+    "note": null
+   },
+   {
+    "id": 5,
+    "client_id": 3,
+    "date": "2026-09-08",
+    "lessons": 4,
+    "price": 180,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1238",
+    "note": null
+   },
+   {
+    "id": 6,
+    "client_id": 3,
+    "date": "2026-10-20",
+    "lessons": 4,
+    "price": 180,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1892",
+    "note": null
+   },
+   {
+    "id": 7,
+    "client_id": 3,
+    "date": "2026-11-17",
+    "lessons": 4,
+    "price": 180,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1411",
+    "note": null
+   },
+   {
+    "id": 8,
+    "client_id": 5,
+    "date": "2026-10-05",
+    "lessons": 5,
+    "price": 160,
+    "method": "transfer",
+    "receipt": "pending",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 9,
+    "client_id": 5,
+    "date": "2026-11-17",
+    "lessons": 5,
+    "price": 160,
+    "method": "transfer",
+    "receipt": "pending",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 10,
+    "client_id": 6,
+    "date": "2026-09-05",
+    "lessons": 5,
+    "price": 150,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1365",
+    "note": null
+   },
+   {
+    "id": 11,
+    "client_id": 7,
+    "date": "2026-09-05",
+    "lessons": 4,
+    "price": 170,
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1087",
+    "note": null
+   },
+   {
+    "id": 12,
+    "client_id": 7,
+    "date": "2026-10-18",
+    "lessons": 4,
+    "price": 170,
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1652",
+    "note": null
+   },
+   {
+    "id": 13,
+    "client_id": 8,
+    "date": "2026-09-08",
+    "lessons": 10,
+    "price": 220,
+    "method": "transfer",
+    "receipt": "pending",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 14,
+    "client_id": 8,
+    "date": "2026-11-22",
+    "lessons": 10,
+    "price": 220,
+    "method": "cash",
+    "receipt": "issued",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 15,
+    "client_id": 9,
+    "date": "2026-11-10",
+    "lessons": 4,
+    "price": 140,
+    "method": "cheque",
+    "receipt": "issued",
+    "receipt_no": "1334",
+    "note": null
+   }
+  ],
+  "Lessons": [
+   {
+    "id": 1,
+    "client_id": 1,
+    "date": "2026-09-06",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 2,
+    "client_id": 1,
+    "date": "2026-10-04",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 3,
+    "client_id": 1,
+    "date": "2026-10-11",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 4,
+    "client_id": 1,
+    "date": "2026-10-25",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 5,
+    "client_id": 1,
+    "date": "2026-11-08",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 6,
+    "client_id": 1,
+    "date": "2026-11-22",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 7,
+    "client_id": 1,
+    "date": "2026-11-29",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 8,
+    "client_id": 2,
+    "date": "2026-09-03",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 9,
+    "client_id": 2,
+    "date": "2026-09-07",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 10,
+    "client_id": 2,
+    "date": "2026-09-10",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 11,
+    "client_id": 2,
+    "date": "2026-09-14",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 12,
+    "client_id": 2,
+    "date": "2026-09-17",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 13,
+    "client_id": 2,
+    "date": "2026-09-24",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 14,
+    "client_id": 2,
+    "date": "2026-10-05",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 15,
+    "client_id": 2,
+    "date": "2026-10-08",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 16,
+    "client_id": 2,
+    "date": "2026-10-12",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 17,
+    "client_id": 2,
+    "date": "2026-10-15",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 18,
+    "client_id": 2,
+    "date": "2026-10-19",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 19,
+    "client_id": 2,
+    "date": "2026-10-22",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 20,
+    "client_id": 2,
+    "date": "2026-10-26",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 21,
+    "client_id": 2,
+    "date": "2026-10-29",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 22,
+    "client_id": 2,
+    "date": "2026-11-02",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 23,
+    "client_id": 2,
+    "date": "2026-11-05",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 24,
+    "client_id": 2,
+    "date": "2026-11-09",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 25,
+    "client_id": 2,
+    "date": "2026-11-12",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 26,
+    "client_id": 2,
+    "date": "2026-11-16",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 27,
+    "client_id": 2,
+    "date": "2026-11-19",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 28,
+    "client_id": 2,
+    "date": "2026-11-23",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 29,
+    "client_id": 2,
+    "date": "2026-11-26",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 30,
+    "client_id": 3,
+    "date": "2026-09-08",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 31,
+    "client_id": 3,
+    "date": "2026-09-15",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 32,
+    "client_id": 3,
+    "date": "2026-09-22",
+    "count": 1,
+    "kind": "spot",
+    "price": 180,
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 33,
+    "client_id": 3,
+    "date": "2026-10-06",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 34,
+    "client_id": 3,
+    "date": "2026-10-13",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 35,
+    "client_id": 3,
+    "date": "2026-10-20",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 36,
+    "client_id": 3,
+    "date": "2026-10-27",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 37,
+    "client_id": 3,
+    "date": "2026-11-03",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 38,
+    "client_id": 3,
+    "date": "2026-11-10",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 39,
+    "client_id": 3,
+    "date": "2026-11-17",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 40,
+    "client_id": 3,
+    "date": "2026-11-24",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 41,
+    "client_id": 3,
+    "date": "2026-12-01",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 42,
+    "client_id": 4,
+    "date": "2026-09-09",
+    "count": 1,
+    "kind": "spot",
+    "price": 200,
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 43,
+    "client_id": 4,
+    "date": "2026-09-23",
+    "count": 1,
+    "kind": "spot",
+    "price": 200,
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 44,
+    "client_id": 4,
+    "date": "2026-10-07",
+    "count": 1,
+    "kind": "spot",
+    "price": 200,
+    "method": "cash",
+    "receipt": "issued",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 45,
+    "client_id": 4,
+    "date": "2026-11-18",
+    "count": 1,
+    "kind": "spot",
+    "price": 200,
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1259",
+    "note": null
+   },
+   {
+    "id": 46,
+    "client_id": 5,
+    "date": "2026-10-08",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 47,
+    "client_id": 5,
+    "date": "2026-10-15",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 48,
+    "client_id": 5,
+    "date": "2026-10-22",
+    "count": 1,
+    "kind": "spot",
+    "price": 160,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1557",
+    "note": null
+   },
+   {
+    "id": 49,
+    "client_id": 5,
+    "date": "2026-10-29",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 50,
+    "client_id": 5,
+    "date": "2026-11-05",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 51,
+    "client_id": 5,
+    "date": "2026-11-12",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 52,
+    "client_id": 5,
+    "date": "2026-11-19",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 53,
+    "client_id": 5,
+    "date": "2026-11-26",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 54,
+    "client_id": 6,
+    "date": "2026-09-06",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 55,
+    "client_id": 6,
+    "date": "2026-10-04",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 56,
+    "client_id": 6,
+    "date": "2026-10-11",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 57,
+    "client_id": 6,
+    "date": "2026-10-18",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 58,
+    "client_id": 6,
+    "date": "2026-10-25",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 59,
+    "client_id": 7,
+    "date": "2026-09-07",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 60,
+    "client_id": 7,
+    "date": "2026-09-14",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 61,
+    "client_id": 7,
+    "date": "2026-10-05",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 62,
+    "client_id": 7,
+    "date": "2026-10-12",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 63,
+    "client_id": 7,
+    "date": "2026-10-19",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 64,
+    "client_id": 7,
+    "date": "2026-10-26",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 65,
+    "client_id": 7,
+    "date": "2026-11-02",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 66,
+    "client_id": 7,
+    "date": "2026-11-09",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 67,
+    "client_id": 7,
+    "date": "2026-11-16",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 68,
+    "client_id": 7,
+    "date": "2026-11-23",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 69,
+    "client_id": 7,
+    "date": "2026-11-30",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 70,
+    "client_id": 8,
+    "date": "2026-09-02",
+    "count": 1,
+    "kind": "spot",
+    "price": 220,
+    "method": "cash",
+    "receipt": "issued",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 71,
+    "client_id": 8,
+    "date": "2026-09-09",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 72,
+    "client_id": 8,
+    "date": "2026-09-16",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 73,
+    "client_id": 8,
+    "date": "2026-09-23",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 74,
+    "client_id": 8,
+    "date": "2026-10-07",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 75,
+    "client_id": 8,
+    "date": "2026-10-14",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 76,
+    "client_id": 8,
+    "date": "2026-10-21",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 77,
+    "client_id": 8,
+    "date": "2026-10-28",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 78,
+    "client_id": 8,
+    "date": "2026-11-04",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 79,
+    "client_id": 8,
+    "date": "2026-11-11",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 80,
+    "client_id": 8,
+    "date": "2026-11-18",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 81,
+    "client_id": 8,
+    "date": "2026-11-25",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 82,
+    "client_id": 9,
+    "date": "2026-11-03",
+    "count": 1,
+    "kind": "spot",
+    "price": 140,
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 83,
+    "client_id": 9,
+    "date": "2026-11-10",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 84,
+    "client_id": 9,
+    "date": "2026-11-17",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 85,
+    "client_id": 9,
+    "date": "2026-11-24",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 86,
+    "client_id": 9,
+    "date": "2026-12-01",
+    "count": 1,
+    "kind": "package",
+    "price": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 87,
+    "client_id": 10,
+    "date": "2026-09-04",
+    "count": 1,
+    "kind": "spot",
+    "price": 180,
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 88,
+    "client_id": 10,
+    "date": "2026-09-18",
+    "count": 1,
+    "kind": "spot",
+    "price": 180,
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1997",
+    "note": null
+   },
+   {
+    "id": 89,
+    "client_id": 10,
+    "date": "2026-10-16",
+    "count": 1,
+    "kind": "spot",
+    "price": 180,
+    "method": "cash",
+    "receipt": "issued",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 90,
+    "client_id": 10,
+    "date": "2026-11-13",
+    "count": 1,
+    "kind": "spot",
+    "price": 180,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1547",
+    "note": null
+   },
+   {
+    "id": 91,
+    "client_id": 10,
+    "date": "2026-11-27",
+    "count": 1,
+    "kind": "spot",
+    "price": 180,
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1254",
+    "note": null
+   }
+  ],
+  "Schools": [
+   {
+    "id": 1,
+    "name": "Ha-Ela School",
+    "address": "Ha-Ela 5, Raanana",
+    "note": null
+   },
+   {
+    "id": 2,
+    "name": "Rimon School",
+    "address": "Ha-Rimon 12, Kfar Saba",
+    "note": null
+   },
+   {
+    "id": 3,
+    "name": "Alon School",
+    "address": "Ha-Alon 3, Hod Hasharon",
+    "note": null
+   }
+  ],
+  "Groups": [
+   {
+    "id": 1,
+    "school_id": 1,
+    "grades": "1st–2nd",
+    "level": "Module 1",
+    "day": "sun",
+    "start_time": "14:00",
+    "end_time": "14:45",
+    "price": 950,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 2,
+    "school_id": 1,
+    "grades": "3rd–4th",
+    "level": "Module 2",
+    "day": "sun",
+    "start_time": "15:00",
+    "end_time": "16:00",
+    "price": 1100,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 3,
+    "school_id": 2,
+    "grades": "2nd–3rd",
+    "level": "Module 1",
+    "day": "tue",
+    "start_time": "13:45",
+    "end_time": "14:30",
+    "price": 900,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 4,
+    "school_id": 2,
+    "grades": "4th–6th",
+    "level": "Module 3",
+    "day": "tue",
+    "start_time": "14:45",
+    "end_time": "16:00",
+    "price": 1200,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 5,
+    "school_id": 3,
+    "grades": "1st–3rd",
+    "level": "Module 1",
+    "day": "wed",
+    "start_time": "13:30",
+    "end_time": "14:15",
+    "price": 1000,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 6,
+    "school_id": 3,
+    "grades": "4th–5th",
+    "level": "Module 2",
+    "day": "thu",
+    "start_time": "14:00",
+    "end_time": "15:00",
+    "price": 1150,
+    "note": null,
+    "active": true
+   }
+  ],
+  "Semesters": [
+   {
+    "id": 1,
+    "year": 2026,
+    "term": "S1",
+    "start": "2026-09-01",
+    "end": "2027-01-31"
+   },
+   {
+    "id": 2,
+    "year": 2026,
+    "term": "S2",
+    "start": "2027-02-01",
+    "end": "2027-06-30"
+   }
+  ],
+  "Students": [
+   {
+    "id": 1,
+    "name": "Eyal Friedman",
+    "parent": "Orly Friedman",
+    "phone": "054-5730055",
+    "email": "friedman.eyal@gmail.com",
+    "address": null,
+    "group_id": 1,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 2,
+    "name": "Noga Friedman",
+    "parent": "Gil Friedman",
+    "phone": "054-6427998",
+    "email": "friedman.noga@gmail.com",
+    "address": null,
+    "group_id": 1,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 3,
+    "name": "Dana Gabay",
+    "parent": "Yossi Gabay",
+    "phone": "053-5679649",
+    "email": "gabay.dana@gmail.com",
+    "address": null,
+    "group_id": 1,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 4,
+    "name": "Carmel Gabay",
+    "parent": "Orly Gabay",
+    "phone": "050-6027226",
+    "email": "gabay.carmel@gmail.com",
+    "address": null,
+    "group_id": 1,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 5,
+    "name": "Carmel Mor",
+    "parent": "Efrat Mor",
+    "phone": "053-3507575",
+    "email": "mor.carmel@gmail.com",
+    "address": null,
+    "group_id": 1,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 6,
+    "name": "Uri Segal",
+    "parent": "Efrat Segal",
+    "phone": "054-3337193",
+    "email": "segal.uri@gmail.com",
+    "address": null,
+    "group_id": 1,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 7,
+    "name": "Carmel Avraham",
+    "parent": "Keren Avraham",
+    "phone": "052-2760206",
+    "email": "avraham.carmel@gmail.com",
+    "address": null,
+    "group_id": 1,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 8,
+    "name": "Mika Peretz",
+    "parent": "Ronen Peretz",
+    "phone": "050-9438453",
+    "email": "peretz.mika@gmail.com",
+    "address": null,
+    "group_id": 1,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 9,
+    "name": "Elior Malka",
+    "parent": "Eyal Malka",
+    "phone": "051-4871109",
+    "email": "malka.elior@gmail.com",
+    "address": null,
+    "group_id": 1,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 10,
+    "name": "Gali Harel",
+    "parent": "Avi Harel",
+    "phone": "051-2299761",
+    "email": "harel.gali@gmail.com",
+    "address": null,
+    "group_id": 1,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 11,
+    "name": "Asaf Shapira",
+    "parent": "Ronen Shapira",
+    "phone": "052-2669652",
+    "email": "shapira.asaf@gmail.com",
+    "address": null,
+    "group_id": 1,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 12,
+    "name": "Agam Navon",
+    "parent": "Sigal Navon",
+    "phone": "051-6229033",
+    "email": "navon.agam@gmail.com",
+    "address": null,
+    "group_id": 1,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 13,
+    "name": "Ofri Shapira",
+    "parent": "Orly Shapira",
+    "phone": "051-4535107",
+    "email": "shapira.ofri@gmail.com",
+    "address": null,
+    "group_id": 1,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 14,
+    "name": "Yuval Klein",
+    "parent": "Efrat Klein",
+    "phone": "052-4881972",
+    "email": "klein.yuval@gmail.com",
+    "address": null,
+    "group_id": 1,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 15,
+    "name": "Ella Avraham",
+    "parent": "Keren Avraham",
+    "phone": "053-6770693",
+    "email": "avraham.ella@gmail.com",
+    "address": null,
+    "group_id": 1,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 16,
+    "name": "Maayan Golan",
+    "parent": "Eyal Golan",
+    "phone": "050-5862590",
+    "email": "golan.maayan@gmail.com",
+    "address": null,
+    "group_id": 2,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 17,
+    "name": "Agam Peretz",
+    "parent": "Liat Peretz",
+    "phone": "050-1865998",
+    "email": "peretz.agam@gmail.com",
+    "address": null,
+    "group_id": 2,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 18,
+    "name": "Romi Dahan",
+    "parent": "Orly Dahan",
+    "phone": "050-7711585",
+    "email": "dahan.romi@gmail.com",
+    "address": null,
+    "group_id": 2,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 19,
+    "name": "Roni Malka",
+    "parent": "Orly Malka",
+    "phone": "053-3324861",
+    "email": "malka.roni@gmail.com",
+    "address": null,
+    "group_id": 2,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 20,
+    "name": "Hallel Harel",
+    "parent": "Efrat Harel",
+    "phone": "052-7815060",
+    "email": "harel.hallel@gmail.com",
+    "address": null,
+    "group_id": 2,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 21,
+    "name": "Hila Klein",
+    "parent": "Yossi Klein",
+    "phone": "051-9398754",
+    "email": "klein.hila@gmail.com",
+    "address": null,
+    "group_id": 2,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 22,
+    "name": "Yuval Navon",
+    "parent": "Eyal Navon",
+    "phone": "051-2521936",
+    "email": "navon.yuval@gmail.com",
+    "address": null,
+    "group_id": 2,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 23,
+    "name": "Carmel Golan",
+    "parent": "Efrat Golan",
+    "phone": "053-7422953",
+    "email": "golan.carmel@gmail.com",
+    "address": null,
+    "group_id": 2,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 24,
+    "name": "Gali Gabay",
+    "parent": "Tamar Gabay",
+    "phone": "052-3111811",
+    "email": "gabay.gali@gmail.com",
+    "address": null,
+    "group_id": 2,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 25,
+    "name": "Hallel Segal",
+    "parent": "Liat Segal",
+    "phone": "050-3134850",
+    "email": "segal.hallel@gmail.com",
+    "address": null,
+    "group_id": 2,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 26,
+    "name": "Amit Mor",
+    "parent": "Ronen Mor",
+    "phone": "051-2829488",
+    "email": "mor.amit@gmail.com",
+    "address": null,
+    "group_id": 2,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 27,
+    "name": "Yarden Biton",
+    "parent": "Michal Biton",
+    "phone": "050-3108086",
+    "email": "biton.yarden@gmail.com",
+    "address": null,
+    "group_id": 2,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 28,
+    "name": "Ella Segal",
+    "parent": "Yossi Segal",
+    "phone": "050-6039024",
+    "email": "segal.ella@gmail.com",
+    "address": null,
+    "group_id": 2,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 29,
+    "name": "Elior Navon",
+    "parent": "Liat Navon",
+    "phone": "052-5066085",
+    "email": "navon.elior@gmail.com",
+    "address": null,
+    "group_id": 2,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 30,
+    "name": "Alma Friedman",
+    "parent": "Ronen Friedman",
+    "phone": "053-2360499",
+    "email": "friedman.alma@gmail.com",
+    "address": null,
+    "group_id": 2,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 31,
+    "name": "Ofri Navon",
+    "parent": "Eyal Navon",
+    "phone": "050-5900812",
+    "email": "navon.ofri@gmail.com",
+    "address": null,
+    "group_id": 2,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 32,
+    "name": "Stav Ohana",
+    "parent": "Liat Ohana",
+    "phone": "052-2828851",
+    "email": "ohana.stav@gmail.com",
+    "address": null,
+    "group_id": 3,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 33,
+    "name": "Liel Navon",
+    "parent": "Keren Navon",
+    "phone": "053-1911982",
+    "email": "navon.liel@gmail.com",
+    "address": null,
+    "group_id": 3,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 34,
+    "name": "Ori Katz",
+    "parent": "Ronen Katz",
+    "phone": "052-2899274",
+    "email": "katz.ori@gmail.com",
+    "address": null,
+    "group_id": 3,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 35,
+    "name": "Shaked Malka",
+    "parent": "Efrat Malka",
+    "phone": "053-7272726",
+    "email": "malka.shaked@gmail.com",
+    "address": null,
+    "group_id": 3,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 36,
+    "name": "Ofri Klein",
+    "parent": "Yossi Klein",
+    "phone": "054-4479635",
+    "email": "klein.ofri@gmail.com",
+    "address": null,
+    "group_id": 3,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 37,
+    "name": "Hila Ashkenazi",
+    "parent": "Ronen Ashkenazi",
+    "phone": "051-6424228",
+    "email": "ashkenazi.hila@gmail.com",
+    "address": null,
+    "group_id": 3,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 38,
+    "name": "Elior Avraham",
+    "parent": "Ronen Avraham",
+    "phone": "050-2040252",
+    "email": "avraham.elior@gmail.com",
+    "address": null,
+    "group_id": 3,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 39,
+    "name": "Carmel Harel",
+    "parent": "Efrat Harel",
+    "phone": "052-5624309",
+    "email": "harel.carmel@gmail.com",
+    "address": null,
+    "group_id": 3,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 40,
+    "name": "Ben Navon",
+    "parent": "Ronen Navon",
+    "phone": "053-5211866",
+    "email": "navon.ben@gmail.com",
+    "address": null,
+    "group_id": 3,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 41,
+    "name": "Ariel Avraham",
+    "parent": "Keren Avraham",
+    "phone": "054-4961813",
+    "email": "avraham.ariel@gmail.com",
+    "address": null,
+    "group_id": 3,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 42,
+    "name": "Inbar Avraham",
+    "parent": "Avi Avraham",
+    "phone": "050-9081415",
+    "email": "avraham.inbar@gmail.com",
+    "address": null,
+    "group_id": 3,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 43,
+    "name": "Yael Katz",
+    "parent": "Ronen Katz",
+    "phone": "053-3905677",
+    "email": "katz.yael@gmail.com",
+    "address": null,
+    "group_id": 3,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 44,
+    "name": "Maayan Harel",
+    "parent": "Liat Harel",
+    "phone": "052-5490688",
+    "email": "harel.maayan@gmail.com",
+    "address": null,
+    "group_id": 3,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 45,
+    "name": "Elior Klein",
+    "parent": "Tamar Klein",
+    "phone": "051-6475041",
+    "email": "klein.elior@gmail.com",
+    "address": null,
+    "group_id": 3,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 46,
+    "name": "Shira Navon",
+    "parent": "Eyal Navon",
+    "phone": "053-7272603",
+    "email": "navon.shira@gmail.com",
+    "address": null,
+    "group_id": 4,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 47,
+    "name": "Noam Klein",
+    "parent": "Keren Klein",
+    "phone": "053-5361207",
+    "email": "klein.noam@gmail.com",
+    "address": null,
+    "group_id": 4,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 48,
+    "name": "Hallel Dahan",
+    "parent": "Gil Dahan",
+    "phone": "051-1740991",
+    "email": "dahan.hallel@gmail.com",
+    "address": null,
+    "group_id": 4,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 49,
+    "name": "Lihi Peretz",
+    "parent": "Yossi Peretz",
+    "phone": "051-1527921",
+    "email": "peretz.lihi@gmail.com",
+    "address": null,
+    "group_id": 4,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 50,
+    "name": "Ariel Sasson",
+    "parent": "Yossi Sasson",
+    "phone": "051-7673508",
+    "email": "sasson.ariel@gmail.com",
+    "address": null,
+    "group_id": 4,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 51,
+    "name": "Noam Segal",
+    "parent": "Gil Segal",
+    "phone": "053-7986794",
+    "email": "segal.noam@gmail.com",
+    "address": null,
+    "group_id": 4,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 52,
+    "name": "Stav Dahan",
+    "parent": "Yossi Dahan",
+    "phone": "053-7119105",
+    "email": "dahan.stav@gmail.com",
+    "address": null,
+    "group_id": 4,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 53,
+    "name": "Agam Golan",
+    "parent": "Gil Golan",
+    "phone": "054-3880407",
+    "email": "golan.agam@gmail.com",
+    "address": null,
+    "group_id": 4,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 54,
+    "name": "Noga Harel",
+    "parent": "Eyal Harel",
+    "phone": "052-3124840",
+    "email": "harel.noga@gmail.com",
+    "address": null,
+    "group_id": 4,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 55,
+    "name": "Maayan Ohana",
+    "parent": "Ronen Ohana",
+    "phone": "052-1895476",
+    "email": "ohana.maayan@gmail.com",
+    "address": null,
+    "group_id": 4,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 56,
+    "name": "Itamar Harel",
+    "parent": "Eyal Harel",
+    "phone": "054-7786124",
+    "email": "harel.itamar@gmail.com",
+    "address": null,
+    "group_id": 4,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 57,
+    "name": "Yuval Levy",
+    "parent": "Keren Levy",
+    "phone": "053-7026504",
+    "email": "levy.yuval@gmail.com",
+    "address": null,
+    "group_id": 4,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 58,
+    "name": "Gali Shapira",
+    "parent": "Yossi Shapira",
+    "phone": "053-8645939",
+    "email": "shapira.gali@gmail.com",
+    "address": null,
+    "group_id": 4,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 59,
+    "name": "Shaked Segal",
+    "parent": "Ronen Segal",
+    "phone": "054-8354336",
+    "email": "segal.shaked@gmail.com",
+    "address": null,
+    "group_id": 4,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 60,
+    "name": "Romi Klein",
+    "parent": "Ronen Klein",
+    "phone": "053-4946855",
+    "email": "klein.romi@gmail.com",
+    "address": null,
+    "group_id": 4,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 61,
+    "name": "Yael Malka",
+    "parent": "Gil Malka",
+    "phone": "050-8414978",
+    "email": "malka.yael@gmail.com",
+    "address": null,
+    "group_id": 5,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 62,
+    "name": "Stav Ashkenazi",
+    "parent": "Yossi Ashkenazi",
+    "phone": "050-9454442",
+    "email": "ashkenazi.stav@gmail.com",
+    "address": null,
+    "group_id": 5,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 63,
+    "name": "Tom Segal",
+    "parent": "Ronen Segal",
+    "phone": "052-3770111",
+    "email": "segal.tom@gmail.com",
+    "address": null,
+    "group_id": 5,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 64,
+    "name": "Adi Ashkenazi",
+    "parent": "Tamar Ashkenazi",
+    "phone": "052-8657169",
+    "email": "ashkenazi.adi@gmail.com",
+    "address": null,
+    "group_id": 5,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 65,
+    "name": "Itamar Klein",
+    "parent": "Eyal Klein",
+    "phone": "051-7769027",
+    "email": "klein.itamar@gmail.com",
+    "address": null,
+    "group_id": 5,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 66,
+    "name": "Mika Harel",
+    "parent": "Avi Harel",
+    "phone": "052-8600726",
+    "email": "harel.mika@gmail.com",
+    "address": null,
+    "group_id": 5,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 67,
+    "name": "Ben Sasson",
+    "parent": "Liat Sasson",
+    "phone": "053-7189861",
+    "email": "sasson.ben@gmail.com",
+    "address": null,
+    "group_id": 5,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 68,
+    "name": "Agam Levy",
+    "parent": "Liat Levy",
+    "phone": "052-6245376",
+    "email": "levy.agam@gmail.com",
+    "address": null,
+    "group_id": 5,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 69,
+    "name": "Stav Shapira",
+    "parent": "Michal Shapira",
+    "phone": "051-9193900",
+    "email": "shapira.stav@gmail.com",
+    "address": null,
+    "group_id": 5,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 70,
+    "name": "Adi Navon",
+    "parent": "Eyal Navon",
+    "phone": "053-6052542",
+    "email": "navon.adi@gmail.com",
+    "address": null,
+    "group_id": 5,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 71,
+    "name": "Ido Ohana",
+    "parent": "Yossi Ohana",
+    "phone": "050-3427522",
+    "email": "ohana.ido@gmail.com",
+    "address": null,
+    "group_id": 5,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 72,
+    "name": "Romi Ashkenazi",
+    "parent": "Gil Ashkenazi",
+    "phone": "054-8444960",
+    "email": "ashkenazi.romi@gmail.com",
+    "address": null,
+    "group_id": 5,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 73,
+    "name": "Noga Sasson",
+    "parent": "Sigal Sasson",
+    "phone": "050-7811360",
+    "email": "sasson.noga@gmail.com",
+    "address": null,
+    "group_id": 5,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 74,
+    "name": "Daniel Navon",
+    "parent": "Sigal Navon",
+    "phone": "054-9505179",
+    "email": "navon.daniel@gmail.com",
+    "address": null,
+    "group_id": 5,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 75,
+    "name": "Amit Biton",
+    "parent": "Efrat Biton",
+    "phone": "053-1106525",
+    "email": "biton.amit@gmail.com",
+    "address": null,
+    "group_id": 5,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 76,
+    "name": "Noga Avraham",
+    "parent": "Liat Avraham",
+    "phone": "051-1651250",
+    "email": "avraham.noga@gmail.com",
+    "address": null,
+    "group_id": 5,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 77,
+    "name": "Roni Segal",
+    "parent": "Sigal Segal",
+    "phone": "052-5959630",
+    "email": "segal.roni@gmail.com",
+    "address": null,
+    "group_id": 5,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 78,
+    "name": "Guy Friedman",
+    "parent": "Eyal Friedman",
+    "phone": "051-3670703",
+    "email": "friedman.guy@gmail.com",
+    "address": null,
+    "group_id": 6,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 79,
+    "name": "Yarden Harel",
+    "parent": "Sigal Harel",
+    "phone": "050-1444877",
+    "email": "harel.yarden@gmail.com",
+    "address": null,
+    "group_id": 6,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 80,
+    "name": "Ariel Malka",
+    "parent": "Keren Malka",
+    "phone": "050-1451349",
+    "email": "malka.ariel@gmail.com",
+    "address": null,
+    "group_id": 6,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 81,
+    "name": "Guy Harel",
+    "parent": "Avi Harel",
+    "phone": "050-2137959",
+    "email": "harel.guy@gmail.com",
+    "address": null,
+    "group_id": 6,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 82,
+    "name": "Yael Klein",
+    "parent": "Efrat Klein",
+    "phone": "053-2797106",
+    "email": "klein.yael@gmail.com",
+    "address": null,
+    "group_id": 6,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 83,
+    "name": "Uri Levy",
+    "parent": "Avi Levy",
+    "phone": "052-9004667",
+    "email": "levy.uri@gmail.com",
+    "address": null,
+    "group_id": 6,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 84,
+    "name": "Uri Navon",
+    "parent": "Liat Navon",
+    "phone": "050-7174423",
+    "email": "navon.uri@gmail.com",
+    "address": null,
+    "group_id": 6,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 85,
+    "name": "Eden Shapira",
+    "parent": "Orly Shapira",
+    "phone": "054-2649192",
+    "email": "shapira.eden@gmail.com",
+    "address": null,
+    "group_id": 6,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 86,
+    "name": "Alma Gabay",
+    "parent": "Keren Gabay",
+    "phone": "053-1021794",
+    "email": "gabay.alma@gmail.com",
+    "address": null,
+    "group_id": 6,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 87,
+    "name": "Tal Segal",
+    "parent": "Keren Segal",
+    "phone": "053-6824809",
+    "email": "segal.tal@gmail.com",
+    "address": null,
+    "group_id": 6,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 88,
+    "name": "Uri Katz",
+    "parent": "Avi Katz",
+    "phone": "050-9225729",
+    "email": "katz.uri@gmail.com",
+    "address": null,
+    "group_id": 6,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 89,
+    "name": "Inbar Ohana",
+    "parent": "Efrat Ohana",
+    "phone": "050-8082166",
+    "email": "ohana.inbar@gmail.com",
+    "address": null,
+    "group_id": 6,
+    "note": null,
+    "active": true
+   },
+   {
+    "id": 90,
+    "name": "Ella Peretz",
+    "parent": "Eyal Peretz",
+    "phone": "052-5415686",
+    "email": "peretz.ella@gmail.com",
+    "address": null,
+    "group_id": 6,
+    "note": null,
+    "active": true
+   }
+  ],
+  "Enrollments": [
+   {
+    "id": 1,
+    "student_id": 1,
+    "semester_id": 1,
+    "group_id": 1,
+    "start": null,
+    "price": 950,
+    "paid": true,
+    "pay_date": "2026-09-03",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1985",
+    "note": null
+   },
+   {
+    "id": 2,
+    "student_id": 2,
+    "semester_id": 1,
+    "group_id": 1,
+    "start": null,
+    "price": 950,
+    "paid": true,
+    "pay_date": "2026-09-11",
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 3,
+    "student_id": 3,
+    "semester_id": 1,
+    "group_id": 1,
+    "start": null,
+    "price": 950,
+    "paid": true,
+    "pay_date": "2026-09-18",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1043",
+    "note": null
+   },
+   {
+    "id": 4,
+    "student_id": 4,
+    "semester_id": 1,
+    "group_id": 1,
+    "start": null,
+    "price": 950,
+    "paid": true,
+    "pay_date": "2026-09-18",
+    "method": "cheque",
+    "receipt": "issued",
+    "receipt_no": "1334",
+    "note": null
+   },
+   {
+    "id": 5,
+    "student_id": 5,
+    "semester_id": 1,
+    "group_id": 1,
+    "start": null,
+    "price": 950,
+    "paid": true,
+    "pay_date": "2026-09-06",
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1752",
+    "note": null
+   },
+   {
+    "id": 6,
+    "student_id": 6,
+    "semester_id": 1,
+    "group_id": 1,
+    "start": null,
+    "price": 950,
+    "paid": true,
+    "pay_date": "2026-09-02",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1043",
+    "note": null
+   },
+   {
+    "id": 7,
+    "student_id": 7,
+    "semester_id": 1,
+    "group_id": 1,
+    "start": null,
+    "price": 950,
+    "paid": true,
+    "pay_date": "2026-09-03",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1004",
+    "note": null
+   },
+   {
+    "id": 8,
+    "student_id": 8,
+    "semester_id": 1,
+    "group_id": 1,
+    "start": null,
+    "price": 950,
+    "paid": true,
+    "pay_date": "2026-09-18",
+    "method": "bit",
+    "receipt": "pending",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 9,
+    "student_id": 9,
+    "semester_id": 1,
+    "group_id": 1,
+    "start": null,
+    "price": 950,
+    "paid": true,
+    "pay_date": "2026-09-17",
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1632",
+    "note": null
+   },
+   {
+    "id": 10,
+    "student_id": 10,
+    "semester_id": 1,
+    "group_id": 1,
+    "start": null,
+    "price": 950,
+    "paid": true,
+    "pay_date": "2026-09-11",
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 11,
+    "student_id": 11,
+    "semester_id": 1,
+    "group_id": 1,
+    "start": null,
+    "price": 950,
+    "paid": true,
+    "pay_date": "2026-09-11",
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1916",
+    "note": null
+   },
+   {
+    "id": 12,
+    "student_id": 12,
+    "semester_id": 1,
+    "group_id": 1,
+    "start": null,
+    "price": 950,
+    "paid": true,
+    "pay_date": "2026-09-02",
+    "method": "paybox",
+    "receipt": "pending",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 13,
+    "student_id": 13,
+    "semester_id": 1,
+    "group_id": 1,
+    "start": "2026-10-05",
+    "price": 739,
+    "paid": true,
+    "pay_date": "2026-10-14",
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1116",
+    "note": null
+   },
+   {
+    "id": 14,
+    "student_id": 14,
+    "semester_id": 1,
+    "group_id": 1,
+    "start": null,
+    "price": 950,
+    "paid": true,
+    "pay_date": "2026-09-14",
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1745",
+    "note": null
+   },
+   {
+    "id": 15,
+    "student_id": 15,
+    "semester_id": 1,
+    "group_id": 1,
+    "start": null,
+    "price": 950,
+    "paid": true,
+    "pay_date": "2026-09-12",
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1949",
+    "note": null
+   },
+   {
+    "id": 16,
+    "student_id": 16,
+    "semester_id": 1,
+    "group_id": 2,
+    "start": null,
+    "price": 1100,
+    "paid": true,
+    "pay_date": "2026-09-14",
+    "method": "transfer",
+    "receipt": "pending",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 17,
+    "student_id": 17,
+    "semester_id": 1,
+    "group_id": 2,
+    "start": null,
+    "price": 1100,
+    "paid": true,
+    "pay_date": "2026-10-11",
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1383",
+    "note": null
+   },
+   {
+    "id": 18,
+    "student_id": 18,
+    "semester_id": 1,
+    "group_id": 2,
+    "start": null,
+    "price": 1100,
+    "paid": true,
+    "pay_date": "2026-09-19",
+    "method": "cash",
+    "receipt": "issued",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 19,
+    "student_id": 19,
+    "semester_id": 1,
+    "group_id": 2,
+    "start": null,
+    "price": 1100,
+    "paid": true,
+    "pay_date": "2026-09-03",
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1262",
+    "note": null
+   },
+   {
+    "id": 20,
+    "student_id": 20,
+    "semester_id": 1,
+    "group_id": 2,
+    "start": null,
+    "price": 1100,
+    "paid": true,
+    "pay_date": "2026-09-19",
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 21,
+    "student_id": 21,
+    "semester_id": 1,
+    "group_id": 2,
+    "start": null,
+    "price": 1100,
+    "paid": true,
+    "pay_date": "2026-10-24",
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1561",
+    "note": null
+   },
+   {
+    "id": 22,
+    "student_id": 22,
+    "semester_id": 1,
+    "group_id": 2,
+    "start": null,
+    "price": 1100,
+    "paid": true,
+    "pay_date": "2026-09-12",
+    "method": "bit",
+    "receipt": "pending",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 23,
+    "student_id": 23,
+    "semester_id": 1,
+    "group_id": 2,
+    "start": null,
+    "price": 1100,
+    "paid": true,
+    "pay_date": "2026-09-14",
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 24,
+    "student_id": 24,
+    "semester_id": 1,
+    "group_id": 2,
+    "start": null,
+    "price": 1100,
+    "paid": true,
+    "pay_date": "2026-09-08",
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1443",
+    "note": null
+   },
+   {
+    "id": 25,
+    "student_id": 25,
+    "semester_id": 1,
+    "group_id": 2,
+    "start": "2026-11-19",
+    "price": 532,
+    "paid": true,
+    "pay_date": "2026-12-01",
+    "method": "paybox",
+    "receipt": "pending",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 26,
+    "student_id": 26,
+    "semester_id": 1,
+    "group_id": 2,
+    "start": null,
+    "price": 1100,
+    "paid": true,
+    "pay_date": "2026-09-05",
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1796",
+    "note": null
+   },
+   {
+    "id": 27,
+    "student_id": 27,
+    "semester_id": 1,
+    "group_id": 2,
+    "start": null,
+    "price": 1100,
+    "paid": true,
+    "pay_date": "2026-09-11",
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1115",
+    "note": null
+   },
+   {
+    "id": 28,
+    "student_id": 28,
+    "semester_id": 1,
+    "group_id": 2,
+    "start": null,
+    "price": 1100,
+    "paid": true,
+    "pay_date": "2026-09-14",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1472",
+    "note": null
+   },
+   {
+    "id": 29,
+    "student_id": 29,
+    "semester_id": 1,
+    "group_id": 2,
+    "start": null,
+    "price": 1100,
+    "paid": true,
+    "pay_date": "2026-09-27",
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1199",
+    "note": null
+   },
+   {
+    "id": 30,
+    "student_id": 30,
+    "semester_id": 1,
+    "group_id": 2,
+    "start": null,
+    "price": 1100,
+    "paid": true,
+    "pay_date": "2026-09-13",
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1406",
+    "note": null
+   },
+   {
+    "id": 31,
+    "student_id": 31,
+    "semester_id": 1,
+    "group_id": 2,
+    "start": null,
+    "price": 1100,
+    "paid": true,
+    "pay_date": "2026-10-27",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1227",
+    "note": null
+   },
+   {
+    "id": 32,
+    "student_id": 32,
+    "semester_id": 1,
+    "group_id": 3,
+    "start": null,
+    "price": 900,
+    "paid": true,
+    "pay_date": "2026-09-07",
+    "method": "bit",
+    "receipt": "pending",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 33,
+    "student_id": 33,
+    "semester_id": 1,
+    "group_id": 3,
+    "start": null,
+    "price": 900,
+    "paid": true,
+    "pay_date": "2026-09-06",
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 34,
+    "student_id": 34,
+    "semester_id": 1,
+    "group_id": 3,
+    "start": null,
+    "price": 900,
+    "paid": true,
+    "pay_date": "2026-09-12",
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1681",
+    "note": null
+   },
+   {
+    "id": 35,
+    "student_id": 35,
+    "semester_id": 1,
+    "group_id": 3,
+    "start": null,
+    "price": 900,
+    "paid": true,
+    "pay_date": "2026-09-05",
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 36,
+    "student_id": 36,
+    "semester_id": 1,
+    "group_id": 3,
+    "start": null,
+    "price": 900,
+    "paid": true,
+    "pay_date": "2026-09-11",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1942",
+    "note": null
+   },
+   {
+    "id": 37,
+    "student_id": 37,
+    "semester_id": 1,
+    "group_id": 3,
+    "start": null,
+    "price": 900,
+    "paid": true,
+    "pay_date": "2026-09-02",
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1036",
+    "note": null
+   },
+   {
+    "id": 38,
+    "student_id": 38,
+    "semester_id": 1,
+    "group_id": 3,
+    "start": null,
+    "price": 900,
+    "paid": true,
+    "pay_date": "2026-09-12",
+    "method": "cheque",
+    "receipt": "issued",
+    "receipt_no": "1765",
+    "note": null
+   },
+   {
+    "id": 39,
+    "student_id": 39,
+    "semester_id": 1,
+    "group_id": 3,
+    "start": null,
+    "price": 900,
+    "paid": true,
+    "pay_date": "2026-09-04",
+    "method": "cash",
+    "receipt": "issued",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 40,
+    "student_id": 40,
+    "semester_id": 1,
+    "group_id": 3,
+    "start": null,
+    "price": 900,
+    "paid": true,
+    "pay_date": "2026-09-06",
+    "method": "transfer",
+    "receipt": "pending",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 41,
+    "student_id": 41,
+    "semester_id": 1,
+    "group_id": 3,
+    "start": null,
+    "price": 900,
+    "paid": true,
+    "pay_date": "2026-09-13",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1067",
+    "note": null
+   },
+   {
+    "id": 42,
+    "student_id": 42,
+    "semester_id": 1,
+    "group_id": 3,
+    "start": null,
+    "price": 900,
+    "paid": true,
+    "pay_date": "2026-10-02",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1432",
+    "note": null
+   },
+   {
+    "id": 43,
+    "student_id": 43,
+    "semester_id": 1,
+    "group_id": 3,
+    "start": null,
+    "price": 900,
+    "paid": true,
+    "pay_date": "2026-09-09",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1301",
+    "note": null
+   },
+   {
+    "id": 44,
+    "student_id": 44,
+    "semester_id": 1,
+    "group_id": 3,
+    "start": null,
+    "price": 900,
+    "paid": true,
+    "pay_date": "2026-09-08",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1930",
+    "note": null
+   },
+   {
+    "id": 45,
+    "student_id": 45,
+    "semester_id": 1,
+    "group_id": 3,
+    "start": "2026-11-08",
+    "price": 500,
+    "paid": true,
+    "pay_date": "2026-11-16",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1487",
+    "note": null
+   },
+   {
+    "id": 46,
+    "student_id": 46,
+    "semester_id": 1,
+    "group_id": 4,
+    "start": "2026-11-08",
+    "price": 667,
+    "paid": true,
+    "pay_date": "2026-12-01",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1887",
+    "note": null
+   },
+   {
+    "id": 47,
+    "student_id": 47,
+    "semester_id": 1,
+    "group_id": 4,
+    "start": null,
+    "price": 1200,
+    "paid": true,
+    "pay_date": "2026-09-02",
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1378",
+    "note": null
+   },
+   {
+    "id": 48,
+    "student_id": 48,
+    "semester_id": 1,
+    "group_id": 4,
+    "start": null,
+    "price": 1200,
+    "paid": true,
+    "pay_date": "2026-09-08",
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1320",
+    "note": null
+   },
+   {
+    "id": 49,
+    "student_id": 49,
+    "semester_id": 1,
+    "group_id": 4,
+    "start": null,
+    "price": 1200,
+    "paid": true,
+    "pay_date": "2026-09-04",
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1547",
+    "note": null
+   },
+   {
+    "id": 50,
+    "student_id": 50,
+    "semester_id": 1,
+    "group_id": 4,
+    "start": null,
+    "price": 1200,
+    "paid": true,
+    "pay_date": "2026-09-11",
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1905",
+    "note": null
+   },
+   {
+    "id": 51,
+    "student_id": 51,
+    "semester_id": 1,
+    "group_id": 4,
+    "start": "2026-11-07",
+    "price": 675,
+    "paid": true,
+    "pay_date": "2026-12-01",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1841",
+    "note": null
+   },
+   {
+    "id": 52,
+    "student_id": 52,
+    "semester_id": 1,
+    "group_id": 4,
+    "start": null,
+    "price": 1200,
+    "paid": true,
+    "pay_date": "2026-09-02",
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1638",
+    "note": null
+   },
+   {
+    "id": 53,
+    "student_id": 53,
+    "semester_id": 1,
+    "group_id": 4,
+    "start": null,
+    "price": 1200,
+    "paid": true,
+    "pay_date": "2026-10-06",
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 54,
+    "student_id": 54,
+    "semester_id": 1,
+    "group_id": 4,
+    "start": null,
+    "price": 1200,
+    "paid": false,
+    "pay_date": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 55,
+    "student_id": 55,
+    "semester_id": 1,
+    "group_id": 4,
+    "start": null,
+    "price": 1200,
+    "paid": true,
+    "pay_date": "2026-09-04",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1878",
+    "note": null
+   },
+   {
+    "id": 56,
+    "student_id": 56,
+    "semester_id": 1,
+    "group_id": 4,
+    "start": null,
+    "price": 1200,
+    "paid": true,
+    "pay_date": "2026-09-17",
+    "method": "cash",
+    "receipt": "issued",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 57,
+    "student_id": 57,
+    "semester_id": 1,
+    "group_id": 4,
+    "start": null,
+    "price": 1200,
+    "paid": true,
+    "pay_date": "2026-09-28",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1332",
+    "note": null
+   },
+   {
+    "id": 58,
+    "student_id": 58,
+    "semester_id": 1,
+    "group_id": 4,
+    "start": null,
+    "price": 1200,
+    "paid": true,
+    "pay_date": "2026-09-11",
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1377",
+    "note": null
+   },
+   {
+    "id": 59,
+    "student_id": 59,
+    "semester_id": 1,
+    "group_id": 4,
+    "start": null,
+    "price": 1200,
+    "paid": false,
+    "pay_date": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 60,
+    "student_id": 60,
+    "semester_id": 1,
+    "group_id": 4,
+    "start": null,
+    "price": 1200,
+    "paid": true,
+    "pay_date": "2026-09-16",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1441",
+    "note": null
+   },
+   {
+    "id": 61,
+    "student_id": 61,
+    "semester_id": 1,
+    "group_id": 5,
+    "start": null,
+    "price": 1000,
+    "paid": true,
+    "pay_date": "2026-09-03",
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1524",
+    "note": null
+   },
+   {
+    "id": 62,
+    "student_id": 62,
+    "semester_id": 1,
+    "group_id": 5,
+    "start": null,
+    "price": 1000,
+    "paid": true,
+    "pay_date": "2026-09-27",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1907",
+    "note": null
+   },
+   {
+    "id": 63,
+    "student_id": 63,
+    "semester_id": 1,
+    "group_id": 5,
+    "start": null,
+    "price": 1000,
+    "paid": true,
+    "pay_date": "2026-09-09",
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1919",
+    "note": null
+   },
+   {
+    "id": 64,
+    "student_id": 64,
+    "semester_id": 1,
+    "group_id": 5,
+    "start": null,
+    "price": 1000,
+    "paid": true,
+    "pay_date": "2026-09-17",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1038",
+    "note": null
+   },
+   {
+    "id": 65,
+    "student_id": 65,
+    "semester_id": 1,
+    "group_id": 5,
+    "start": null,
+    "price": 1000,
+    "paid": true,
+    "pay_date": "2026-09-12",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1050",
+    "note": null
+   },
+   {
+    "id": 66,
+    "student_id": 66,
+    "semester_id": 1,
+    "group_id": 5,
+    "start": null,
+    "price": 1000,
+    "paid": true,
+    "pay_date": "2026-10-12",
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1381",
+    "note": null
+   },
+   {
+    "id": 67,
+    "student_id": 67,
+    "semester_id": 1,
+    "group_id": 5,
+    "start": null,
+    "price": 1000,
+    "paid": true,
+    "pay_date": "2026-09-04",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1529",
+    "note": null
+   },
+   {
+    "id": 68,
+    "student_id": 68,
+    "semester_id": 1,
+    "group_id": 5,
+    "start": null,
+    "price": 1000,
+    "paid": true,
+    "pay_date": "2026-09-09",
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1918",
+    "note": null
+   },
+   {
+    "id": 69,
+    "student_id": 69,
+    "semester_id": 1,
+    "group_id": 5,
+    "start": null,
+    "price": 1000,
+    "paid": true,
+    "pay_date": "2026-09-02",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1547",
+    "note": null
+   },
+   {
+    "id": 70,
+    "student_id": 70,
+    "semester_id": 1,
+    "group_id": 5,
+    "start": null,
+    "price": 1000,
+    "paid": true,
+    "pay_date": "2026-09-17",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1462",
+    "note": null
+   },
+   {
+    "id": 71,
+    "student_id": 71,
+    "semester_id": 1,
+    "group_id": 5,
+    "start": null,
+    "price": 1000,
+    "paid": true,
+    "pay_date": "2026-10-12",
+    "method": "cash",
+    "receipt": "issued",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 72,
+    "student_id": 72,
+    "semester_id": 1,
+    "group_id": 5,
+    "start": null,
+    "price": 1000,
+    "paid": true,
+    "pay_date": "2026-09-17",
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 73,
+    "student_id": 73,
+    "semester_id": 1,
+    "group_id": 5,
+    "start": null,
+    "price": 1000,
+    "paid": true,
+    "pay_date": "2026-09-05",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1205",
+    "note": null
+   },
+   {
+    "id": 74,
+    "student_id": 74,
+    "semester_id": 1,
+    "group_id": 5,
+    "start": null,
+    "price": 1000,
+    "paid": true,
+    "pay_date": "2026-09-07",
+    "method": "bit",
+    "receipt": "pending",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 75,
+    "student_id": 75,
+    "semester_id": 1,
+    "group_id": 5,
+    "start": null,
+    "price": 1000,
+    "paid": true,
+    "pay_date": "2026-09-16",
+    "method": "bit",
+    "receipt": "pending",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 76,
+    "student_id": 76,
+    "semester_id": 1,
+    "group_id": 5,
+    "start": null,
+    "price": 1000,
+    "paid": true,
+    "pay_date": "2026-09-10",
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1940",
+    "note": null
+   },
+   {
+    "id": 77,
+    "student_id": 77,
+    "semester_id": 1,
+    "group_id": 5,
+    "start": null,
+    "price": 1000,
+    "paid": true,
+    "pay_date": "2026-10-01",
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 78,
+    "student_id": 78,
+    "semester_id": 1,
+    "group_id": 6,
+    "start": null,
+    "price": 1150,
+    "paid": true,
+    "pay_date": "2026-09-14",
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1860",
+    "note": null
+   },
+   {
+    "id": 79,
+    "student_id": 79,
+    "semester_id": 1,
+    "group_id": 6,
+    "start": null,
+    "price": 1150,
+    "paid": true,
+    "pay_date": "2026-09-11",
+    "method": "cheque",
+    "receipt": "pending",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 80,
+    "student_id": 80,
+    "semester_id": 1,
+    "group_id": 6,
+    "start": null,
+    "price": 1150,
+    "paid": true,
+    "pay_date": "2026-10-18",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1710",
+    "note": null
+   },
+   {
+    "id": 81,
+    "student_id": 81,
+    "semester_id": 1,
+    "group_id": 6,
+    "start": null,
+    "price": 1150,
+    "paid": true,
+    "pay_date": "2026-09-13",
+    "method": "bit",
+    "receipt": "pending",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 82,
+    "student_id": 82,
+    "semester_id": 1,
+    "group_id": 6,
+    "start": null,
+    "price": 1150,
+    "paid": true,
+    "pay_date": "2026-09-28",
+    "method": "bit",
+    "receipt": "pending",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 83,
+    "student_id": 83,
+    "semester_id": 1,
+    "group_id": 6,
+    "start": null,
+    "price": 1150,
+    "paid": true,
+    "pay_date": "2026-09-08",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1953",
+    "note": null
+   },
+   {
+    "id": 84,
+    "student_id": 84,
+    "semester_id": 1,
+    "group_id": 6,
+    "start": null,
+    "price": 1150,
+    "paid": true,
+    "pay_date": "2026-10-26",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1032",
+    "note": null
+   },
+   {
+    "id": 85,
+    "student_id": 85,
+    "semester_id": 1,
+    "group_id": 6,
+    "start": null,
+    "price": 1150,
+    "paid": true,
+    "pay_date": "2026-09-19",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1295",
+    "note": null
+   },
+   {
+    "id": 86,
+    "student_id": 86,
+    "semester_id": 1,
+    "group_id": 6,
+    "start": null,
+    "price": 1150,
+    "paid": true,
+    "pay_date": "2026-09-03",
+    "method": "cash",
+    "receipt": "issued",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 87,
+    "student_id": 87,
+    "semester_id": 1,
+    "group_id": 6,
+    "start": null,
+    "price": 1150,
+    "paid": true,
+    "pay_date": "2026-09-07",
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1113",
+    "note": null
+   },
+   {
+    "id": 88,
+    "student_id": 88,
+    "semester_id": 1,
+    "group_id": 6,
+    "start": null,
+    "price": 1150,
+    "paid": true,
+    "pay_date": "2026-09-05",
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 89,
+    "student_id": 89,
+    "semester_id": 1,
+    "group_id": 6,
+    "start": null,
+    "price": 1150,
+    "paid": false,
+    "pay_date": null,
+    "method": null,
+    "receipt": null,
+    "receipt_no": null,
+    "note": null
+   },
+   {
+    "id": 90,
+    "student_id": 90,
+    "semester_id": 1,
+    "group_id": 6,
+    "start": null,
+    "price": 1150,
+    "paid": true,
+    "pay_date": "2026-10-20",
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1609",
+    "note": null
+   }
+  ],
+  "Salary": [
+   {
+    "id": 1,
+    "month": "2026-09",
+    "net": 6150,
+    "note": null
+   },
+   {
+    "id": 2,
+    "month": "2026-10",
+    "net": 6380,
+    "note": null
+   },
+   {
+    "id": 3,
+    "month": "2026-11",
+    "net": 6380,
+    "note": null
+   }
+  ],
+  "Expenses": [
+   {
+    "id": 1,
+    "date": "2026-09-03",
+    "name": "Zoom Pro",
+    "description": "Yearly subscription",
+    "category": "software",
+    "amount": 590,
+    "months": 12,
+    "method": "card",
+    "invoice": true
+   },
+   {
+    "id": 2,
+    "date": "2026-09-15",
+    "name": "Canva",
+    "description": "Yearly plan",
+    "category": "software",
+    "amount": 420,
+    "months": 12,
+    "method": "card",
+    "invoice": true
+   },
+   {
+    "id": 3,
+    "date": "2026-09-02",
+    "name": "Workbooks",
+    "description": "French workbooks for the classes",
+    "category": "materials",
+    "amount": 860,
+    "months": 1,
+    "method": "card",
+    "invoice": true
+   },
+   {
+    "id": 4,
+    "date": "2026-09-20",
+    "name": "Printing",
+    "description": "Worksheets for the first month",
+    "category": "materials",
+    "amount": 140,
+    "months": 1,
+    "method": "cash",
+    "invoice": false
+   },
+   {
+    "id": 5,
+    "date": "2026-10-12",
+    "name": "Flashcards",
+    "description": "Picture cards for 1st–2nd grade",
+    "category": "materials",
+    "amount": 115,
+    "months": 1,
+    "method": "bit",
+    "invoice": true
+   },
+   {
+    "id": 6,
+    "date": "2026-10-28",
+    "name": "Parking",
+    "description": "Rimon School, October",
+    "category": "travel",
+    "amount": 96,
+    "months": 1,
+    "method": "paybox",
+    "invoice": true
+   },
+   {
+    "id": 7,
+    "date": "2026-11-05",
+    "name": "Speaker",
+    "description": "Bluetooth speaker for class",
+    "category": "equipment",
+    "amount": 249,
+    "months": 1,
+    "method": "card",
+    "invoice": true
+   },
+   {
+    "id": 8,
+    "date": "2026-11-18",
+    "name": "Training day",
+    "description": "Teaching French as a foreign language",
+    "category": "training",
+    "amount": 380,
+    "months": 1,
+    "method": "transfer",
+    "invoice": true
+   },
+   {
+    "id": 9,
+    "date": "2026-11-26",
+    "name": "Parking",
+    "description": "Rimon School, November",
+    "category": "travel",
+    "amount": 104,
+    "months": 1,
+    "method": "paybox",
+    "invoice": true
+   },
+   {
+    "id": 10,
+    "date": "2026-09-10",
+    "name": "Phone",
+    "description": "Monthly plan",
+    "category": "phone",
+    "amount": 59,
+    "months": 1,
+    "method": "card",
+    "invoice": true
+   },
+   {
+    "id": 11,
+    "date": "2026-10-10",
+    "name": "Phone",
+    "description": "Monthly plan",
+    "category": "phone",
+    "amount": 59,
+    "months": 1,
+    "method": "card",
+    "invoice": true
+   },
+   {
+    "id": 12,
+    "date": "2026-11-10",
+    "name": "Phone",
+    "description": "Monthly plan",
+    "category": "phone",
+    "amount": 59,
+    "months": 1,
+    "method": "card",
+    "invoice": true
+   }
+  ],
+  "Settings": [
+   {
+    "key": "language",
+    "value": "en"
+   }
+  ]
+ },
+ "answers": {
+  "months": {
+   "2026-08": {
+    "earned": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "received": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "received_no_cash": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "prepaid": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "totals": {
+     "month": "2026-08",
+     "earned": 0,
+     "received": 0,
+     "cash": 0,
+     "salary": 0,
+     "total": 0
+    },
+    "by_method": {},
+    "expenses": {
+     "cost": 0,
+     "paid": 0
+    },
+    "threshold": {
+     "received": 87743,
+     "limit": 120000,
+     "percent": 73.1,
+     "room_left": 32257,
+     "months_left": 5,
+     "safe_monthly": 6451,
+     "level": "green"
+    },
+    "groups": {
+     "1": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "2": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "3": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "4": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "5": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "6": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     }
+    },
+    "clients": {
+     "1": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "2": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "3": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "4": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "5": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "6": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "7": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "8": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "9": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "10": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     }
+    }
+   },
+   "2026-09": {
+    "earned": {
+     "private": 3730,
+     "classes": 17460.78,
+     "total": 21190.78
+    },
+    "received": {
+     "private": 8310,
+     "classes": 73650,
+     "total": 81960
+    },
+    "received_no_cash": {
+     "private": 7330,
+     "classes": 61250,
+     "total": 68580
+    },
+    "prepaid": {
+     "private": 4580,
+     "classes": 59208.82,
+     "total": 63788.82
+    },
+    "totals": {
+     "month": "2026-09",
+     "earned": 21190.78,
+     "received": 81960,
+     "cash": 13380,
+     "salary": 6150,
+     "total": 88110
+    },
+    "by_method": {
+     "bit": 32870,
+     "transfer": 23700,
+     "paybox": 9010,
+     "cash": 13380,
+     "cheque": 3000
+    },
+    "expenses": {
+     "cost": 1143.17,
+     "paid": 2069
+    },
+    "threshold": {
+     "received": 87743,
+     "limit": 120000,
+     "percent": 73.1,
+     "room_left": 32257,
+     "months_left": 4,
+     "safe_monthly": 8064,
+     "level": "green"
+    },
+    "groups": {
+     "1": {
+      "month": {
+       "children": 14,
+       "earned": 2607.84,
+       "received": 13300
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "2": {
+      "month": {
+       "children": 15,
+       "earned": 3235.29,
+       "received": 13200
+      },
+      "paid": {
+       "status": "unpaid",
+       "unpaid": 3,
+       "unpaid_work": 647.06
+      }
+     },
+     "3": {
+      "month": {
+       "children": 13,
+       "earned": 2294.12,
+       "received": 10800
+      },
+      "paid": {
+       "status": "unpaid",
+       "unpaid": 1,
+       "unpaid_work": 176.47
+      }
+     },
+     "4": {
+      "month": {
+       "children": 13,
+       "earned": 3058.82,
+       "received": 12000
+      },
+      "paid": {
+       "status": "unpaid",
+       "unpaid": 3,
+       "unpaid_work": 705.88
+      }
+     },
+     "5": {
+      "month": {
+       "children": 17,
+       "earned": 3333.33,
+       "received": 14000
+      },
+      "paid": {
+       "status": "unpaid",
+       "unpaid": 3,
+       "unpaid_work": 588.24
+      }
+     },
+     "6": {
+      "month": {
+       "children": 13,
+       "earned": 2931.37,
+       "received": 10350
+      },
+      "paid": {
+       "status": "unpaid",
+       "unpaid": 4,
+       "unpaid_work": 901.96
+      }
+     }
+    },
+    "clients": {
+     "1": {
+      "count": 1,
+      "amount": 160,
+      "unpaid": 0,
+      "left": 9
+     },
+     "2": {
+      "count": 6,
+      "amount": 900,
+      "unpaid": 0,
+      "left": 2
+     },
+     "3": {
+      "count": 3,
+      "amount": 540,
+      "unpaid": 0,
+      "left": 2
+     },
+     "4": {
+      "count": 2,
+      "amount": 400,
+      "unpaid": 0,
+      "left": 0
+     },
+     "5": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "6": {
+      "count": 1,
+      "amount": 150,
+      "unpaid": 0,
+      "left": 4
+     },
+     "7": {
+      "count": 2,
+      "amount": 340,
+      "unpaid": 0,
+      "left": 2
+     },
+     "8": {
+      "count": 4,
+      "amount": 880,
+      "unpaid": 0,
+      "left": 7
+     },
+     "9": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "10": {
+      "count": 2,
+      "amount": 360,
+      "unpaid": 0,
+      "left": 0
+     }
+    }
+   },
+   "2026-10": {
+    "earned": {
+     "private": 5580,
+     "classes": 18210.48,
+     "total": 23790.48
+    },
+    "received": {
+     "private": 3940,
+     "classes": 12589,
+     "total": 16529
+    },
+    "received_no_cash": {
+     "private": 3560,
+     "classes": 9389,
+     "total": 12949
+    },
+    "prepaid": {
+     "private": 2940,
+     "classes": 51983.09,
+     "total": 54923.09
+    },
+    "totals": {
+     "month": "2026-10",
+     "earned": 23790.48,
+     "received": 16529,
+     "cash": 3580,
+     "salary": 6380,
+     "total": 22909
+    },
+    "by_method": {
+     "cheque": 1200,
+     "bit": 5180,
+     "transfer": 2900,
+     "paybox": 3669,
+     "cash": 3580
+    },
+    "expenses": {
+     "cost": 354.17,
+     "paid": 270
+    },
+    "threshold": {
+     "received": 87743,
+     "limit": 120000,
+     "percent": 73.1,
+     "room_left": 32257,
+     "months_left": 3,
+     "safe_monthly": 10752,
+     "level": "green"
+    },
+    "groups": {
+     "1": {
+      "month": {
+       "children": 15,
+       "earned": 2862.44,
+       "received": 739
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "2": {
+      "month": {
+       "children": 15,
+       "earned": 3343.14,
+       "received": 3300
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "3": {
+      "month": {
+       "children": 13,
+       "earned": 2370.59,
+       "received": 900
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "4": {
+      "month": {
+       "children": 13,
+       "earned": 3160.78,
+       "received": 1200
+      },
+      "paid": {
+       "status": "unpaid",
+       "unpaid": 2,
+       "unpaid_work": 486.27
+      }
+     },
+     "5": {
+      "month": {
+       "children": 17,
+       "earned": 3444.44,
+       "received": 3000
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "6": {
+      "month": {
+       "children": 13,
+       "earned": 3029.08,
+       "received": 3450
+      },
+      "paid": {
+       "status": "unpaid",
+       "unpaid": 1,
+       "unpaid_work": 233.01
+      }
+     }
+    },
+    "clients": {
+     "1": {
+      "count": 3,
+      "amount": 480,
+      "unpaid": 0,
+      "left": 6
+     },
+     "2": {
+      "count": 8,
+      "amount": 1200,
+      "unpaid": 0,
+      "left": 2
+     },
+     "3": {
+      "count": 4,
+      "amount": 720,
+      "unpaid": 0,
+      "left": 2
+     },
+     "4": {
+      "count": 1,
+      "amount": 200,
+      "unpaid": 0,
+      "left": 0
+     },
+     "5": {
+      "count": 4,
+      "amount": 640,
+      "unpaid": 0,
+      "left": 2
+     },
+     "6": {
+      "count": 4,
+      "amount": 600,
+      "unpaid": 0,
+      "left": 0
+     },
+     "7": {
+      "count": 4,
+      "amount": 680,
+      "unpaid": 0,
+      "left": 2
+     },
+     "8": {
+      "count": 4,
+      "amount": 880,
+      "unpaid": 0,
+      "left": 3
+     },
+     "9": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "10": {
+      "count": 1,
+      "amount": 180,
+      "unpaid": 0,
+      "left": 0
+     }
+    }
+   },
+   "2026-11": {
+    "earned": {
+     "private": 5380,
+     "classes": 18237.51,
+     "total": 23617.51
+    },
+    "received": {
+     "private": 6180,
+     "classes": 500,
+     "total": 6680
+    },
+    "received_no_cash": {
+     "private": 3840,
+     "classes": 500,
+     "total": 4340
+    },
+    "prepaid": {
+     "private": 3740,
+     "classes": 35396.79,
+     "total": 39136.79
+    },
+    "totals": {
+     "month": "2026-11",
+     "earned": 23617.51,
+     "received": 6680,
+     "cash": 2340,
+     "salary": 6380,
+     "total": 13060
+    },
+    "by_method": {
+     "transfer": 2720,
+     "cash": 2340,
+     "cheque": 560,
+     "paybox": 380,
+     "bit": 680
+    },
+    "expenses": {
+     "cost": 876.17,
+     "paid": 792
+    },
+    "threshold": {
+     "received": 87743,
+     "limit": 120000,
+     "percent": 73.1,
+     "room_left": 32257,
+     "months_left": 2,
+     "safe_monthly": 16128,
+     "level": "green"
+    },
+    "groups": {
+     "1": {
+      "month": {
+       "children": 15,
+       "earned": 2794.15,
+       "received": 0
+      },
+      "paid": {
+       "status": "advance",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "2": {
+      "month": {
+       "children": 16,
+       "earned": 3321.56,
+       "received": 0
+      },
+      "paid": {
+       "status": "unpaid",
+       "unpaid": 1,
+       "unpaid_work": 86.27
+      }
+     },
+     "3": {
+      "month": {
+       "children": 14,
+       "earned": 2429.41,
+       "received": 500
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "4": {
+      "month": {
+       "children": 15,
+       "earned": 3427.68,
+       "received": 0
+      },
+      "paid": {
+       "status": "unpaid",
+       "unpaid": 4,
+       "unpaid_work": 839.44
+      }
+     },
+     "5": {
+      "month": {
+       "children": 17,
+       "earned": 3333.33,
+       "received": 0
+      },
+      "paid": {
+       "status": "advance",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "6": {
+      "month": {
+       "children": 13,
+       "earned": 2931.37,
+       "received": 0
+      },
+      "paid": {
+       "status": "unpaid",
+       "unpaid": 1,
+       "unpaid_work": 225.49
+      }
+     }
+    },
+    "clients": {
+     "1": {
+      "count": 3,
+      "amount": 480,
+      "unpaid": 0,
+      "left": 3
+     },
+     "2": {
+      "count": 8,
+      "amount": 1200,
+      "unpaid": 0,
+      "left": 2
+     },
+     "3": {
+      "count": 4,
+      "amount": 720,
+      "unpaid": 0,
+      "left": 2
+     },
+     "4": {
+      "count": 1,
+      "amount": 200,
+      "unpaid": 0,
+      "left": 0
+     },
+     "5": {
+      "count": 4,
+      "amount": 640,
+      "unpaid": 0,
+      "left": 3
+     },
+     "6": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "7": {
+      "count": 5,
+      "amount": 340,
+      "unpaid": 3,
+      "left": 0
+     },
+     "8": {
+      "count": 4,
+      "amount": 880,
+      "unpaid": 0,
+      "left": 9
+     },
+     "9": {
+      "count": 4,
+      "amount": 560,
+      "unpaid": 0,
+      "left": 1
+     },
+     "10": {
+      "count": 2,
+      "amount": 360,
+      "unpaid": 0,
+      "left": 0
+     }
+    }
+   },
+   "2026-12": {
+    "earned": {
+     "private": 320,
+     "classes": 19127.11,
+     "total": 19447.11
+    },
+    "received": {
+     "private": 0,
+     "classes": 1874,
+     "total": 1874
+    },
+    "received_no_cash": {
+     "private": 0,
+     "classes": 1874,
+     "total": 1874
+    },
+    "prepaid": {
+     "private": 3420,
+     "classes": 18407.83,
+     "total": 21827.83
+    },
+    "totals": {
+     "month": "2026-12",
+     "earned": 19447.11,
+     "received": 1874,
+     "cash": 0,
+     "salary": 0,
+     "total": 1874
+    },
+    "by_method": {
+     "paybox": 532,
+     "bit": 1342
+    },
+    "expenses": {
+     "cost": 84.17,
+     "paid": 0
+    },
+    "threshold": {
+     "received": 87743,
+     "limit": 120000,
+     "percent": 73.1,
+     "room_left": 32257,
+     "months_left": 1,
+     "safe_monthly": 32257,
+     "level": "green"
+    },
+    "groups": {
+     "1": {
+      "month": {
+       "children": 15,
+       "earned": 2887.28,
+       "received": 0
+      },
+      "paid": {
+       "status": "advance",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "2": {
+      "month": {
+       "children": 16,
+       "earned": 3566.0,
+       "received": 532
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "3": {
+      "month": {
+       "children": 14,
+       "earned": 2552.94,
+       "received": 0
+      },
+      "paid": {
+       "status": "advance",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "4": {
+      "month": {
+       "children": 15,
+       "earned": 3647.36,
+       "received": 1342
+      },
+      "paid": {
+       "status": "unpaid",
+       "unpaid": 2,
+       "unpaid_work": 486.27
+      }
+     },
+     "5": {
+      "month": {
+       "children": 17,
+       "earned": 3444.44,
+       "received": 0
+      },
+      "paid": {
+       "status": "advance",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "6": {
+      "month": {
+       "children": 13,
+       "earned": 3029.08,
+       "received": 0
+      },
+      "paid": {
+       "status": "unpaid",
+       "unpaid": 1,
+       "unpaid_work": 233.01
+      }
+     }
+    },
+    "clients": {
+     "1": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 3
+     },
+     "2": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 2
+     },
+     "3": {
+      "count": 1,
+      "amount": 180,
+      "unpaid": 0,
+      "left": 1
+     },
+     "4": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "5": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 3
+     },
+     "6": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "7": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "8": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 9
+     },
+     "9": {
+      "count": 1,
+      "amount": 140,
+      "unpaid": 0,
+      "left": 0
+     },
+     "10": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     }
+    }
+   },
+   "2027-01": {
+    "earned": {
+     "private": 0,
+     "classes": 19127.11,
+     "total": 19127.11
+    },
+    "received": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "received_no_cash": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "prepaid": {
+     "private": 3420,
+     "classes": 0,
+     "total": 3420
+    },
+    "totals": {
+     "month": "2027-01",
+     "earned": 19127.11,
+     "received": 0,
+     "cash": 0,
+     "salary": 0,
+     "total": 0
+    },
+    "by_method": {},
+    "expenses": {
+     "cost": 84.17,
+     "paid": 0
+    },
+    "threshold": {
+     "received": 0,
+     "limit": 120000,
+     "percent": 0.0,
+     "room_left": 120000,
+     "months_left": 12,
+     "safe_monthly": 10000,
+     "level": "green"
+    },
+    "groups": {
+     "1": {
+      "month": {
+       "children": 15,
+       "earned": 2887.28,
+       "received": 0
+      },
+      "paid": {
+       "status": "advance",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "2": {
+      "month": {
+       "children": 16,
+       "earned": 3566.0,
+       "received": 0
+      },
+      "paid": {
+       "status": "advance",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "3": {
+      "month": {
+       "children": 14,
+       "earned": 2552.94,
+       "received": 0
+      },
+      "paid": {
+       "status": "advance",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "4": {
+      "month": {
+       "children": 15,
+       "earned": 3647.36,
+       "received": 0
+      },
+      "paid": {
+       "status": "unpaid",
+       "unpaid": 2,
+       "unpaid_work": 486.27
+      }
+     },
+     "5": {
+      "month": {
+       "children": 17,
+       "earned": 3444.44,
+       "received": 0
+      },
+      "paid": {
+       "status": "advance",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "6": {
+      "month": {
+       "children": 13,
+       "earned": 3029.08,
+       "received": 0
+      },
+      "paid": {
+       "status": "unpaid",
+       "unpaid": 1,
+       "unpaid_work": 233.01
+      }
+     }
+    },
+    "clients": {
+     "1": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 3
+     },
+     "2": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 2
+     },
+     "3": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 1
+     },
+     "4": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "5": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 3
+     },
+     "6": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "7": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "8": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 9
+     },
+     "9": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "10": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     }
+    }
+   },
+   "2027-02": {
+    "earned": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "received": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "received_no_cash": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "prepaid": {
+     "private": 3420,
+     "classes": 0,
+     "total": 3420
+    },
+    "totals": {
+     "month": "2027-02",
+     "earned": 0,
+     "received": 0,
+     "cash": 0,
+     "salary": 0,
+     "total": 0
+    },
+    "by_method": {},
+    "expenses": {
+     "cost": 84.17,
+     "paid": 0
+    },
+    "threshold": {
+     "received": 0,
+     "limit": 120000,
+     "percent": 0.0,
+     "room_left": 120000,
+     "months_left": 11,
+     "safe_monthly": 10909,
+     "level": "green"
+    },
+    "groups": {
+     "1": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "2": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "3": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "4": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "5": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "6": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     }
+    },
+    "clients": {
+     "1": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 3
+     },
+     "2": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 2
+     },
+     "3": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 1
+     },
+     "4": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "5": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 3
+     },
+     "6": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "7": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "8": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 9
+     },
+     "9": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "10": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     }
+    }
+   },
+   "2027-03": {
+    "earned": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "received": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "received_no_cash": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "prepaid": {
+     "private": 3420,
+     "classes": 0,
+     "total": 3420
+    },
+    "totals": {
+     "month": "2027-03",
+     "earned": 0,
+     "received": 0,
+     "cash": 0,
+     "salary": 0,
+     "total": 0
+    },
+    "by_method": {},
+    "expenses": {
+     "cost": 84.17,
+     "paid": 0
+    },
+    "threshold": {
+     "received": 0,
+     "limit": 120000,
+     "percent": 0.0,
+     "room_left": 120000,
+     "months_left": 10,
+     "safe_monthly": 12000,
+     "level": "green"
+    },
+    "groups": {
+     "1": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "2": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "3": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "4": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "5": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "6": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     }
+    },
+    "clients": {
+     "1": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 3
+     },
+     "2": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 2
+     },
+     "3": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 1
+     },
+     "4": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "5": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 3
+     },
+     "6": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "7": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "8": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 9
+     },
+     "9": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "10": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     }
+    }
+   },
+   "2027-04": {
+    "earned": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "received": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "received_no_cash": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "prepaid": {
+     "private": 3420,
+     "classes": 0,
+     "total": 3420
+    },
+    "totals": {
+     "month": "2027-04",
+     "earned": 0,
+     "received": 0,
+     "cash": 0,
+     "salary": 0,
+     "total": 0
+    },
+    "by_method": {},
+    "expenses": {
+     "cost": 84.17,
+     "paid": 0
+    },
+    "threshold": {
+     "received": 0,
+     "limit": 120000,
+     "percent": 0.0,
+     "room_left": 120000,
+     "months_left": 9,
+     "safe_monthly": 13333,
+     "level": "green"
+    },
+    "groups": {
+     "1": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "2": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "3": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "4": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "5": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "6": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     }
+    },
+    "clients": {
+     "1": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 3
+     },
+     "2": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 2
+     },
+     "3": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 1
+     },
+     "4": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "5": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 3
+     },
+     "6": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "7": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "8": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 9
+     },
+     "9": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "10": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     }
+    }
+   },
+   "2027-05": {
+    "earned": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "received": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "received_no_cash": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "prepaid": {
+     "private": 3420,
+     "classes": 0,
+     "total": 3420
+    },
+    "totals": {
+     "month": "2027-05",
+     "earned": 0,
+     "received": 0,
+     "cash": 0,
+     "salary": 0,
+     "total": 0
+    },
+    "by_method": {},
+    "expenses": {
+     "cost": 84.17,
+     "paid": 0
+    },
+    "threshold": {
+     "received": 0,
+     "limit": 120000,
+     "percent": 0.0,
+     "room_left": 120000,
+     "months_left": 8,
+     "safe_monthly": 15000,
+     "level": "green"
+    },
+    "groups": {
+     "1": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "2": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "3": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "4": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "5": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "6": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     }
+    },
+    "clients": {
+     "1": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 3
+     },
+     "2": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 2
+     },
+     "3": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 1
+     },
+     "4": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "5": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 3
+     },
+     "6": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "7": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "8": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 9
+     },
+     "9": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "10": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     }
+    }
+   },
+   "2027-06": {
+    "earned": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "received": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "received_no_cash": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "prepaid": {
+     "private": 3420,
+     "classes": 0,
+     "total": 3420
+    },
+    "totals": {
+     "month": "2027-06",
+     "earned": 0,
+     "received": 0,
+     "cash": 0,
+     "salary": 0,
+     "total": 0
+    },
+    "by_method": {},
+    "expenses": {
+     "cost": 84.17,
+     "paid": 0
+    },
+    "threshold": {
+     "received": 0,
+     "limit": 120000,
+     "percent": 0.0,
+     "room_left": 120000,
+     "months_left": 7,
+     "safe_monthly": 17143,
+     "level": "green"
+    },
+    "groups": {
+     "1": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "2": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "3": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "4": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "5": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "6": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     }
+    },
+    "clients": {
+     "1": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 3
+     },
+     "2": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 2
+     },
+     "3": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 1
+     },
+     "4": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "5": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 3
+     },
+     "6": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "7": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "8": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 9
+     },
+     "9": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "10": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     }
+    }
+   },
+   "2027-07": {
+    "earned": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "received": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "received_no_cash": {
+     "private": 0,
+     "classes": 0,
+     "total": 0
+    },
+    "prepaid": {
+     "private": 3420,
+     "classes": 0,
+     "total": 3420
+    },
+    "totals": {
+     "month": "2027-07",
+     "earned": 0,
+     "received": 0,
+     "cash": 0,
+     "salary": 0,
+     "total": 0
+    },
+    "by_method": {},
+    "expenses": {
+     "cost": 84.17,
+     "paid": 0
+    },
+    "threshold": {
+     "received": 0,
+     "limit": 120000,
+     "percent": 0.0,
+     "room_left": 120000,
+     "months_left": 6,
+     "safe_monthly": 20000,
+     "level": "green"
+    },
+    "groups": {
+     "1": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "2": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "3": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "4": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "5": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     },
+     "6": {
+      "month": {
+       "children": 0,
+       "earned": 0,
+       "received": 0
+      },
+      "paid": {
+       "status": "paid",
+       "unpaid": 0,
+       "unpaid_work": 0
+      }
+     }
+    },
+    "clients": {
+     "1": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 3
+     },
+     "2": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 2
+     },
+     "3": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 1
+     },
+     "4": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "5": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 3
+     },
+     "6": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "7": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "8": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 9
+     },
+     "9": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     },
+     "10": {
+      "count": 0,
+      "amount": 0,
+      "unpaid": 0,
+      "left": 0
+     }
+    }
+   }
+  },
+  "owed": 3550,
+  "years": {
+   "2026": [
+    [
+     {
+      "month": "2026-01",
+      "earned": 0,
+      "received": 0,
+      "cash": 0,
+      "salary": 0,
+      "total": 0
+     },
+     {
+      "month": "2026-02",
+      "earned": 0,
+      "received": 0,
+      "cash": 0,
+      "salary": 0,
+      "total": 0
+     },
+     {
+      "month": "2026-03",
+      "earned": 0,
+      "received": 0,
+      "cash": 0,
+      "salary": 0,
+      "total": 0
+     },
+     {
+      "month": "2026-04",
+      "earned": 0,
+      "received": 0,
+      "cash": 0,
+      "salary": 0,
+      "total": 0
+     },
+     {
+      "month": "2026-05",
+      "earned": 0,
+      "received": 0,
+      "cash": 0,
+      "salary": 0,
+      "total": 0
+     },
+     {
+      "month": "2026-06",
+      "earned": 0,
+      "received": 0,
+      "cash": 0,
+      "salary": 0,
+      "total": 0
+     },
+     {
+      "month": "2026-07",
+      "earned": 0,
+      "received": 0,
+      "cash": 0,
+      "salary": 0,
+      "total": 0
+     },
+     {
+      "month": "2026-08",
+      "earned": 0,
+      "received": 0,
+      "cash": 0,
+      "salary": 0,
+      "total": 0
+     },
+     {
+      "month": "2026-09",
+      "earned": 21190.78,
+      "received": 81960,
+      "cash": 13380,
+      "salary": 6150,
+      "total": 88110
+     },
+     {
+      "month": "2026-10",
+      "earned": 23790.48,
+      "received": 16529,
+      "cash": 3580,
+      "salary": 6380,
+      "total": 22909
+     },
+     {
+      "month": "2026-11",
+      "earned": 23617.51,
+      "received": 6680,
+      "cash": 2340,
+      "salary": 6380,
+      "total": 13060
+     },
+     {
+      "month": "2026-12",
+      "earned": 19447.11,
+      "received": 1874,
+      "cash": 0,
+      "salary": 0,
+      "total": 1874
+     }
+    ],
+    {
+     "earned": 88045.88,
+     "received": 107043,
+     "cash": 19300,
+     "salary": 18910,
+     "total": 125953
+    }
+   ],
+   "2027": [
+    [
+     {
+      "month": "2027-01",
+      "earned": 19127.11,
+      "received": 0,
+      "cash": 0,
+      "salary": 0,
+      "total": 0
+     },
+     {
+      "month": "2027-02",
+      "earned": 0,
+      "received": 0,
+      "cash": 0,
+      "salary": 0,
+      "total": 0
+     },
+     {
+      "month": "2027-03",
+      "earned": 0,
+      "received": 0,
+      "cash": 0,
+      "salary": 0,
+      "total": 0
+     },
+     {
+      "month": "2027-04",
+      "earned": 0,
+      "received": 0,
+      "cash": 0,
+      "salary": 0,
+      "total": 0
+     },
+     {
+      "month": "2027-05",
+      "earned": 0,
+      "received": 0,
+      "cash": 0,
+      "salary": 0,
+      "total": 0
+     },
+     {
+      "month": "2027-06",
+      "earned": 0,
+      "received": 0,
+      "cash": 0,
+      "salary": 0,
+      "total": 0
+     },
+     {
+      "month": "2027-07",
+      "earned": 0,
+      "received": 0,
+      "cash": 0,
+      "salary": 0,
+      "total": 0
+     },
+     {
+      "month": "2027-08",
+      "earned": 0,
+      "received": 0,
+      "cash": 0,
+      "salary": 0,
+      "total": 0
+     },
+     {
+      "month": "2027-09",
+      "earned": 0,
+      "received": 0,
+      "cash": 0,
+      "salary": 0,
+      "total": 0
+     },
+     {
+      "month": "2027-10",
+      "earned": 0,
+      "received": 0,
+      "cash": 0,
+      "salary": 0,
+      "total": 0
+     },
+     {
+      "month": "2027-11",
+      "earned": 0,
+      "received": 0,
+      "cash": 0,
+      "salary": 0,
+      "total": 0
+     },
+     {
+      "month": "2027-12",
+      "earned": 0,
+      "received": 0,
+      "cash": 0,
+      "salary": 0,
+      "total": 0
+     }
+    ],
+    {
+     "earned": 19127.11,
+     "received": 0,
+     "cash": 0,
+     "salary": 0,
+     "total": 0
+    }
+   ]
+  },
+  "cumulative": {
+   "2026": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    68580,
+    81529,
+    85869,
+    87743
+   ],
+   "2027": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "lessons_left": {
+   "1": 3,
+   "2": 2,
+   "3": 1,
+   "4": 0,
+   "5": 3,
+   "6": 0,
+   "7": 0,
+   "8": 9,
+   "9": 0,
+   "10": 0
+  },
+  "allocations": [
+   {
+    "month": "2026-09",
+    "client_id": 8,
+    "lesson_id": 70,
+    "package_id": null,
+    "count": 1,
+    "price": 220,
+    "spot": true
+   },
+   {
+    "month": "2026-09",
+    "client_id": 2,
+    "lesson_id": 8,
+    "package_id": 2,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-09",
+    "client_id": 10,
+    "lesson_id": 87,
+    "package_id": null,
+    "count": 1,
+    "price": 180,
+    "spot": true
+   },
+   {
+    "month": "2026-09",
+    "client_id": 1,
+    "lesson_id": 1,
+    "package_id": 1,
+    "count": 1,
+    "price": 160,
+    "spot": false
+   },
+   {
+    "month": "2026-09",
+    "client_id": 6,
+    "lesson_id": 54,
+    "package_id": 10,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-09",
+    "client_id": 2,
+    "lesson_id": 9,
+    "package_id": 2,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-09",
+    "client_id": 7,
+    "lesson_id": 59,
+    "package_id": 11,
+    "count": 1,
+    "price": 170,
+    "spot": false
+   },
+   {
+    "month": "2026-09",
+    "client_id": 3,
+    "lesson_id": 30,
+    "package_id": 5,
+    "count": 1,
+    "price": 180,
+    "spot": false
+   },
+   {
+    "month": "2026-09",
+    "client_id": 4,
+    "lesson_id": 42,
+    "package_id": null,
+    "count": 1,
+    "price": 200,
+    "spot": true
+   },
+   {
+    "month": "2026-09",
+    "client_id": 8,
+    "lesson_id": 71,
+    "package_id": 13,
+    "count": 1,
+    "price": 220,
+    "spot": false
+   },
+   {
+    "month": "2026-09",
+    "client_id": 2,
+    "lesson_id": 10,
+    "package_id": 2,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-09",
+    "client_id": 2,
+    "lesson_id": 11,
+    "package_id": 2,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-09",
+    "client_id": 7,
+    "lesson_id": 60,
+    "package_id": 11,
+    "count": 1,
+    "price": 170,
+    "spot": false
+   },
+   {
+    "month": "2026-09",
+    "client_id": 3,
+    "lesson_id": 31,
+    "package_id": 5,
+    "count": 1,
+    "price": 180,
+    "spot": false
+   },
+   {
+    "month": "2026-09",
+    "client_id": 8,
+    "lesson_id": 72,
+    "package_id": 13,
+    "count": 1,
+    "price": 220,
+    "spot": false
+   },
+   {
+    "month": "2026-09",
+    "client_id": 2,
+    "lesson_id": 12,
+    "package_id": 2,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-09",
+    "client_id": 10,
+    "lesson_id": 88,
+    "package_id": null,
+    "count": 1,
+    "price": 180,
+    "spot": true
+   },
+   {
+    "month": "2026-09",
+    "client_id": 3,
+    "lesson_id": 32,
+    "package_id": null,
+    "count": 1,
+    "price": 180,
+    "spot": true
+   },
+   {
+    "month": "2026-09",
+    "client_id": 4,
+    "lesson_id": 43,
+    "package_id": null,
+    "count": 1,
+    "price": 200,
+    "spot": true
+   },
+   {
+    "month": "2026-09",
+    "client_id": 8,
+    "lesson_id": 73,
+    "package_id": 13,
+    "count": 1,
+    "price": 220,
+    "spot": false
+   },
+   {
+    "month": "2026-09",
+    "client_id": 2,
+    "lesson_id": 13,
+    "package_id": 2,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 1,
+    "lesson_id": 2,
+    "package_id": 1,
+    "count": 1,
+    "price": 160,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 6,
+    "lesson_id": 55,
+    "package_id": 10,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 2,
+    "lesson_id": 14,
+    "package_id": 2,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 7,
+    "lesson_id": 61,
+    "package_id": 11,
+    "count": 1,
+    "price": 170,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 3,
+    "lesson_id": 33,
+    "package_id": 5,
+    "count": 1,
+    "price": 180,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 4,
+    "lesson_id": 44,
+    "package_id": null,
+    "count": 1,
+    "price": 200,
+    "spot": true
+   },
+   {
+    "month": "2026-10",
+    "client_id": 8,
+    "lesson_id": 74,
+    "package_id": 13,
+    "count": 1,
+    "price": 220,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 2,
+    "lesson_id": 15,
+    "package_id": 2,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 5,
+    "lesson_id": 46,
+    "package_id": 8,
+    "count": 1,
+    "price": 160,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 1,
+    "lesson_id": 3,
+    "package_id": 1,
+    "count": 1,
+    "price": 160,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 6,
+    "lesson_id": 56,
+    "package_id": 10,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 2,
+    "lesson_id": 16,
+    "package_id": 3,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 7,
+    "lesson_id": 62,
+    "package_id": 11,
+    "count": 1,
+    "price": 170,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 3,
+    "lesson_id": 34,
+    "package_id": 5,
+    "count": 1,
+    "price": 180,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 8,
+    "lesson_id": 75,
+    "package_id": 13,
+    "count": 1,
+    "price": 220,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 2,
+    "lesson_id": 17,
+    "package_id": 3,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 5,
+    "lesson_id": 47,
+    "package_id": 8,
+    "count": 1,
+    "price": 160,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 10,
+    "lesson_id": 89,
+    "package_id": null,
+    "count": 1,
+    "price": 180,
+    "spot": true
+   },
+   {
+    "month": "2026-10",
+    "client_id": 6,
+    "lesson_id": 57,
+    "package_id": 10,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 2,
+    "lesson_id": 18,
+    "package_id": 3,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 7,
+    "lesson_id": 63,
+    "package_id": 12,
+    "count": 1,
+    "price": 170,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 3,
+    "lesson_id": 35,
+    "package_id": 6,
+    "count": 1,
+    "price": 180,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 8,
+    "lesson_id": 76,
+    "package_id": 13,
+    "count": 1,
+    "price": 220,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 2,
+    "lesson_id": 19,
+    "package_id": 3,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 5,
+    "lesson_id": 48,
+    "package_id": null,
+    "count": 1,
+    "price": 160,
+    "spot": true
+   },
+   {
+    "month": "2026-10",
+    "client_id": 1,
+    "lesson_id": 4,
+    "package_id": 1,
+    "count": 1,
+    "price": 160,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 6,
+    "lesson_id": 58,
+    "package_id": 10,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 2,
+    "lesson_id": 20,
+    "package_id": 3,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 7,
+    "lesson_id": 64,
+    "package_id": 12,
+    "count": 1,
+    "price": 170,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 3,
+    "lesson_id": 36,
+    "package_id": 6,
+    "count": 1,
+    "price": 180,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 8,
+    "lesson_id": 77,
+    "package_id": 13,
+    "count": 1,
+    "price": 220,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 2,
+    "lesson_id": 21,
+    "package_id": 3,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-10",
+    "client_id": 5,
+    "lesson_id": 49,
+    "package_id": 8,
+    "count": 1,
+    "price": 160,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 2,
+    "lesson_id": 22,
+    "package_id": 3,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 7,
+    "lesson_id": 65,
+    "package_id": 12,
+    "count": 1,
+    "price": 170,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 3,
+    "lesson_id": 37,
+    "package_id": 6,
+    "count": 1,
+    "price": 180,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 9,
+    "lesson_id": 82,
+    "package_id": null,
+    "count": 1,
+    "price": 140,
+    "spot": true
+   },
+   {
+    "month": "2026-11",
+    "client_id": 8,
+    "lesson_id": 78,
+    "package_id": 13,
+    "count": 1,
+    "price": 220,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 2,
+    "lesson_id": 23,
+    "package_id": 3,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 5,
+    "lesson_id": 50,
+    "package_id": 8,
+    "count": 1,
+    "price": 160,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 1,
+    "lesson_id": 5,
+    "package_id": 1,
+    "count": 1,
+    "price": 160,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 2,
+    "lesson_id": 24,
+    "package_id": 4,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 7,
+    "lesson_id": 66,
+    "package_id": 12,
+    "count": 1,
+    "price": 170,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 3,
+    "lesson_id": 38,
+    "package_id": 6,
+    "count": 1,
+    "price": 180,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 9,
+    "lesson_id": 83,
+    "package_id": 15,
+    "count": 1,
+    "price": 140,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 8,
+    "lesson_id": 79,
+    "package_id": 13,
+    "count": 1,
+    "price": 220,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 2,
+    "lesson_id": 25,
+    "package_id": 4,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 5,
+    "lesson_id": 51,
+    "package_id": 8,
+    "count": 1,
+    "price": 160,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 10,
+    "lesson_id": 90,
+    "package_id": null,
+    "count": 1,
+    "price": 180,
+    "spot": true
+   },
+   {
+    "month": "2026-11",
+    "client_id": 2,
+    "lesson_id": 26,
+    "package_id": 4,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 7,
+    "lesson_id": 67,
+    "package_id": null,
+    "count": 1,
+    "price": 0,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 3,
+    "lesson_id": 39,
+    "package_id": 7,
+    "count": 1,
+    "price": 180,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 9,
+    "lesson_id": 84,
+    "package_id": 15,
+    "count": 1,
+    "price": 140,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 4,
+    "lesson_id": 45,
+    "package_id": null,
+    "count": 1,
+    "price": 200,
+    "spot": true
+   },
+   {
+    "month": "2026-11",
+    "client_id": 8,
+    "lesson_id": 80,
+    "package_id": 13,
+    "count": 1,
+    "price": 220,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 2,
+    "lesson_id": 27,
+    "package_id": 4,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 5,
+    "lesson_id": 52,
+    "package_id": 9,
+    "count": 1,
+    "price": 160,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 1,
+    "lesson_id": 6,
+    "package_id": 1,
+    "count": 1,
+    "price": 160,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 2,
+    "lesson_id": 28,
+    "package_id": 4,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 7,
+    "lesson_id": 68,
+    "package_id": null,
+    "count": 1,
+    "price": 0,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 3,
+    "lesson_id": 40,
+    "package_id": 7,
+    "count": 1,
+    "price": 180,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 9,
+    "lesson_id": 85,
+    "package_id": 15,
+    "count": 1,
+    "price": 140,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 8,
+    "lesson_id": 81,
+    "package_id": 14,
+    "count": 1,
+    "price": 220,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 2,
+    "lesson_id": 29,
+    "package_id": 4,
+    "count": 1,
+    "price": 150,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 5,
+    "lesson_id": 53,
+    "package_id": 9,
+    "count": 1,
+    "price": 160,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 10,
+    "lesson_id": 91,
+    "package_id": null,
+    "count": 1,
+    "price": 180,
+    "spot": true
+   },
+   {
+    "month": "2026-11",
+    "client_id": 1,
+    "lesson_id": 7,
+    "package_id": 1,
+    "count": 1,
+    "price": 160,
+    "spot": false
+   },
+   {
+    "month": "2026-11",
+    "client_id": 7,
+    "lesson_id": 69,
+    "package_id": null,
+    "count": 1,
+    "price": 0,
+    "spot": false
+   },
+   {
+    "month": "2026-12",
+    "client_id": 3,
+    "lesson_id": 41,
+    "package_id": 7,
+    "count": 1,
+    "price": 180,
+    "spot": false
+   },
+   {
+    "month": "2026-12",
+    "client_id": 9,
+    "lesson_id": 86,
+    "package_id": 15,
+    "count": 1,
+    "price": 140,
+    "spot": false
+   }
+  ],
+  "payments": [
+   {
+    "date": "2026-09-06",
+    "amount": 1600,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1407",
+    "source": "private",
+    "sheet": "Packages",
+    "id": 1
+   },
+   {
+    "date": "2026-09-02",
+    "amount": 1200,
+    "method": "transfer",
+    "receipt": "pending",
+    "receipt_no": null,
+    "source": "private",
+    "sheet": "Packages",
+    "id": 2
+   },
+   {
+    "date": "2026-10-09",
+    "amount": 1200,
+    "method": "cheque",
+    "receipt": "issued",
+    "receipt_no": "1096",
+    "source": "private",
+    "sheet": "Packages",
+    "id": 3
+   },
+   {
+    "date": "2026-11-07",
+    "amount": 1200,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1473",
+    "source": "private",
+    "sheet": "Packages",
+    "id": 4
+   },
+   {
+    "date": "2026-09-08",
+    "amount": 720,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1238",
+    "source": "private",
+    "sheet": "Packages",
+    "id": 5
+   },
+   {
+    "date": "2026-10-20",
+    "amount": 720,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1892",
+    "source": "private",
+    "sheet": "Packages",
+    "id": 6
+   },
+   {
+    "date": "2026-11-17",
+    "amount": 720,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1411",
+    "source": "private",
+    "sheet": "Packages",
+    "id": 7
+   },
+   {
+    "date": "2026-10-05",
+    "amount": 800,
+    "method": "transfer",
+    "receipt": "pending",
+    "receipt_no": null,
+    "source": "private",
+    "sheet": "Packages",
+    "id": 8
+   },
+   {
+    "date": "2026-11-17",
+    "amount": 800,
+    "method": "transfer",
+    "receipt": "pending",
+    "receipt_no": null,
+    "source": "private",
+    "sheet": "Packages",
+    "id": 9
+   },
+   {
+    "date": "2026-09-05",
+    "amount": 750,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1365",
+    "source": "private",
+    "sheet": "Packages",
+    "id": 10
+   },
+   {
+    "date": "2026-09-05",
+    "amount": 680,
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1087",
+    "source": "private",
+    "sheet": "Packages",
+    "id": 11
+   },
+   {
+    "date": "2026-10-18",
+    "amount": 680,
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1652",
+    "source": "private",
+    "sheet": "Packages",
+    "id": 12
+   },
+   {
+    "date": "2026-09-08",
+    "amount": 2200,
+    "method": "transfer",
+    "receipt": "pending",
+    "receipt_no": null,
+    "source": "private",
+    "sheet": "Packages",
+    "id": 13
+   },
+   {
+    "date": "2026-11-22",
+    "amount": 2200,
+    "method": "cash",
+    "receipt": "issued",
+    "receipt_no": null,
+    "source": "private",
+    "sheet": "Packages",
+    "id": 14
+   },
+   {
+    "date": "2026-11-10",
+    "amount": 560,
+    "method": "cheque",
+    "receipt": "issued",
+    "receipt_no": "1334",
+    "source": "private",
+    "sheet": "Packages",
+    "id": 15
+   },
+   {
+    "date": "2026-09-22",
+    "amount": 180,
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "source": "private",
+    "sheet": "Lessons",
+    "id": 32
+   },
+   {
+    "date": "2026-09-09",
+    "amount": 200,
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "source": "private",
+    "sheet": "Lessons",
+    "id": 42
+   },
+   {
+    "date": "2026-09-23",
+    "amount": 200,
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "source": "private",
+    "sheet": "Lessons",
+    "id": 43
+   },
+   {
+    "date": "2026-10-07",
+    "amount": 200,
+    "method": "cash",
+    "receipt": "issued",
+    "receipt_no": null,
+    "source": "private",
+    "sheet": "Lessons",
+    "id": 44
+   },
+   {
+    "date": "2026-11-18",
+    "amount": 200,
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1259",
+    "source": "private",
+    "sheet": "Lessons",
+    "id": 45
+   },
+   {
+    "date": "2026-10-22",
+    "amount": 160,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1557",
+    "source": "private",
+    "sheet": "Lessons",
+    "id": 48
+   },
+   {
+    "date": "2026-09-02",
+    "amount": 220,
+    "method": "cash",
+    "receipt": "issued",
+    "receipt_no": null,
+    "source": "private",
+    "sheet": "Lessons",
+    "id": 70
+   },
+   {
+    "date": "2026-11-03",
+    "amount": 140,
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "source": "private",
+    "sheet": "Lessons",
+    "id": 82
+   },
+   {
+    "date": "2026-09-04",
+    "amount": 180,
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "source": "private",
+    "sheet": "Lessons",
+    "id": 87
+   },
+   {
+    "date": "2026-09-18",
+    "amount": 180,
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1997",
+    "source": "private",
+    "sheet": "Lessons",
+    "id": 88
+   },
+   {
+    "date": "2026-10-16",
+    "amount": 180,
+    "method": "cash",
+    "receipt": "issued",
+    "receipt_no": null,
+    "source": "private",
+    "sheet": "Lessons",
+    "id": 89
+   },
+   {
+    "date": "2026-11-13",
+    "amount": 180,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1547",
+    "source": "private",
+    "sheet": "Lessons",
+    "id": 90
+   },
+   {
+    "date": "2026-11-27",
+    "amount": 180,
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1254",
+    "source": "private",
+    "sheet": "Lessons",
+    "id": 91
+   },
+   {
+    "date": "2026-09-03",
+    "amount": 950,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1985",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 1
+   },
+   {
+    "date": "2026-09-11",
+    "amount": 950,
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 2
+   },
+   {
+    "date": "2026-09-18",
+    "amount": 950,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1043",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 3
+   },
+   {
+    "date": "2026-09-18",
+    "amount": 950,
+    "method": "cheque",
+    "receipt": "issued",
+    "receipt_no": "1334",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 4
+   },
+   {
+    "date": "2026-09-06",
+    "amount": 950,
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1752",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 5
+   },
+   {
+    "date": "2026-09-02",
+    "amount": 950,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1043",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 6
+   },
+   {
+    "date": "2026-09-03",
+    "amount": 950,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1004",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 7
+   },
+   {
+    "date": "2026-09-18",
+    "amount": 950,
+    "method": "bit",
+    "receipt": "pending",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 8
+   },
+   {
+    "date": "2026-09-17",
+    "amount": 950,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1632",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 9
+   },
+   {
+    "date": "2026-09-11",
+    "amount": 950,
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 10
+   },
+   {
+    "date": "2026-09-11",
+    "amount": 950,
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1916",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 11
+   },
+   {
+    "date": "2026-09-02",
+    "amount": 950,
+    "method": "paybox",
+    "receipt": "pending",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 12
+   },
+   {
+    "date": "2026-10-14",
+    "amount": 739,
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1116",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 13
+   },
+   {
+    "date": "2026-09-14",
+    "amount": 950,
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1745",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 14
+   },
+   {
+    "date": "2026-09-12",
+    "amount": 950,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1949",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 15
+   },
+   {
+    "date": "2026-09-14",
+    "amount": 1100,
+    "method": "transfer",
+    "receipt": "pending",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 16
+   },
+   {
+    "date": "2026-10-11",
+    "amount": 1100,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1383",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 17
+   },
+   {
+    "date": "2026-09-19",
+    "amount": 1100,
+    "method": "cash",
+    "receipt": "issued",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 18
+   },
+   {
+    "date": "2026-09-03",
+    "amount": 1100,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1262",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 19
+   },
+   {
+    "date": "2026-09-19",
+    "amount": 1100,
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 20
+   },
+   {
+    "date": "2026-10-24",
+    "amount": 1100,
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1561",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 21
+   },
+   {
+    "date": "2026-09-12",
+    "amount": 1100,
+    "method": "bit",
+    "receipt": "pending",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 22
+   },
+   {
+    "date": "2026-09-14",
+    "amount": 1100,
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 23
+   },
+   {
+    "date": "2026-09-08",
+    "amount": 1100,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1443",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 24
+   },
+   {
+    "date": "2026-12-01",
+    "amount": 532,
+    "method": "paybox",
+    "receipt": "pending",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 25
+   },
+   {
+    "date": "2026-09-05",
+    "amount": 1100,
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1796",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 26
+   },
+   {
+    "date": "2026-09-11",
+    "amount": 1100,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1115",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 27
+   },
+   {
+    "date": "2026-09-14",
+    "amount": 1100,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1472",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 28
+   },
+   {
+    "date": "2026-09-27",
+    "amount": 1100,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1199",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 29
+   },
+   {
+    "date": "2026-09-13",
+    "amount": 1100,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1406",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 30
+   },
+   {
+    "date": "2026-10-27",
+    "amount": 1100,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1227",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 31
+   },
+   {
+    "date": "2026-09-07",
+    "amount": 900,
+    "method": "bit",
+    "receipt": "pending",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 32
+   },
+   {
+    "date": "2026-09-06",
+    "amount": 900,
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 33
+   },
+   {
+    "date": "2026-09-12",
+    "amount": 900,
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1681",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 34
+   },
+   {
+    "date": "2026-09-05",
+    "amount": 900,
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 35
+   },
+   {
+    "date": "2026-09-11",
+    "amount": 900,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1942",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 36
+   },
+   {
+    "date": "2026-09-02",
+    "amount": 900,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1036",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 37
+   },
+   {
+    "date": "2026-09-12",
+    "amount": 900,
+    "method": "cheque",
+    "receipt": "issued",
+    "receipt_no": "1765",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 38
+   },
+   {
+    "date": "2026-09-04",
+    "amount": 900,
+    "method": "cash",
+    "receipt": "issued",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 39
+   },
+   {
+    "date": "2026-09-06",
+    "amount": 900,
+    "method": "transfer",
+    "receipt": "pending",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 40
+   },
+   {
+    "date": "2026-09-13",
+    "amount": 900,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1067",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 41
+   },
+   {
+    "date": "2026-10-02",
+    "amount": 900,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1432",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 42
+   },
+   {
+    "date": "2026-09-09",
+    "amount": 900,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1301",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 43
+   },
+   {
+    "date": "2026-09-08",
+    "amount": 900,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1930",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 44
+   },
+   {
+    "date": "2026-11-16",
+    "amount": 500,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1487",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 45
+   },
+   {
+    "date": "2026-12-01",
+    "amount": 667,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1887",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 46
+   },
+   {
+    "date": "2026-09-02",
+    "amount": 1200,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1378",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 47
+   },
+   {
+    "date": "2026-09-08",
+    "amount": 1200,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1320",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 48
+   },
+   {
+    "date": "2026-09-04",
+    "amount": 1200,
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1547",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 49
+   },
+   {
+    "date": "2026-09-11",
+    "amount": 1200,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1905",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 50
+   },
+   {
+    "date": "2026-12-01",
+    "amount": 675,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1841",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 51
+   },
+   {
+    "date": "2026-09-02",
+    "amount": 1200,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1638",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 52
+   },
+   {
+    "date": "2026-10-06",
+    "amount": 1200,
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 53
+   },
+   {
+    "date": "2026-09-04",
+    "amount": 1200,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1878",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 55
+   },
+   {
+    "date": "2026-09-17",
+    "amount": 1200,
+    "method": "cash",
+    "receipt": "issued",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 56
+   },
+   {
+    "date": "2026-09-28",
+    "amount": 1200,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1332",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 57
+   },
+   {
+    "date": "2026-09-11",
+    "amount": 1200,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1377",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 58
+   },
+   {
+    "date": "2026-09-16",
+    "amount": 1200,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1441",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 60
+   },
+   {
+    "date": "2026-09-03",
+    "amount": 1000,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1524",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 61
+   },
+   {
+    "date": "2026-09-27",
+    "amount": 1000,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1907",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 62
+   },
+   {
+    "date": "2026-09-09",
+    "amount": 1000,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1919",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 63
+   },
+   {
+    "date": "2026-09-17",
+    "amount": 1000,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1038",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 64
+   },
+   {
+    "date": "2026-09-12",
+    "amount": 1000,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1050",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 65
+   },
+   {
+    "date": "2026-10-12",
+    "amount": 1000,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1381",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 66
+   },
+   {
+    "date": "2026-09-04",
+    "amount": 1000,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1529",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 67
+   },
+   {
+    "date": "2026-09-09",
+    "amount": 1000,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1918",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 68
+   },
+   {
+    "date": "2026-09-02",
+    "amount": 1000,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1547",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 69
+   },
+   {
+    "date": "2026-09-17",
+    "amount": 1000,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1462",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 70
+   },
+   {
+    "date": "2026-10-12",
+    "amount": 1000,
+    "method": "cash",
+    "receipt": "issued",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 71
+   },
+   {
+    "date": "2026-09-17",
+    "amount": 1000,
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 72
+   },
+   {
+    "date": "2026-09-05",
+    "amount": 1000,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1205",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 73
+   },
+   {
+    "date": "2026-09-07",
+    "amount": 1000,
+    "method": "bit",
+    "receipt": "pending",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 74
+   },
+   {
+    "date": "2026-09-16",
+    "amount": 1000,
+    "method": "bit",
+    "receipt": "pending",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 75
+   },
+   {
+    "date": "2026-09-10",
+    "amount": 1000,
+    "method": "transfer",
+    "receipt": "issued",
+    "receipt_no": "1940",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 76
+   },
+   {
+    "date": "2026-10-01",
+    "amount": 1000,
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 77
+   },
+   {
+    "date": "2026-09-14",
+    "amount": 1150,
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1860",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 78
+   },
+   {
+    "date": "2026-09-11",
+    "amount": 1150,
+    "method": "cheque",
+    "receipt": "pending",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 79
+   },
+   {
+    "date": "2026-10-18",
+    "amount": 1150,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1710",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 80
+   },
+   {
+    "date": "2026-09-13",
+    "amount": 1150,
+    "method": "bit",
+    "receipt": "pending",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 81
+   },
+   {
+    "date": "2026-09-28",
+    "amount": 1150,
+    "method": "bit",
+    "receipt": "pending",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 82
+   },
+   {
+    "date": "2026-09-08",
+    "amount": 1150,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1953",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 83
+   },
+   {
+    "date": "2026-10-26",
+    "amount": 1150,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1032",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 84
+   },
+   {
+    "date": "2026-09-19",
+    "amount": 1150,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1295",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 85
+   },
+   {
+    "date": "2026-09-03",
+    "amount": 1150,
+    "method": "cash",
+    "receipt": "issued",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 86
+   },
+   {
+    "date": "2026-09-07",
+    "amount": 1150,
+    "method": "bit",
+    "receipt": "issued",
+    "receipt_no": "1113",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 87
+   },
+   {
+    "date": "2026-09-05",
+    "amount": 1150,
+    "method": "cash",
+    "receipt": "none",
+    "receipt_no": null,
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 88
+   },
+   {
+    "date": "2026-10-20",
+    "amount": 1150,
+    "method": "paybox",
+    "receipt": "issued",
+    "receipt_no": "1609",
+    "source": "classes",
+    "sheet": "Enrollments",
+    "id": 90
+   }
+  ],
+  "pro_rata": [
+   950,
+   664,
+   559,
+   236,
+   6,
+   0,
+   1100,
+   769,
+   647,
+   273,
+   7,
+   0,
+   1234,
+   863,
+   726,
+   306,
+   8,
+   0,
+   950,
+   950,
+   950,
+   950,
+   950,
+   684,
+   1100,
+   1100,
+   1100,
+   1100,
+   1100,
+   792,
+   1234,
+   1234,
+   1234,
+   1234,
+   1234,
+   888
+  ]
+ }
+}
