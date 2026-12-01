@@ -48,3 +48,25 @@ export function DateField({ name = "date", value, required = false, onChange }:
   }, [lang]);
   return <input ref={input} type="text" name={name} defaultValue={value ?? ""} required={required} />;
 }
+
+/** A 24-hour time as two drop-downs: hours 00–23 and minutes every 5 — sends <name>_h and <name>_m.
+ *  Controlled: the group form sets the end to start + 45 minutes. */
+export function TimeSelect({ name, value, onChange }: { name: string; value: string; onChange: (time: string) => void }) {
+  const [hour = "", minute = ""] = value ? value.split(":") : [];
+  const rounded = minute ? String(Math.floor(Number(minute) / 5) * 5).padStart(2, "0") : "";
+  const hours = Array.from({ length: 24 }, (_, h) => String(h).padStart(2, "0"));
+  const minutes = Array.from({ length: 12 }, (_, m) => String(m * 5).padStart(2, "0"));
+  return (
+    <span class="time-pick">
+      <select name={`${name}_h`} required aria-label="hour" value={hour} onChange={(e) => onChange(`${e.currentTarget.value}:${rounded}`)}>
+        <option value=""></option>
+        {hours.map((h) => <option value={h}>{h}</option>)}
+      </select>
+      <span>:</span>
+      <select name={`${name}_m`} required aria-label="minutes" value={rounded} onChange={(e) => onChange(`${hour}:${e.currentTarget.value}`)}>
+        <option value=""></option>
+        {minutes.map((m) => <option value={m}>{m}</option>)}
+      </select>
+    </span>
+  );
+}

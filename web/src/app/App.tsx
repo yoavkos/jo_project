@@ -11,6 +11,7 @@ import { Icon, type IconName } from "../ui/Icon";
 import { Logo } from "../ui/Logo";
 import { type App as AppValue, AppContext } from "./context";
 import { Dashboard } from "../screens/Dashboard";
+import { ClassesHead, Groups, Schools, Students } from "../screens/ClassesData";
 import { Expenses } from "../screens/Expenses";
 import { Client, Clients, Lessons, Packages, Receipts } from "../screens/Private";
 import { Salary } from "../screens/Salary";
@@ -56,6 +57,10 @@ function Screen({ path, title, soon }: { path: string; title: string; soon: stri
   const client = /^\/clients\/(\d+)$/.exec(page);
   if (client) return <Client id={Number(client[1])} key={page} />;
   if (page === "/receipts") return <Receipts />;
+  if (page === "/classes/schools") return <Schools />;
+  if (page === "/classes/groups") return <Groups />;
+  if (page === "/classes/students") return <Students />;
+  if (page === "/classes") return <><ClassesHead tab="manage" /><div class="empty"><p>{soon}</p></div></>;
   const salary = /^\/salary(?:\/(\d+))?$/.exec(page);
   if (salary) return <Salary id={salary[1] ? Number(salary[1]) : undefined} key={page} />;
   return <><h1>{title}</h1><div class="empty"><p>{soon}</p></div></>;
