@@ -32,9 +32,11 @@ Cash · Cheque · PayBox · Bit · Bank transfer.
 
 - Every payment has: date, amount (₪), method, **receipt status**, optional note.
 - A cheque counts on the date it was received (no due-date tracking).
-- **Cash rule:** cash payments are shown in a separate **Cash** table and are
-  **excluded from the threshold total**, but **included in the overall income total**.
-  This is a setting (`include cash in threshold`, default: off) so it can be changed later.
+- **Declared rule (v1.0, replaces the old cash setting):** a business payment is **declared**
+  (counts for the accountant and the yearly threshold) unless it is cash without an issued
+  receipt. Cash with "receipt pending" or "no receipt" is **not declared** until the receipt is
+  issued. Every payment, declared or not, counts in the personal estimated income (section 7a).
+  The school salary is never part of the business: not declared, not in the threshold.
 
 ### 3.1 Receipt status
 Every business payment (package or class payment) has one of:
@@ -199,6 +201,27 @@ Every screen: header with navigation and an **EN / FR** toggle.
 All records (clients, packages, lessons, groups, children, payments, salary)
 can be added, edited and deleted from the app.
 
+## 7a. Summaries tab (v1.0 — replaces screens 5–8)
+One page, one **period picker: month or year** (no quarter). Every number on the page is for that
+period. Two parts, each answering one question, then the charts.
+
+**Part 1 — The business** ("where does the business stand for the accountant and the threshold?")
+- **Money in** (by payment date, business only), two lines: **declared** and **not declared**
+  (cash without an issued receipt). Months can jump — e.g. semester payments in September.
+- **Yearly threshold** — declared only.
+- **Work done** (earned): private lessons by client (lessons given), classes by group (semester
+  price spread over its days). Includes all cash.
+- **Expenses** — spread expenses count their monthly part.
+- **Business profit** = work done − expenses (no school salary).
+- **Owed and prepaid** — who hasn't paid yet, and money paid for work not done yet.
+
+**Part 2 — Overall** (Johanna's own picture: "what do I make a month?")
+- **Estimated monthly income** = business work done (all cash included) + school salary.
+- **Money in** — the business, plus the school salary on its own line.
+- **After expenses** = estimated income − expenses.
+
+**Charts** — the trend over the year, and the threshold (declared only).
+
 ## 8. Data storage
 One Excel file `income.xlsx` in `Documents/Income Tracker/` of the user
 (Mac: `~/Documents/Income Tracker/`). It is kept **outside** the app itself, so updating
@@ -263,3 +286,8 @@ None at the moment.
 - v0.6: classes as a database (Schools / Groups / Students tabs) + Class management per semester;
   global S1/S2 semesters per school year; price per group; paid yes/no with payment details.
 - v0.7: the + button removed; one-screen dashboard; pink La Maitresse Decolle logo; Expenses.
+- v1.0 (web app): Summaries rebuilt as one page — period picker (month / year), Part 1 the business
+  (money in declared / not declared, threshold, work done, expenses, business profit, owed and
+  prepaid), Part 2 overall (estimated monthly income with the school salary, money in, after
+  expenses), then charts. "Declared" = every business payment except cash without an issued
+  receipt; it drives the threshold and the accountant. The include-cash setting goes away.
