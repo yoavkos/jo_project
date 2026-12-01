@@ -14,6 +14,7 @@ import { Dashboard } from "../screens/Dashboard";
 import { Groups, Schools, Students } from "../screens/ClassesData";
 import { ClassesManage } from "../screens/ClassesManage";
 import { Expenses } from "../screens/Expenses";
+import { Report } from "../screens/Report";
 import { Summaries } from "../screens/Summaries";
 import { Client, Clients, Lessons, Packages, Receipts } from "../screens/Private";
 import { Salary } from "../screens/Salary";
@@ -64,6 +65,7 @@ function Screen({ path, title, soon }: { path: string; title: string; soon: stri
   if (page === "/classes/students") return <Students />;
   if (page === "/classes") return <ClassesManage query={query} />;
   if (page === "/summary") return <Summaries query={query} />;
+  if (page === "/report") return <Report query={query} />;
   const salary = /^\/salary(?:\/(\d+))?$/.exec(page);
   if (salary) return <Salary id={salary[1] ? Number(salary[1]) : undefined} key={page} />;
   return <><h1>{title}</h1><div class="empty"><p>{soon}</p></div></>;

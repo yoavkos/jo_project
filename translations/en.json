@@ -329,5 +329,8 @@
   "all_money_in": "All money in",
   "from_business": "Business",
   "part_business_tag": "Business",
-  "part_personal_tag": "Personal"
+  "part_personal_tag": "Personal",
+  "report_declared_hint": "Declared payments only: every payment except cash without an issued receipt.",
+  "report_left_out": "Not in this report (cash without an issued receipt)",
+  "report_left_out_hint": "Issue a receipt and the payment joins the report."
 }

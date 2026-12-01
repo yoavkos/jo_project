@@ -329,5 +329,8 @@
   "all_money_in": "Tout l'argent reçu",
   "from_business": "Entreprise",
   "part_business_tag": "Entreprise",
-  "part_personal_tag": "Personnel"
+  "part_personal_tag": "Personnel",
+  "report_declared_hint": "Paiements déclarés seulement : tous sauf les espèces sans reçu émis.",
+  "report_left_out": "Hors de ce rapport (espèces sans reçu émis)",
+  "report_left_out_hint": "Émettez un reçu et le paiement entre dans le rapport."
 }

@@ -7,5 +7,7 @@ export default defineConfig({
   base: "./",
   plugins: [preact()],
   server: { port: 5173, strictPort: true, fs: { allow: [".."] } },
+  // exceljs (~1 MB) is its own file, loaded only when a report is exported
+  build: { chunkSizeWarningLimit: 1000 },
   test: { environment: "node" },
 });
