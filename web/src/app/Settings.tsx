@@ -2,6 +2,7 @@
 // plus where the data is kept and signing out.
 import { useState } from "preact/hooks";
 import { THRESHOLD } from "../calc";
+import { resetTestData } from "../session";
 import type { Lang } from "../i18n";
 import { useApp } from "./context";
 
@@ -60,7 +61,7 @@ export function Settings() {
       </form>
       {sheetUrl
         ? <p class="hint">{t("google_sheet_note")} <a href={sheetUrl} target="_blank">{t("open_sheet")}</a></p>
-        : <p class="hint">{t("memory_mode")}</p>}
+        : <p class="hint">{t("memory_mode")} <button class="link" onClick={resetTestData}>{t("reset_test_data")}</button></p>}
       <p><button class="link" onClick={signOut}>{t("sign_out")}</button></p>
     </>
   );

@@ -142,6 +142,7 @@ export function App({ signInError }: { signInError: string | null }) {
     <AppContext.Provider value={app}>
       <aside class="sidebar">
         <a href="#/" class="brand"><Logo size={96} /><span>{t("app_name")}</span></a>
+        {memoryMode() && <span class="chip warn test-mode">{t("test_mode")}</span>}
         <nav class="nav">
           {SECTIONS.map(([href, key, icon]) => (
             <a href={"#" + href} class={isActive(href) ? "active" : ""}><Icon name={icon} /><span>{t(key)}</span></a>

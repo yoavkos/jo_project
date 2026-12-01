@@ -295,5 +295,7 @@
   "google_sheet_note": "Vos données sont enregistrées dans une feuille Google de votre Drive :",
   "open_sheet": "L'ouvrir dans Google Sheets",
   "memory_mode": "Mode test : les données restent dans ce navigateur.",
-  "changed_elsewhere": "Ceci a été modifié sur un autre appareil. Les dernières données sont affichées — veuillez réessayer."
+  "changed_elsewhere": "Ceci a été modifié sur un autre appareil. Les dernières données sont affichées — veuillez réessayer.",
+  "test_mode": "Mode test",
+  "reset_test_data": "Remettre les données de démonstration"
 }

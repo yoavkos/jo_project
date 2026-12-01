@@ -4,9 +4,21 @@ import { signIn, token } from "./auth";
 import { google } from "./google";
 import { Data } from "./storage/data";
 import { MemoryStore } from "./storage/memory";
+import type { DB } from "./storage/schema";
 import { SheetsStore } from "./storage/sheets";
 
 const SIGNED_IN_BEFORE = "signed_in_before";
+const DEV_DATA = "dev_data";
+
+/** Test mode: drop what was saved in this browser, so the demo data comes back. */
+export function resetTestData(): void {
+  try {
+    localStorage.removeItem(DEV_DATA);
+  } catch {
+    // nothing saved
+  }
+  location.reload();
+}
 
 export type Connection = { data: Data; sheetUrl: string | null };
 
@@ -21,7 +33,10 @@ export function hasToken(): boolean {
 /** Find (or create) the sheet and load everything from it. */
 export async function connect(): Promise<Connection> {
   if (memoryMode()) {
-    const data = new Data(new MemoryStore({}, "dev_data"));
+    // the Python demo (90 students, 10 clients, expenses…), until something is saved in this browser;
+    // only in development, so the demo never ships with the app
+    const demo = import.meta.env.DEV ? (await import("../tests/fixtures/demo-calc.json")).default.data : {};
+    const data = new Data(new MemoryStore(demo as Partial<DB>, DEV_DATA));
     await data.load();
     return { data, sheetUrl: null };
   }

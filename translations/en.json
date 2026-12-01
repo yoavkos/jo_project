@@ -295,5 +295,7 @@
   "google_sheet_note": "Your data is saved in a Google Sheet in your Drive:",
   "open_sheet": "Open it in Google Sheets",
   "memory_mode": "Test mode: the data is kept in this browser only.",
-  "changed_elsewhere": "This was changed on another device. The latest data is now shown — please try again."
+  "changed_elsewhere": "This was changed on another device. The latest data is now shown — please try again.",
+  "test_mode": "Test mode",
+  "reset_test_data": "Bring back the demo data"
 }
