@@ -1,0 +1,9 @@
+{
+  "name": "Income Tracker",
+  "short_name": "Income",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fdf8f9",
+  "theme_color": "#f7d9e1"
+}

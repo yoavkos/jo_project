@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Income Tracker</title>
+    <!-- opens full screen when added to the iPhone home screen -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Income Tracker">
+    <meta name="theme-color" content="#f7d9e1">
+    <style>
+      body { font: 16px/1.5 -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 24px 16px; background: #fdf8f9; color: #2b2024; }
+      #app { max-width: 560px; margin: 0 auto; }
+      h1 { font-size: 22px; color: #8c3d58; }
+      .muted { color: #7a6a70; } .ok { color: #2e7d4f; } .error { color: #b3261e; }
+      button { font: inherit; padding: 8px 16px; border-radius: 8px; border: 0; background: #8c3d58; color: white; }
+      button.link { background: none; color: #8c3d58; padding: 0; text-decoration: underline; }
+      form { display: flex; gap: 8px; margin: 16px 0; } input { flex: 1; font: inherit; padding: 8px; border: 1px solid #d9c5cc; border-radius: 8px; }
+      table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #eee1e5; }
+      a { color: #8c3d58; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/spike.ts"></script>
+  </body>
+</html>
