@@ -17,7 +17,10 @@ describe("same answers as the Python app on the demo data", () => {
       expect(calc.monthTotals(data, month)).toEqual(want.totals);
       expect(calc.receivedByMethod(data, month)).toEqual(want.by_method);
       expect(calc.expensesMonth(data, month)).toEqual(want.expenses);
-      expect(calc.threshold(data, month)).toEqual(want.threshold);
+      // declared = what calc.py counted (no cash) + cash with an issued receipt (SPEC 7a, v1.0)
+      const cashIssued = answers.payments.filter((p: calc.Payment) => p.method === "cash" && p.receipt === "issued"
+        && p.date.slice(0, 4) === month.slice(0, 4)).reduce((sum: number, p: calc.Payment) => sum + p.amount, 0);
+      expect(calc.threshold(data, month).received).toBe(calc.pyRound(want.threshold.received + cashIssued, 2));
       for (const [group, answer] of Object.entries<any>(want.groups)) {
         expect(calc.groupMonth(data, Number(group), month)).toEqual(answer.month);
         expect(calc.groupPaidStatus(data, Number(group), month)).toEqual(answer.paid);

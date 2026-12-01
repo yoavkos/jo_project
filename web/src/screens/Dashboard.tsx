@@ -8,8 +8,7 @@ export function Dashboard() {
   const all = data.readAll();
   const month = trackedMonth();
   const limit = Number(setting(all, "threshold", calc.THRESHOLD));
-  const includeCash = Boolean(setting(all, "include_cash", false));
-  const threshold = calc.threshold(all, month, limit, includeCash);
+  const threshold = calc.threshold(all, month, limit); // declared payments only
   const totals = calc.monthTotals(all, month);
   const earned = calc.earned(all, month);
   const expenses = calc.expensesMonth(all, month);
@@ -38,7 +37,7 @@ export function Dashboard() {
           </div>
           <p class="progress-legend">
             <span>{percent(threshold.percent)} {t("of_the_limit")}</span>
-            {!includeCash && <span>{t("without_cash")}</span>}
+            <span>{t("declared_only")}</span>
           </p>
           <div class="dash-pair">
             <div><span class="label">{t("room_left")}</span><strong>{money(threshold.room_left)}</strong></div>

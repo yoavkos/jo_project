@@ -14,3 +14,13 @@
 .test-mode { align-self: center; margin: -8px 0 8px; }
 .month-pick { display: flex; gap: 6px; }
 .month-pick select { flex: 1; }
+/* Summaries: the two parts, the period switch and the threshold line */
+.summary-part { margin-bottom: 18px; }
+.summary-part > .muted { margin: -6px 0 14px; }
+.summary-part h3 { margin-top: 22px; }
+.period-switch { margin: 0; }
+.period-switch a { padding: 6px 18px; border-radius: 9px; font-weight: 600; color: var(--muted); text-decoration: none; }
+.period-switch a.current { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.summary-threshold { margin-top: 16px; padding: 14px 16px; background: var(--surface-soft); border-radius: 12px; }
+.summary-threshold p { margin: 6px 0 0; }
+.summary-threshold .progress { margin: 10px 0 0; height: 8px; }

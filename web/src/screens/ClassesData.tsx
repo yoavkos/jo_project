@@ -48,7 +48,7 @@ export function Schools() {
     <>
       <ClassesHead tab="schools" button={t("new_school")} onButton={() => setOpen("new")} />
       {rows.length ? (
-        <table class="clickable">
+        <table class="clickable"><tbody>
           <tr><th>{t("school")}</th><th>{t("address")}</th><th class="number">{t("groups")}</th>
             <th class="number">{t("students")}</th><th>{t("note")}</th></tr>
           {rows.map((s) => (
@@ -57,7 +57,7 @@ export function Schools() {
               <td class="number">{s.students}</td><td>{s.note ?? ""}</td>
             </tr>
           ))}
-        </table>
+        </tbody></table>
       ) : (
         <div class="empty"><p>{t("no_schools")}</p>
           <a href="#" class="btn" onClick={(e) => { e.preventDefault(); setOpen("new"); }}>{t("new_school")}</a></div>
@@ -78,7 +78,7 @@ export function Groups() {
     <>
       <ClassesHead tab="groups" button={t("new_group")} onButton={() => setOpen("new")} />
       {rows.length ? (
-        <table class="clickable">
+        <table class="clickable"><tbody>
           <tr><th>{t("school")}</th><th>{t("grades")}</th><th>{t("level")}</th><th>{t("day")}</th>
             <th>{t("hours")}</th><th class="number">{t("price_per_semester")}</th><th class="number">{t("students")}</th></tr>
           {rows.map((g) => (
@@ -92,7 +92,7 @@ export function Groups() {
               <td class="number">{g.students}</td>
             </tr>
           ))}
-        </table>
+        </tbody></table>
       ) : (
         <div class="empty"><p>{t("no_groups")}</p>
           <a href="#" class="btn" onClick={(e) => { e.preventDefault(); setOpen("new"); }}>{t("new_group")}</a></div>
@@ -122,7 +122,7 @@ export function Students() {
     <>
       <ClassesHead tab="students" button={t("new_student")} onButton={() => setOpen("new")} />
       {rows.length ? (
-        <table class="clickable">
+        <table class="clickable"><tbody>
           <tr><th>{t("name")}</th><th>{t("parent")}</th><th>{t("phone")}</th><th>{t("email")}</th>
             <th>{t("address")}</th><th>{t("group_name")}</th><th>{t("semesters")}</th></tr>
           {rows.map((s) => (
@@ -136,7 +136,7 @@ export function Students() {
               <td class="nowrap">{s.semesters.map((sem: Rec) => <><span class={"chip " + (sem.paid ? "ok" : "")}>{sem.name}</span><br /></>)}</td>
             </tr>
           ))}
-        </table>
+        </tbody></table>
       ) : (
         <div class="empty"><p>{t("no_students")}</p>
           <a href="#" class="btn" onClick={(e) => { e.preventDefault(); setOpen("new"); }}>{t("new_student")}</a></div>

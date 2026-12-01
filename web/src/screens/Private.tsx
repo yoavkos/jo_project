@@ -71,7 +71,7 @@ export function Lessons({ query }: { query: URLSearchParams }) {
         <p class="muted">{count} {t("lessons_short")} · {money(total)}</p>
       </div>
       {rows.length ? (
-        <table>
+        <table><tbody>
           <tr><th>{t("date")}</th><th>{t("client")}</th><th class="number">{t("lesson_count")}</th>
             <th>{t("how_paid")}</th><th class="number">{t("worth")}</th><th></th></tr>
           {rows.map((l) => (
@@ -89,7 +89,7 @@ export function Lessons({ query }: { query: URLSearchParams }) {
               </td>
             </tr>
           ))}
-        </table>
+        </tbody></table>
       ) : (
         <div class="empty"><p>{t("no_lessons_month")}</p>
           <a href="#" class="btn" onClick={(e) => { e.preventDefault(); setOpen({ tab: "lesson" }); }}>{t("new_lesson")}</a></div>
@@ -113,7 +113,7 @@ export function Packages() {
     <>
       <Head tab="packages" button={t("new_package")} onButton={() => setOpen({ tab: "package" })} />
       {rows.length ? (
-        <table>
+        <table><tbody>
           <tr><th>{t("date")}</th><th>{t("client")}</th><th class="number">{t("lesson_count")}</th>
             <th class="number">{t("used")}</th><th class="number">{t("left")}</th><th class="number">{t("total")}</th>
             <th>{t("method")}</th><th>{t("receipt")}</th><th></th></tr>
@@ -133,7 +133,7 @@ export function Packages() {
               </td>
             </tr>
           ))}
-        </table>
+        </tbody></table>
       ) : (
         <div class="empty"><p>{t("no_packages")}</p>
           <a href="#" class="btn" onClick={(e) => { e.preventDefault(); setOpen({ tab: "package" }); }}>{t("new_package")}</a></div>
@@ -155,7 +155,7 @@ export function Clients() {
     <>
       <Head tab="clients" button={t("new_client")} onButton={() => setAdding(true)} />
       {rows.length ? (
-        <table class="clickable">
+        <table class="clickable"><tbody>
           <tr><th>{t("name")}</th><th>{t("parent")}</th><th>{t("phone")}</th><th>{t("email")}</th>
             <th>{t("address")}</th><th class="number">{t("usual_price")}</th><th class="number">{t("lessons_left")}</th></tr>
           {rows.map((c) => (
@@ -169,7 +169,7 @@ export function Clients() {
               <td class="number">{c.left}</td>
             </tr>
           ))}
-        </table>
+        </tbody></table>
       ) : (
         <div class="empty"><p>{t("no_clients")}</p>
           <a href="#" class="btn" onClick={(e) => { e.preventDefault(); setAdding(true); }}>{t("new_client")}</a></div>
@@ -224,7 +224,7 @@ export function Client({ id }: { id: number }) {
 
       <h2>{t("packages")}</h2>
       {packages.length ? (
-        <table>
+        <table><tbody>
           <tr><th>{t("date")}</th><th class="number">{t("lesson_count")}</th><th class="number">{t("used")}</th>
             <th class="number">{t("left")}</th><th class="number">{t("total")}</th><th>{t("method")}</th><th></th></tr>
           {packages.map((p) => (
@@ -238,12 +238,12 @@ export function Client({ id }: { id: number }) {
               <td class="row-actions"><a href="#" onClick={(e) => { e.preventDefault(); setOpen({ tab: "package", pack: p }); }}>{t("edit")}</a></td>
             </tr>
           ))}
-        </table>
+        </tbody></table>
       ) : <p class="muted">{t("no_packages")}</p>}
 
       <h2>{t("lessons_tab")}</h2>
       {lessons.length ? (
-        <table>
+        <table><tbody>
           <tr><th>{t("date")}</th><th class="number">{t("lesson_count")}</th><th>{t("how_paid")}</th><th>{t("note")}</th><th></th></tr>
           {lessons.map((l) => (
             <tr>
@@ -254,7 +254,7 @@ export function Client({ id }: { id: number }) {
               <td class="row-actions"><a href="#" onClick={(e) => { e.preventDefault(); setOpen({ tab: "lesson", lesson: l }); }}>{t("edit")}</a></td>
             </tr>
           ))}
-        </table>
+        </tbody></table>
       ) : <p class="muted">{t("no_lessons_yet")}</p>}
 
       {open && <PrivateDialog open={open} onClose={() => setOpen(null)} />}
@@ -283,7 +283,7 @@ export function Receipts() {
       <h1>{t("payments_waiting_receipt_title")}</h1>
       {saving.error && <p class="error">{t(saving.error)}</p>}
       {payments.length ? (
-        <table>
+        <table><tbody>
           <tr><th>{t("date")}</th><th>{t("payer")}</th><th>{t("source")}</th><th class="number">{t("amount")}</th>
             <th>{t("method")}</th><th></th></tr>
           {payments.map((p) => (
@@ -301,7 +301,7 @@ export function Receipts() {
               </td>
             </tr>
           ))}
-        </table>
+        </tbody></table>
       ) : <p>{t("no_receipts_waiting")}</p>}
     </>
   );

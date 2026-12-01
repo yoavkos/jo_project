@@ -58,7 +58,7 @@ export function Expenses({ query }: { query: URLSearchParams }) {
       </div>
 
       {rows.length ? (
-        <table class="clickable spaced">
+        <table class="clickable spaced"><tbody>
           <tr><th>{t("date")}</th><th>{t("expense")}</th><th>{t("category")}</th><th>{t("method")}</th>
             <th class="number">{t("amount")}</th><th class="number">{t("this_month_share")}</th><th>{t("invoice")}</th></tr>
           {rows.map((e) => (
@@ -73,7 +73,7 @@ export function Expenses({ query }: { query: URLSearchParams }) {
               <td>{e.invoice ? <span class="chip ok">✓</span> : <span class="chip warn">{t("no")}</span>}</td>
             </tr>
           ))}
-        </table>
+        </tbody></table>
       ) : (
         <div class="empty"><p>{t("no_expenses_month")}</p>
           <a href="#" class="btn" onClick={(e) => { e.preventDefault(); setEditing("new"); }}>{t("new_expense")}</a></div>

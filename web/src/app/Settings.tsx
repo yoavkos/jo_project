@@ -9,7 +9,6 @@ import { useApp } from "./context";
 export function Settings() {
   const { data, sheetUrl, t, lang, setLang, changed, signOut, failed } = useApp();
   const [threshold, setThreshold] = useState(String(data.getSetting("threshold", THRESHOLD)));
-  const [includeCash, setIncludeCash] = useState(Boolean(data.getSetting("include_cash", false)));
   const [language, setLanguage] = useState<Lang>(lang);
   const [message, setMessage] = useState<{ ok: boolean; key: string } | null>(null);
   const [saving, setSaving] = useState(false);
@@ -25,7 +24,6 @@ export function Settings() {
     try {
       await data.batch((b) => {
         b.setSetting("threshold", Number.isInteger(amount) ? amount : Math.round(amount * 100) / 100);
-        b.setSetting("include_cash", includeCash);
         b.setSetting("language", language);
       });
       setLang(language);
@@ -46,11 +44,6 @@ export function Settings() {
         <label>{t("threshold_amount")} ₪
           <input type="number" min="1" step="1" required value={threshold} onInput={(e) => setThreshold(e.currentTarget.value)} />
         </label>
-        <label class="checkbox">
-          <input type="checkbox" checked={includeCash} onChange={(e) => setIncludeCash(e.currentTarget.checked)} />
-          {t("include_cash")}
-        </label>
-        <p class="hint">{t("include_cash_hint")}</p>
         <label>{t("language")}
           <select value={language} onChange={(e) => setLanguage(e.currentTarget.value as Lang)}>
             <option value="en">English</option>

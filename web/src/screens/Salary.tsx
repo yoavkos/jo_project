@@ -107,7 +107,7 @@ export function Salary({ id }: { id?: number }) {
       </form>
 
       {rows.length ? (
-        <table>
+        <table><tbody>
           <tr><th>{t("month")}</th><th>{t("net")}</th><th>{t("note")}</th><th></th></tr>
           {rows.map((row) => (
             <tr>
@@ -122,7 +122,7 @@ export function Salary({ id }: { id?: number }) {
               </td>
             </tr>
           ))}
-        </table>
+        </tbody></table>
       ) : <p>{t("no_rows")}</p>}
     </>
   );

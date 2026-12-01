@@ -202,10 +202,20 @@ describe("classes", () => {
 });
 
 describe("threshold", () => {
-  it("leaves out cash by default", () => {
+  it("counts declared payments only: cash only once its receipt is issued", () => {
     const data = { ...g, Packages: d.Packages };
-    expect(calc.threshold(data, "2026-11").received).toBe(600);
-    expect(calc.threshold(data, "2026-11", calc.THRESHOLD, true).received).toBe(1000);
+    expect(calc.threshold(data, "2026-11").received).toBe(600); // Noa's ₪400 cash, no receipt
+    g.Enrollments![1].receipt = "pending";
+    expect(calc.threshold(data, "2026-11").received).toBe(600); // pending: not declared yet
+    g.Enrollments![1].receipt = "issued";
+    expect(calc.threshold(data, "2026-11").received).toBe(1000);
+  });
+
+  it("splits money in into declared and not declared", () => {
+    const data = { ...g, Packages: d.Packages, Lessons: d.Lessons };
+    expect(calc.moneyIn(data, ["2026-09", "2026-10", "2026-11"])).toEqual({ total: 1000, declared: 600, undeclared: 400, private: 0, classes: 1000 });
+    expect(calc.moneyIn(data, ["2027-01", "2027-02"])).toEqual({ total: 1650, declared: 1500, undeclared: 150, private: 1650, classes: 0 });
+    expect(calc.cumulativeDeclared(data, 2026).slice(8)).toEqual([600, 600, 600, 600]);
   });
 
   it("gives room left and a safe monthly figure", () => {

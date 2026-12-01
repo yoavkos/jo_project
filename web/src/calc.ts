@@ -374,13 +374,37 @@ export function expensesMonth(data: CalcData, month: string) {
            paid: pyRound(sum(expenses.filter((e) => e.date.slice(0, 7) === month).map((e) => e.amount)), 2) };
 }
 
-// --- Threshold ----------------------------------------------------------------
+// --- Declared, threshold ----------------------------------------------------------
+// SPEC 3 / 7a (v1.0): a business payment is declared — for the accountant and the yearly threshold —
+// unless it is cash without an issued receipt ("pending" counts as not declared until it is issued).
+// The school salary is never business money.
 
-/** Where the year stands against the yearly limit, as of currentMonth. */
-export function threshold(data: CalcData, currentMonth: string, limit = THRESHOLD, includeCash = false) {
+export function isDeclared(payment: Payment): boolean {
+  return payment.method !== "cash" || payment.receipt === "issued";
+}
+
+/** Business money that came in during the given months: declared, not declared, and by source. */
+export function moneyIn(data: CalcData, months: string[]) {
+  const inPeriod = businessPayments(data).filter((p) => months.includes(p.date.slice(0, 7)));
+  const add = (list: Payment[]) => pyRound(sum(list.map((p) => p.amount)), 2);
+  return { total: add(inPeriod), declared: add(inPeriod.filter(isDeclared)), undeclared: add(inPeriod.filter((p) => !isDeclared(p))),
+           private: add(inPeriod.filter((p) => p.source === "private")), classes: add(inPeriod.filter((p) => p.source === "classes")) };
+}
+
+/** Declared money from January up to each month of the year (the threshold line). */
+export function cumulativeDeclared(data: CalcData, year: number | string): number[] {
+  let running = 0;
+  return MONTH_NUMBERS.map((number) => {
+    running += moneyIn(data, [`${year}-${number}`]).declared;
+    return pyRound(running, 2);
+  });
+}
+
+/** Where the year stands against the yearly limit, as of currentMonth — declared payments only. */
+export function threshold(data: CalcData, currentMonth: string, limit = THRESHOLD) {
   const year = currentMonth.slice(0, 4);
   const total = pyRound(sum(businessPayments(data)
-    .filter((p) => p.date.slice(0, 4) === year && (includeCash || p.method !== "cash")).map((p) => p.amount)), 2);
+    .filter((p) => p.date.slice(0, 4) === year && isDeclared(p)).map((p) => p.amount)), 2);
   const percent = (total / limit) * 100;
   const roomLeft = Math.max(0, limit - total);
   const monthsLeft = 12 - Number(currentMonth.slice(5)) + 1; // this month counts as left

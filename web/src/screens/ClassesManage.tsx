@@ -130,7 +130,7 @@ export function ClassesManage({ query }: { query: URLSearchParams }) {
               <span class="fold-end"><span class="muted">{g.paid_count}/{g.count} {t("paid_short")}</span>
                 {g.owed ? <span class="chip warn">{money(g.owed)}</span> : null}</span>
             </>}>
-              <table>
+              <table><tbody>
                 <tr><th>{t("student")}</th><th>{t("parent")}</th><th>{t("phone")}</th>
                   <th class="number">{t("price")}</th><th>{t("paid")}</th><th>{t("payment")}</th><th></th></tr>
                 {g.students.map((r: Rec) => (
@@ -147,7 +147,7 @@ export function ClassesManage({ query }: { query: URLSearchParams }) {
                     </td>
                   </tr>
                 ))}
-              </table>
+              </tbody></table>
             </Fold>
           ))}
         </Fold>
