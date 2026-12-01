@@ -39,15 +39,14 @@ export function Summaries({ query }: { query: URLSearchParams }) {
       </div>
 
       {/* --- Part 1: the business --- */}
-      <section class="card summary-part">
-        <h2 class="card-title">{t("business_part")}</h2>
-        <p class="muted">{t("business_part_hint")}</p>
+      <section class="card summary-part part-business">
+        <h2 class="card-title"><span class="part-tag">{t("part_business_tag")}</span>{t("business_part_hint")}</h2>
         <div class="stats four">
-          <div class="stat"><small>{t("money_in")}</small><strong>{money(s.moneyIn.total)}</strong>
+          <div class="stat"><small>{t("business_money_in")}</small><strong>{money(s.moneyIn.total)}</strong>
             <small>{t("declared")} {money(s.moneyIn.declared)} · {t("not_declared")} {money(s.moneyIn.undeclared)}</small></div>
-          <div class="stat"><small>{t("work_done")}</small><strong>{money(s.earned.total)}</strong>
+          <div class="stat"><small>{t("business_work_done")}</small><strong>{money(s.earned.total)}</strong>
             <small>{t("lessons")} {money(s.earned.private)} · {t("classes")} {money(s.earned.classes)}</small></div>
-          <div class="stat"><small>{t("expenses")}</small><strong>{money(s.expenses.cost)}</strong>
+          <div class="stat"><small>{t("business_expenses")}</small><strong>{money(s.expenses.cost)}</strong>
             <small>{t("expenses_period_hint")}</small></div>
           <div class="stat highlight"><small>{t("business_profit")}</small><strong>{money(s.businessProfit)}</strong>
             <small>{t("business_profit_hint")}</small></div>
@@ -126,15 +125,14 @@ export function Summaries({ query }: { query: URLSearchParams }) {
       </section>
 
       {/* --- Part 2: overall --- */}
-      <section class="card summary-part">
-        <h2 class="card-title">{t("overall_part")}</h2>
-        <p class="muted">{t("overall_part_hint")}</p>
+      <section class="card summary-part part-personal">
+        <h2 class="card-title"><span class="part-tag">{t("part_personal_tag")}</span>{t("overall_part_hint")}</h2>
         <div class="stats four">
           <div class="stat highlight"><small>{t("estimated_income")}</small><strong>{money(s.estimated)}</strong>
             <small>{isYear ? `${money(s.average)} ${t("per_month_average")}` : t("estimated_income_hint")}</small></div>
-          <div class="stat"><small>{t("money_in")}</small><strong>{money(calc.pyRound(s.moneyIn.total + s.salary, 2))}</strong>
-            <small>{t("business_money_in")} {money(s.moneyIn.total)} · {t("salary")} {money(s.salary)}</small></div>
-          <div class="stat"><small>{t("expenses")}</small><strong>{money(s.expenses.cost)}</strong></div>
+          <div class="stat"><small>{t("all_money_in")}</small><strong>{money(calc.pyRound(s.moneyIn.total + s.salary, 2))}</strong>
+            <small>{t("from_business")} {money(s.moneyIn.total)} · {t("salary")} {money(s.salary)}</small></div>
+          <div class="stat"><small>{t("business_expenses")}</small><strong>{money(s.expenses.cost)}</strong></div>
           <div class="stat"><small>{t("after_expenses")}</small><strong>{money(s.afterExpenses)}</strong>
             <small>{t("after_expenses_hint")}</small></div>
         </div>

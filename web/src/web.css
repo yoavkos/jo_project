@@ -24,3 +24,12 @@
 .summary-threshold { margin-top: 16px; padding: 14px 16px; background: var(--surface-soft); border-radius: 12px; }
 .summary-threshold p { margin: 6px 0 0; }
 .summary-threshold .progress { margin: 10px 0 0; height: 8px; }
+/* Business and personal look different: a coloured edge and a tag before each part's title */
+.summary-part.part-business { border-left: 5px solid var(--accent); }
+.summary-part.part-personal { border-left: 5px solid var(--logo-ink); }
+.summary-part h2.card-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 15px; font-weight: 500; color: var(--muted); margin-bottom: 14px; }
+.part-tag { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+.part-business .part-tag { background: var(--accent-soft); color: var(--accent); }
+.part-personal .part-tag { background: var(--logo-pink); color: var(--logo-ink); }
+.part-personal .stat.highlight { background: var(--logo-pink); }
+.part-personal .stat.highlight strong { color: var(--logo-ink); }
