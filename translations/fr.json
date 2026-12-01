@@ -282,5 +282,18 @@
   "category_training": "Formation",
   "category_marketing": "Marketing",
   "category_other": "Autre",
-  "coming_soon": "Cet écran arrive bientôt."
+  "coming_soon": "Cet écran arrive bientôt.",
+  "sign_in_intro": "Connectez-vous avec votre compte Google. Vos données sont gardées dans une feuille de votre propre Google Drive.",
+  "sign_in_button": "Se connecter avec Google",
+  "sign_in_note": "L'application ne voit que les fichiers qu'elle crée — rien d'autre dans votre Drive.",
+  "privacy_policy": "Politique de confidentialité",
+  "loading": "Chargement de vos données…",
+  "sign_out": "Se déconnecter",
+  "connect_failed": "Impossible de joindre Google Drive.",
+  "try_again": "Réessayer",
+  "sign_in_failed": "Google n'a pas pu vous connecter :",
+  "google_sheet_note": "Vos données sont enregistrées dans une feuille Google de votre Drive :",
+  "open_sheet": "L'ouvrir dans Google Sheets",
+  "memory_mode": "Mode test : les données restent dans ce navigateur.",
+  "changed_elsewhere": "Ceci a été modifié sur un autre appareil. Les dernières données sont affichées — veuillez réessayer."
 }

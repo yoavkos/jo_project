@@ -1,0 +1,171 @@
+// The app: sign in → load the sheet → the sidebar and the chosen screen. Screens get the data and the
+// language through AppContext. Data is read again whenever the app comes back to the front, so what
+// was entered on the other device shows up.
+import { useEffect, useRef, useState } from "preact/hooks";
+import { signOut as dropToken } from "../auth";
+import { SignedOut } from "../google";
+import { type Lang, translate } from "../i18n";
+import { type Connection, QUIET_ERRORS, connect, forgetSignIn, hasToken, memoryMode, renewSilently } from "../session";
+import { ChangedElsewhere } from "../storage/sheets";
+import { Icon, type IconName } from "../ui/Icon";
+import { Logo } from "../ui/Logo";
+import { type App as AppValue, AppContext } from "./context";
+import { Settings } from "./Settings";
+import { Message, SignIn } from "./SignIn";
+
+// link, text key, icon — the same order as the Python app's sidebar
+const SECTIONS: [string, string, IconName][] = [
+  ["/", "dashboard", "home"],
+  ["/lessons", "lessons", "lesson"],
+  ["/classes", "classes", "classes"],
+  ["/salary", "salary", "salary"],
+  ["/expenses", "expenses", "expense"],
+  ["/summary", "summaries", "chart"],
+  ["/report", "accountant_report", "report"],
+];
+const RELOAD_AFTER_MS = 20_000;
+
+type State = { step: "signin" | "loading" | "failed" } | { step: "ready"; connection: Connection };
+
+function savedLang(): Lang {
+  try {
+    return localStorage.getItem("lang") === "fr" ? "fr" : "en";
+  } catch {
+    return "en";
+  }
+}
+
+function currentPath(): string {
+  return location.hash.slice(1) || "/";
+}
+
+export function App({ signInError }: { signInError: string | null }) {
+  const [lang, setLangState] = useState<Lang>(savedLang);
+  const [state, setState] = useState<State>({ step: "loading" });
+  const [path, setPath] = useState(currentPath);
+  const [, setVersion] = useState(0);
+  const loadedAt = useRef(0);
+  const t = (key: string) => translate(lang, key);
+  const problem = signInError && !QUIET_ERRORS.includes(signInError) ? signInError : null;
+
+  function setLang(next: Lang) {
+    setLangState(next);
+    try {
+      localStorage.setItem("lang", next);
+    } catch {
+      // private mode: the choice lasts until the page closes
+    }
+  }
+
+  async function start() {
+    if (!memoryMode() && !hasToken()) {
+      if (!renewSilently(signInError)) setState({ step: "signin" });
+      return; // renewing goes to Google and comes back to this page
+    }
+    setState({ step: "loading" });
+    try {
+      const connection = await connect();
+      loadedAt.current = Date.now();
+      const stored = connection.data.getSetting("language");
+      if (stored === "en" || stored === "fr") setLang(stored);
+      setState({ step: "ready", connection });
+    } catch (error) {
+      if (error instanceof SignedOut) start();
+      else setState({ step: "failed" });
+    }
+  }
+
+  useEffect(() => {
+    start();
+    const follow = () => setPath(currentPath());
+    addEventListener("hashchange", follow);
+    return () => removeEventListener("hashchange", follow);
+  }, []);
+
+  // back to the front after a while: read the sheet again
+  useEffect(() => {
+    if (state.step !== "ready") return;
+    const { data } = state.connection;
+    const refresh = async () => {
+      if (document.visibilityState !== "visible" || Date.now() - loadedAt.current < RELOAD_AFTER_MS) return;
+      try {
+        await data.load();
+        loadedAt.current = Date.now();
+        setVersion((v) => v + 1);
+      } catch (error) {
+        if (error instanceof SignedOut) start();
+      }
+    };
+    document.addEventListener("visibilitychange", refresh);
+    return () => document.removeEventListener("visibilitychange", refresh);
+  }, [state]);
+
+  if (state.step !== "ready") {
+    if (state.step === "signin") return <SignIn lang={lang} setLang={setLang} problem={problem} />;
+    if (state.step === "failed") return <Message text={t("connect_failed")} action={t("try_again")} onAction={start} />;
+    return <Message text={t("loading")} />;
+  }
+
+  const { data } = state.connection;
+  const app: AppValue = {
+    ...state.connection,
+    lang,
+    setLang: (next) => {
+      setLang(next);
+      data.setSetting("language", next).catch(() => undefined); // only a preference: a failed save is fine
+    },
+    changed: () => setVersion((v) => v + 1),
+    signOut: () => {
+      dropToken();
+      forgetSignIn();
+      setState({ step: "signin" });
+    },
+    failed: (error) => {
+      if (error instanceof SignedOut) {
+        start();
+        return "loading";
+      }
+      if (error instanceof ChangedElsewhere) {
+        data.load().then(() => setVersion((v) => v + 1));
+        return "changed_elsewhere";
+      }
+      return "connect_failed";
+    },
+  };
+
+  const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+  const section = SECTIONS.find(([href]) => isActive(href)) ?? SECTIONS[0];
+  document.documentElement.lang = lang;
+  document.title = t("app_name");
+
+  return (
+    <AppContext.Provider value={app}>
+      <aside class="sidebar">
+        <a href="#/" class="brand"><Logo size={96} /><span>{t("app_name")}</span></a>
+        <nav class="nav">
+          {SECTIONS.map(([href, key, icon]) => (
+            <a href={"#" + href} class={isActive(href) ? "active" : ""}><Icon name={icon} /><span>{t(key)}</span></a>
+          ))}
+        </nav>
+        <div class="sidebar-bottom">
+          <a href="#/settings" class={"nav-link " + (path.startsWith("/settings") ? "active" : "")}>
+            <Icon name="settings" /><span>{t("settings")}</span>
+          </a>
+          <div class="language">
+            {(["en", "fr"] as Lang[]).map((code) => (
+              <a href={location.hash || "#/"} class={lang === code ? "current" : ""}
+                 onClick={(event) => { event.preventDefault(); app.setLang(code); }}>{code.toUpperCase()}</a>
+            ))}
+          </div>
+        </div>
+      </aside>
+      <div class="page">
+        <main>
+          {path.startsWith("/settings")
+            ? <Settings />
+            : <><h1>{t(section[1])}</h1><div class="empty"><p>{t("coming_soon")}</p></div></>}
+        </main>
+      </div>
+    </AppContext.Provider>
+  );
+}

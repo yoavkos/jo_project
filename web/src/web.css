@@ -1,0 +1,13 @@
+/* Styles only the web app needs, on top of the shared static/style.css. */
+
+/* sign-in, loading and problem pages: a card in the middle of the screen */
+.signin { flex: 1; display: grid; place-items: center; padding: 24px 16px; min-height: 100vh; }
+.signin-card {
+  width: 100%; max-width: 420px; padding: 32px 28px; text-align: center; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.signin-card h1 { margin: 4px 0 0; }
+.signin-card p { margin: 0; }
+.signin-card .btn { width: 100%; justify-content: center; padding: 12px; margin-top: 8px; }
+.signin-card .language { margin-top: 8px; }
