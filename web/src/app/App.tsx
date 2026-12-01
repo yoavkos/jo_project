@@ -12,6 +12,7 @@ import { Logo } from "../ui/Logo";
 import { type App as AppValue, AppContext } from "./context";
 import { Dashboard } from "../screens/Dashboard";
 import { Expenses } from "../screens/Expenses";
+import { Client, Clients, Lessons, Packages, Receipts } from "../screens/Private";
 import { Salary } from "../screens/Salary";
 import { Settings } from "./Settings";
 import { Message, SignIn } from "./SignIn";
@@ -49,6 +50,12 @@ function Screen({ path, title, soon }: { path: string; title: string; soon: stri
   if (page === "/") return <Dashboard />;
   if (page.startsWith("/settings")) return <Settings />;
   if (page === "/expenses") return <Expenses query={query} />;
+  if (page === "/lessons") return <Lessons query={query} />;
+  if (page === "/lessons/packages") return <Packages />;
+  if (page === "/clients") return <Clients />;
+  const client = /^\/clients\/(\d+)$/.exec(page);
+  if (client) return <Client id={Number(client[1])} key={page} />;
+  if (page === "/receipts") return <Receipts />;
   const salary = /^\/salary(?:\/(\d+))?$/.exec(page);
   if (salary) return <Salary id={salary[1] ? Number(salary[1]) : undefined} key={page} />;
   return <><h1>{title}</h1><div class="empty"><p>{soon}</p></div></>;
@@ -148,7 +155,8 @@ export function App({ signInError }: { signInError: string | null }) {
     },
   };
 
-  const isActive = (href: string) => (href === "/" ? path.split("?")[0] === "/" : path.startsWith(href));
+  const isActive = (href: string) => (href === "/" ? ["/", "/receipts"].includes(path.split("?")[0])
+    : path.startsWith(href) || (href === "/lessons" && path.startsWith("/clients")));
   const section = SECTIONS.find(([href]) => isActive(href)) ?? SECTIONS[0];
   document.documentElement.lang = lang;
   document.title = t("app_name");
