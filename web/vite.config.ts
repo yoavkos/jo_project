@@ -1,4 +1,11 @@
+import preact from "@preact/preset-vite";
 import { defineConfig } from "vite";
 
-// "./" so the built files work under any address, e.g. https://<user>.github.io/jo_project/
-export default defineConfig({ base: "./", server: { port: 5173, strictPort: true } });
+// base "./" so the built files work under any address, e.g. https://<user>.github.io/jo_project/.
+// fs.allow "..": the web app shares translations/ and static/style.css with the Python app one folder up.
+export default defineConfig({
+  base: "./",
+  plugins: [preact()],
+  server: { port: 5173, strictPort: true, fs: { allow: [".."] } },
+  test: { environment: "node" },
+});
