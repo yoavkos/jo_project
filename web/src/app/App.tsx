@@ -11,6 +11,7 @@ import { Icon, type IconName } from "../ui/Icon";
 import { Logo } from "../ui/Logo";
 import { type App as AppValue, AppContext } from "./context";
 import { Dashboard } from "../screens/Dashboard";
+import { Expenses } from "../screens/Expenses";
 import { Salary } from "../screens/Salary";
 import { Settings } from "./Settings";
 import { Message, SignIn } from "./SignIn";
@@ -43,9 +44,11 @@ function currentPath(): string {
 
 /** The screen for an address; screens not built yet say so. */
 function Screen({ path, title, soon }: { path: string; title: string; soon: string }) {
-  const page = path.split("?")[0];
+  const [page, search = ""] = path.split("?");
+  const query = new URLSearchParams(search);
   if (page === "/") return <Dashboard />;
   if (page.startsWith("/settings")) return <Settings />;
+  if (page === "/expenses") return <Expenses query={query} />;
   const salary = /^\/salary(?:\/(\d+))?$/.exec(page);
   if (salary) return <Salary id={salary[1] ? Number(salary[1]) : undefined} key={page} />;
   return <><h1>{title}</h1><div class="empty"><p>{soon}</p></div></>;

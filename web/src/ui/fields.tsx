@@ -1,5 +1,7 @@
 // Form fields that work the same on the Mac and the iPhone.
-import { useState } from "preact/hooks";
+import flatpickr from "flatpickr";
+import { French } from "flatpickr/dist/l10n/fr.js";
+import { useEffect, useRef, useState } from "preact/hooks";
 import { useApp } from "../app/context";
 import { thisMonth } from "../common";
 import { monthNames } from "../i18n";
@@ -27,4 +29,22 @@ export function MonthField({ name = "month", value }: { name?: string; value?: s
       <input type="hidden" name={name} value={`${year}-${number}`} />
     </span>
   );
+}
+
+/** A date: a calendar showing 31/12/2027 on the computer (the phone's own date wheel on the iPhone),
+ *  sent as "2027-12-31" — as data-date in the Python app. */
+export function DateField({ name = "date", value, required = false, onChange }:
+  { name?: string; value?: string | null; required?: boolean; onChange?: (date: string) => void }) {
+  const { lang } = useApp();
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const picker = flatpickr(input.current!, {
+      dateFormat: "Y-m-d", altInput: true, altFormat: "d/m/Y", allowInput: true,
+      static: Boolean(input.current!.closest("dialog")), // stay inside a pop-up, not behind it
+      locale: lang === "fr" ? French : "default",
+      onChange: (_, text) => onChange?.(text),
+    });
+    return () => picker.destroy();
+  }, [lang]);
+  return <input ref={input} type="text" name={name} defaultValue={value ?? ""} required={required} />;
 }
