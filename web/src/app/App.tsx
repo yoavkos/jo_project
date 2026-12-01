@@ -11,6 +11,7 @@ import { Icon, type IconName } from "../ui/Icon";
 import { Logo } from "../ui/Logo";
 import { type App as AppValue, AppContext } from "./context";
 import { Dashboard } from "../screens/Dashboard";
+import { Salary } from "../screens/Salary";
 import { Settings } from "./Settings";
 import { Message, SignIn } from "./SignIn";
 
@@ -45,6 +46,8 @@ function Screen({ path, title, soon }: { path: string; title: string; soon: stri
   const page = path.split("?")[0];
   if (page === "/") return <Dashboard />;
   if (page.startsWith("/settings")) return <Settings />;
+  const salary = /^\/salary(?:\/(\d+))?$/.exec(page);
+  if (salary) return <Salary id={salary[1] ? Number(salary[1]) : undefined} key={page} />;
   return <><h1>{title}</h1><div class="empty"><p>{soon}</p></div></>;
 }
 

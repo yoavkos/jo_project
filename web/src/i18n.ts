@@ -12,6 +12,11 @@ const MONTHS: Record<Lang, string[]> = {
   fr: ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
 };
 
+/** The short month names, January first. */
+export function monthNames(lang: Lang): string[] {
+  return MONTHS[lang];
+}
+
 /** The text for key in the given language (the key itself when missing, so a gap shows instead of breaking). */
 export function translate(lang: Lang, key: string): string {
   return TEXTS[lang][key] ?? key;
