@@ -6,7 +6,7 @@ from flask import Blueprint, redirect, render_template, request
 import calc
 import forms
 import storage
-from common import find, json_save, tracked_month
+from common import find, json_save, this_month
 from forms import FormError
 
 bp = Blueprint("expenses", __name__, url_prefix="/expenses")
@@ -20,7 +20,7 @@ def index():
     try:
         month = forms.month(request.args)
     except FormError:
-        month = tracked_month()
+        month = this_month()
     data = storage.read_all()
     rows = []
     for expense in sorted(data["Expenses"], key=lambda e: (e["date"], e["id"]), reverse=True):

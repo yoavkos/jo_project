@@ -3,7 +3,7 @@
 import { useState } from "preact/hooks";
 import { useApp } from "../app/context";
 import * as calc from "../calc";
-import { today, trackedMonth } from "../common";
+import { thisMonth, today } from "../common";
 import * as forms from "../forms";
 import type { Row } from "../storage/schema";
 import { Dialog } from "../ui/Dialog";
@@ -17,7 +17,7 @@ export function Expenses({ query }: { query: URLSearchParams }) {
   const { data, t, money, month: monthName, day } = useApp();
   const [editing, setEditing] = useState<Row | "new" | null>(null);
   const asked = query.get("month") ?? "";
-  const month = /^\d{4}-(0[1-9]|1[0-2])$/.test(asked) ? asked : trackedMonth();
+  const month = /^\d{4}-(0[1-9]|1[0-2])$/.test(asked) ? asked : thisMonth();
   const all = data.readAll();
 
   const rows = [...data.read("Expenses")]

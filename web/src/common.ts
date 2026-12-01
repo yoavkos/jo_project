@@ -3,8 +3,6 @@ import type { CalcData, Payment } from "./calc";
 
 export const METHODS = ["bit", "paybox", "transfer", "cheque", "cash"];
 export const RECEIPTS = ["pending", "issued", "none"];
-/** The app tracks from 2027; 2026 entries only feed earned and prepaid (SPEC 12a). */
-export const FIRST_MONTH = "2027-01";
 
 /** Today as "YYYY-MM-DD", in her own time zone. */
 export function today(): string {
@@ -15,12 +13,6 @@ export function today(): string {
 /** The current month as "YYYY-MM". */
 export function thisMonth(): string {
   return today().slice(0, 7);
-}
-
-/** The month to show by default: this month, but never before January 2027. */
-export function trackedMonth(): string {
-  const month = thisMonth();
-  return month > FIRST_MONTH ? month : FIRST_MONTH;
 }
 
 /** Add who paid and a link to where each payment is kept (payments from calc.businessPayments). */

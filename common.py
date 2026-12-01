@@ -9,17 +9,12 @@ from i18n import translate
 
 METHODS = ["bit", "paybox", "transfer", "cheque", "cash"]
 RECEIPTS = ["pending", "issued", "none"]
-FIRST_MONTH = "2027-01"  # the app tracks from 2027; 2026 entries only feed earned / prepaid (SPEC 12a)
 
 
 def this_month():
     """Return the current month as 'YYYY-MM'."""
     return date.today().strftime("%Y-%m")
 
-
-def tracked_month():
-    """The month to show by default: this month, but never before January 2027."""
-    return max(this_month(), FIRST_MONTH)
 
 
 def find(rows, row_id):

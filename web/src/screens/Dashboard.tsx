@@ -1,12 +1,12 @@
 // Home: where the year stands against the threshold, and how this month looks — as in templates/dashboard.html.
 import { useApp } from "../app/context";
 import * as calc from "../calc";
-import { setting, trackedMonth } from "../common";
+import { setting, thisMonth } from "../common";
 
 export function Dashboard() {
   const { data, t, money, month: monthName, percent } = useApp();
   const all = data.readAll();
-  const month = trackedMonth();
+  const month = thisMonth();
   const limit = Number(setting(all, "threshold", calc.THRESHOLD));
   const threshold = calc.threshold(all, month, limit); // declared payments only
   const totals = calc.monthTotals(all, month);

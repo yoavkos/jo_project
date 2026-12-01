@@ -9,7 +9,7 @@ import private
 import report
 import storage
 import summaries
-from common import METHODS, RECEIPTS, describe_payments, find, setting, tracked_month
+from common import METHODS, RECEIPTS, describe_payments, find, setting, this_month
 from forms import FormError
 from i18n import format_date, format_money, format_month, format_percent, translate
 
@@ -82,7 +82,7 @@ def settings():
 def dashboard():
     """Home: where the year stands against the threshold, and how this month looks. Nothing to click."""
     data = storage.read_all()
-    month = tracked_month()
+    month = this_month()
     limit = setting(data, "threshold", calc.THRESHOLD)
     include_cash = bool(setting(data, "include_cash", False))
     waiting = [p for p in calc.business_payments(data) if p["receipt"] == "pending"]

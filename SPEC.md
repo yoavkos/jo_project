@@ -271,8 +271,8 @@ None at the moment.
   money paid in advance (a semester paid in September 2026, a package bought in December 2026)
   shows up correctly in the *earned* and *prepaid* numbers of 2027 months. They never count
   toward the 2027 threshold, and 2026 is not shown as a year of its own anywhere.
-- **Before January 2027** (now), the home screen already shows January 2027: threshold at ₪0,
-  plus what was already paid in advance for it.
+- **The home screen shows the current month** (changed 1 Dec 2026, on every device), as do the
+  other screens' month pickers; the threshold card is for the current month's year.
 
 ## 13. Decisions log
 - Cheques count on the date received; no due-date tracking.
@@ -291,3 +291,4 @@ None at the moment.
   prepaid), Part 2 overall (estimated monthly income with the school salary, money in, after
   expenses), then charts. "Declared" = every business payment except cash without an issued
   receipt; it drives the threshold and the accountant. The include-cash setting goes away.
+- 1 Dec 2026: the dashboard (and the expenses page) open on the current month, no longer on January 2027.
