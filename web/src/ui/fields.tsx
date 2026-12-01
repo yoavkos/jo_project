@@ -33,8 +33,8 @@ export function MonthField({ name = "month", value }: { name?: string; value?: s
 
 /** A date: a calendar showing 31/12/2027 on the computer (the phone's own date wheel on the iPhone),
  *  sent as "2027-12-31" — as data-date in the Python app. */
-export function DateField({ name = "date", value, required = false, onChange }:
-  { name?: string; value?: string | null; required?: boolean; onChange?: (date: string) => void }) {
+export function DateField({ name = "date", value, required = false, onChange, min, max }:
+  { name?: string; value?: string | null; required?: boolean; onChange?: (date: string) => void; min?: string; max?: string }) {
   const { lang } = useApp();
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -42,6 +42,7 @@ export function DateField({ name = "date", value, required = false, onChange }:
       dateFormat: "Y-m-d", altInput: true, altFormat: "d/m/Y", allowInput: true,
       static: Boolean(input.current!.closest("dialog")), // stay inside a pop-up, not behind it
       locale: lang === "fr" ? French : "default",
+      minDate: min, maxDate: max, // a class start date stays inside its semester
       onChange: (_, text) => onChange?.(text),
     });
     return () => picker.destroy();

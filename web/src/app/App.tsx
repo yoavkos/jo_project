@@ -11,7 +11,8 @@ import { Icon, type IconName } from "../ui/Icon";
 import { Logo } from "../ui/Logo";
 import { type App as AppValue, AppContext } from "./context";
 import { Dashboard } from "../screens/Dashboard";
-import { ClassesHead, Groups, Schools, Students } from "../screens/ClassesData";
+import { Groups, Schools, Students } from "../screens/ClassesData";
+import { ClassesManage } from "../screens/ClassesManage";
 import { Expenses } from "../screens/Expenses";
 import { Client, Clients, Lessons, Packages, Receipts } from "../screens/Private";
 import { Salary } from "../screens/Salary";
@@ -60,7 +61,7 @@ function Screen({ path, title, soon }: { path: string; title: string; soon: stri
   if (page === "/classes/schools") return <Schools />;
   if (page === "/classes/groups") return <Groups />;
   if (page === "/classes/students") return <Students />;
-  if (page === "/classes") return <><ClassesHead tab="manage" /><div class="empty"><p>{soon}</p></div></>;
+  if (page === "/classes") return <ClassesManage query={query} />;
   const salary = /^\/salary(?:\/(\d+))?$/.exec(page);
   if (salary) return <Salary id={salary[1] ? Number(salary[1]) : undefined} key={page} />;
   return <><h1>{title}</h1><div class="empty"><p>{soon}</p></div></>;
