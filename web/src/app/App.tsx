@@ -10,6 +10,7 @@ import { ChangedElsewhere } from "../storage/sheets";
 import { Icon, type IconName } from "../ui/Icon";
 import { Logo } from "../ui/Logo";
 import { type App as AppValue, AppContext } from "./context";
+import { Dashboard } from "../screens/Dashboard";
 import { Settings } from "./Settings";
 import { Message, SignIn } from "./SignIn";
 
@@ -37,6 +38,14 @@ function savedLang(): Lang {
 
 function currentPath(): string {
   return location.hash.slice(1) || "/";
+}
+
+/** The screen for an address; screens not built yet say so. */
+function Screen({ path, title, soon }: { path: string; title: string; soon: string }) {
+  const page = path.split("?")[0];
+  if (page === "/") return <Dashboard />;
+  if (page.startsWith("/settings")) return <Settings />;
+  return <><h1>{title}</h1><div class="empty"><p>{soon}</p></div></>;
 }
 
 export function App({ signInError }: { signInError: string | null }) {
@@ -133,7 +142,7 @@ export function App({ signInError }: { signInError: string | null }) {
     },
   };
 
-  const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+  const isActive = (href: string) => (href === "/" ? path.split("?")[0] === "/" : path.startsWith(href));
   const section = SECTIONS.find(([href]) => isActive(href)) ?? SECTIONS[0];
   document.documentElement.lang = lang;
   document.title = t("app_name");
@@ -162,9 +171,7 @@ export function App({ signInError }: { signInError: string | null }) {
       </aside>
       <div class="page">
         <main>
-          {path.startsWith("/settings")
-            ? <Settings />
-            : <><h1>{t(section[1])}</h1><div class="empty"><p>{t("coming_soon")}</p></div></>}
+          <Screen path={path} title={t(section[1])} soon={t("coming_soon")} />
         </main>
       </div>
     </AppContext.Provider>
