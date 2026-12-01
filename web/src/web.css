@@ -33,3 +33,78 @@
 .part-personal .part-tag { background: var(--logo-pink); color: var(--logo-ink); }
 .part-personal .stat.highlight { background: var(--logo-pink); }
 .part-personal .stat.highlight strong { color: var(--logo-ink); }
+
+/* --- The phone ------------------------------------------------------------------------
+   Under 700px: no sidebar but a bottom bar; tables become cards; pop-ups fill the screen;
+   grids stack. Inputs are 16px so the iPhone doesn't zoom in when one is tapped. */
+.tabbar { display: none; }
+.more-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; font-size: 18px; }
+.more-list { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 18px; }
+.more-list a { display: flex; align-items: center; gap: 14px; padding: 15px 16px; color: var(--text); border-bottom: 1px solid var(--border); }
+.more-list a:last-child { border-bottom: none; }
+.more-arrow { margin-inline-start: auto; color: var(--faint); font-size: 20px; }
+
+@media (max-width: 700px) {
+  body { display: block; }
+  .sidebar { display: none; }
+  main { padding: calc(14px + env(safe-area-inset-top)) 16px calc(88px + env(safe-area-inset-bottom)); }
+  h1 { font-size: 22px; margin-bottom: 14px; }
+  input, select, textarea { font-size: 16px !important; }
+
+  .tabbar {
+    display: flex; position: fixed; inset: auto 0 0 0; z-index: 40; background: var(--surface);
+    border-top: 1px solid var(--border); padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+  .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0;
+              font-size: 11px; font-weight: 500; color: var(--muted); }
+  .tabbar a.active { color: var(--accent); }
+
+  /* headers, tabs and toolbars wrap; long tab rows scroll sideways */
+  .page-head.split, .tabs-row, .tabs-group, .toolbar, .dash-head { flex-wrap: wrap; gap: 10px; }
+  .tabs-row { flex-direction: column; align-items: stretch; }
+  .tabs-group { justify-content: space-between; }
+  .tabs { width: 100%; max-width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+  .tabs a { white-space: nowrap; }
+  .head-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* grids stack */
+  .dash, .grid-2, .dash-tiles { grid-template-columns: 1fr; }
+  .stats.three, .stats.four { grid-template-columns: repeat(2, 1fr); }
+  .stats .stat strong, .dash-big { font-size: 20px; }
+  .dash-big { font-size: 26px; }
+  .row-form label { flex: 1 1 40%; }
+  .chart { height: 240px; }
+  .panel, .card { padding: 16px; }
+
+  /* tables become cards: the first cell is the card's title, the others "name  value" lines */
+  main table, main tbody, main tr, main td { display: block; width: 100%; }
+  main table { background: none; border: none; border-radius: 0; overflow: visible; }
+  main tr:has(th) { display: none; }
+  main tr { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; margin-bottom: 10px; }
+  main td { border: none; padding: 3px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: end; }
+  main td::before { content: attr(data-label); color: var(--muted); font-size: 12px; font-weight: 500; text-align: start; flex-shrink: 0; }
+  main td:first-child { font-size: 16px; font-weight: 600; text-align: start; display: block; padding-bottom: 6px; }
+  main td:first-child::before, main td[data-label=""]::before { content: none; }
+  main td:empty { display: none; }
+  main td.number { text-align: end; }
+  main td.row-actions, main td.actions { justify-content: flex-start; gap: 18px; padding-top: 8px; }
+  main tr.sum { background: var(--surface-soft); }
+  main tr.inactive { opacity: 0.6; }
+  .group-fold { margin: 0 8px 10px; }
+  /* class management: 15 students a group, so short cards — name, phone, price, paid; the rest is in the pop-up */
+  .group-fold td:nth-child(2), .group-fold td:nth-child(6) { display: none; }
+  .group-fold tr { padding: 8px 12px; margin-bottom: 8px; }
+  .group-fold table { padding: 8px; }
+  .fold > summary { flex-wrap: wrap; gap: 6px 12px; padding: 12px 14px; }
+  .fold-end { margin-inline-start: 0; }
+
+  /* pop-ups fill the screen, like an iPhone sheet */
+  .dialog, .dialog.small {
+    width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0;
+    padding: calc(16px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+  }
+  .form-grid, .form-grid.three { grid-template-columns: 1fr; }
+  .picker-row { flex-wrap: wrap; }
+  .dialog-actions { position: sticky; bottom: 0; background: var(--surface); padding-top: 10px; }
+  .dialog-actions .btn { flex: 1; justify-content: center; }
+}

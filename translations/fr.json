@@ -332,5 +332,6 @@
   "part_personal_tag": "Personnel",
   "report_declared_hint": "Paiements déclarés seulement : tous sauf les espèces sans reçu émis.",
   "report_left_out": "Hors de ce rapport (espèces sans reçu émis)",
-  "report_left_out_hint": "Émettez un reçu et le paiement entre dans le rapport."
+  "report_left_out_hint": "Émettez un reçu et le paiement entre dans le rapport.",
+  "more": "Plus"
 }

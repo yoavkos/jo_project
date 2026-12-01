@@ -332,5 +332,6 @@
   "part_personal_tag": "Personal",
   "report_declared_hint": "Declared payments only: every payment except cash without an issued receipt.",
   "report_left_out": "Not in this report (cash without an issued receipt)",
-  "report_left_out_hint": "Issue a receipt and the payment joins the report."
+  "report_left_out_hint": "Issue a receipt and the payment joins the report.",
+  "more": "More"
 }

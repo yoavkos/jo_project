@@ -8,6 +8,7 @@ import { type Lang, translate } from "../i18n";
 import { type Connection, QUIET_ERRORS, connect, forgetSignIn, hasToken, memoryMode, renewSilently } from "../session";
 import { ChangedElsewhere } from "../storage/sheets";
 import { Icon, type IconName } from "../ui/Icon";
+import { labelTables } from "../ui/cards";
 import { Logo } from "../ui/Logo";
 import { type App as AppValue, AppContext } from "./context";
 import { Dashboard } from "../screens/Dashboard";
@@ -18,6 +19,7 @@ import { Report } from "../screens/Report";
 import { Summaries } from "../screens/Summaries";
 import { Client, Clients, Lessons, Packages, Receipts } from "../screens/Private";
 import { Salary } from "../screens/Salary";
+import { More } from "./More";
 import { Settings } from "./Settings";
 import { Message, SignIn } from "./SignIn";
 
@@ -32,6 +34,15 @@ const SECTIONS: [string, string, IconName][] = [
   ["/report", "accountant_report", "report"],
 ];
 const RELOAD_AFTER_MS = 20_000;
+// the phone's bottom bar: the four most used screens, and "More" for the rest
+const TABBAR: [string, string, IconName][] = [
+  ["/", "dashboard", "home"],
+  ["/lessons", "lessons_tab", "lesson"],
+  ["/classes", "classes", "classes"],
+  ["/summary", "summaries", "chart"],
+  ["/more", "more", "more"],
+];
+const UNDER_MORE = ["/more", "/salary", "/expenses", "/report", "/settings"];
 
 type State = { step: "signin" | "loading" | "failed" } | { step: "ready"; connection: Connection };
 
@@ -53,6 +64,7 @@ function Screen({ path, title, soon }: { path: string; title: string; soon: stri
   const query = new URLSearchParams(search);
   if (page === "/") return <Dashboard />;
   if (page.startsWith("/settings")) return <Settings />;
+  if (page === "/more") return <More />;
   if (page === "/expenses") return <Expenses query={query} />;
   if (page === "/lessons") return <Lessons query={query} />;
   if (page === "/lessons/packages") return <Packages />;
@@ -77,6 +89,7 @@ export function App({ signInError }: { signInError: string | null }) {
   const [path, setPath] = useState(currentPath);
   const [, setVersion] = useState(0);
   const loadedAt = useRef(0);
+  const mainRef = useRef<HTMLElement>(null);
   const t = (key: string) => translate(lang, key);
   const problem = signInError && !QUIET_ERRORS.includes(signInError) ? signInError : null;
 
@@ -113,6 +126,9 @@ export function App({ signInError }: { signInError: string | null }) {
     addEventListener("hashchange", follow);
     return () => removeEventListener("hashchange", follow);
   }, []);
+
+  // phone: tables become cards, with each cell's column name
+  useEffect(() => (mainRef.current ? labelTables(mainRef.current) : undefined), [state.step]);
 
   // back to the front after a while: read the sheet again
   useEffect(() => {
@@ -194,10 +210,16 @@ export function App({ signInError }: { signInError: string | null }) {
         </div>
       </aside>
       <div class="page">
-        <main>
+        <main ref={mainRef}>
           <Screen path={path} title={t(section[1])} soon={t("coming_soon")} />
         </main>
       </div>
+      <nav class="tabbar">
+        {TABBAR.map(([href, key, icon]) => {
+          const active = href === "/more" ? UNDER_MORE.some((p) => path.startsWith(p)) : isActive(href);
+          return <a href={"#" + href} class={active ? "active" : ""}><Icon name={icon} size={22} /><span>{t(key)}</span></a>;
+        })}
+      </nav>
     </AppContext.Provider>
   );
 }
