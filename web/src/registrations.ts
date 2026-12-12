@@ -1,5 +1,5 @@
 // The registration form's answers (the Registrations tab) turned into a student or a client:
-// the details to pre-fill, and the group found by school + class (SPEC: the Forms inbox).
+// the details to pre-fill, and the group found by school + module (SPEC: the Forms inbox).
 import * as calc from "./calc";
 import type { CalcData, Rec } from "./calc";
 import * as classes from "./classes";
@@ -18,12 +18,13 @@ export function waiting(data: CalcData): Rec[] {
     .sort((a, b) => String(a.received).localeCompare(String(b.received)));
 }
 
-/** The school named in the answer, and its active group for the class (Kita …), when there is one. */
-export function matchGroup(data: CalcData, schoolName: unknown, grade: unknown): { school?: Rec; group?: Rec } {
+/** The school named in the answer, and its active group for the module, when there is one.
+ *  (The answer is kept in the "grade" column; the first answers named a class there, so grades match too.) */
+export function matchGroup(data: CalcData, schoolName: unknown, module: unknown): { school?: Rec; group?: Rec } {
   const school = (data.Schools ?? []).find((s) => same(s.name, schoolName));
   if (!school) return {};
-  const groups = classes.sortedGroups(data.Groups ?? [], school.id).filter((g) => g.active && same(g.grades, grade));
-  return { school, group: groups.length === 1 ? groups[0] : undefined }; // two groups for one class: she chooses
+  const groups = classes.sortedGroups(data.Groups ?? [], school.id).filter((g) => g.active && (same(g.level, module) || same(g.grades, module)));
+  return { school, group: groups.length === 1 ? groups[0] : undefined }; // two groups for one module: she chooses
 }
 
 /** A note keeping what the app has no field for: birth date, payment method, the parent's remarks. */

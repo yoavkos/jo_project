@@ -6,10 +6,10 @@ import { clientPrefill, matchGroup, studentPrefill, waiting } from "../src/regis
 const data: CalcData = {
   Schools: [{ id: 1, name: "Meron" }, { id: 2, name: "Arbel" }],
   Groups: [
-    { id: 10, school_id: 1, grades: "Kita א-ב", day: "sun", start_time: "15:30", active: true },
-    { id: 11, school_id: 1, grades: "Kita ג-ד", day: "sun", start_time: "14:45", active: true },
-    { id: 12, school_id: 2, grades: "Kita א-ב", day: "mon", start_time: "16:00", active: true },
-    { id: 13, school_id: 2, grades: "Kita א-ב", day: "wed", start_time: "16:00", active: true },
+    { id: 10, school_id: 1, grades: "Kita א-ב", level: "Module 1", day: "sun", start_time: "15:30", active: true },
+    { id: 11, school_id: 1, grades: "Kita ג-ד", level: "Module 2", day: "sun", start_time: "14:45", active: true },
+    { id: 12, school_id: 2, grades: "Kita א-ב", level: "Module 1", day: "mon", start_time: "16:00", active: true },
+    { id: 13, school_id: 2, grades: "Kita ג-ד", level: "Module 1", day: "wed", start_time: "16:00", active: true },
   ],
   Registrations: [
     { id: 2, received: "2026-12-12T16:25:26", status: "new", child: "Noa" },
@@ -23,16 +23,17 @@ describe("registrations", () => {
     expect(waiting(data).map((r) => r.child)).toEqual(["Adi", "Noa"]);
   });
 
-  it("finds the group by school and class, ignoring case and spaces", () => {
-    expect(matchGroup(data, " meron ", "Kita ג-ד").group?.id).toBe(11);
-    expect(matchGroup(data, "Meron", "Kita ה-ו")).toEqual({ school: data.Schools![0], group: undefined });
-    expect(matchGroup(data, "Arbel", "Kita א-ב").group).toBeUndefined(); // two groups: she chooses
-    expect(matchGroup(data, "Unknown", "Kita א-ב")).toEqual({});
+  it("finds the group by school and module, ignoring case and spaces", () => {
+    expect(matchGroup(data, " meron ", "module 2").group?.id).toBe(11);
+    expect(matchGroup(data, "Meron", "Kita ג-ד").group?.id).toBe(11); // an early answer, by class
+    expect(matchGroup(data, "Meron", "Module 6")).toEqual({ school: data.Schools![0], group: undefined });
+    expect(matchGroup(data, "Arbel", "Module 1").group).toBeUndefined(); // two groups: she chooses
+    expect(matchGroup(data, "Unknown", "Module 1")).toEqual({});
   });
 
   it("pre-fills a student for both semesters of the school year, keeping birth date and payment in the note", () => {
     const registration = { child: "Adi Cohen", parent: "Dana", phone: "054", email: "d@x.com", address: null, birth: "2019-03-02",
-                           payment: "Chèques", notes: "", school: "Meron", grade: "Kita א-ב" };
+                           payment: "Chèques", notes: "", school: "Meron", grade: "Module 1" };
     const prefill = studentPrefill(data, registration, "2026-12-12", { birth: "Born", payment: "Payment", notes: "Notes" });
     expect(prefill).toMatchObject({ schoolId: 1, groupId: 10, semesters: ["2026-S1", "2026-S2"] });
     expect(prefill.student).toMatchObject({ name: "Adi Cohen", parent: "Dana", phone: "054", email: "d@x.com",

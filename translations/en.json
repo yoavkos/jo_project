@@ -352,6 +352,7 @@
   "reg_notes": "Parent's notes",
   "reg_when": "Wished times",
   "reg_level": "Level",
-  "reg_no_group": "No active group for this school and class yet: choose one, or add it first.",
-  "reg_setup": "Answers come here from the registration form once its script is connected (forms/README.md)."
+  "reg_no_group": "No active group for this school and module yet: choose one, or add it first.",
+  "reg_setup": "Answers come here from the registration form once its script is connected (forms/README.md).",
+  "reg_restore": "Put back in the list"
 }

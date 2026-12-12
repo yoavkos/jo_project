@@ -352,6 +352,7 @@
   "reg_notes": "Remarques du parent",
   "reg_when": "Horaires souhaités",
   "reg_level": "Niveau",
-  "reg_no_group": "Pas encore de groupe actif pour cette école et cette classe : choisissez-en un, ou ajoutez-le d'abord.",
-  "reg_setup": "Les réponses arrivent ici depuis le formulaire d'inscription une fois son script connecté (forms/README.md)."
+  "reg_no_group": "Pas encore de groupe actif pour cette école et ce module : choisissez-en un, ou ajoutez-le d'abord.",
+  "reg_setup": "Les réponses arrivent ici depuis le formulaire d'inscription une fois son script connecté (forms/README.md).",
+  "reg_restore": "Remettre dans la liste"
 }

@@ -28,8 +28,7 @@ https://yoavkos.github.io/jo_project/
 ## 2. Her starting data
 5. **Classes → Schools:** her schools (Meron, Arbel, …).
 6. **Classes → Groups:** each group with its school, day, hours and price per semester.
-   - Write the **grades** exactly as the form's classes: `Kita א-ב`, `Kita ג-ד`, `Kita ה-ו`.
-   - The app finds a registration's group by school + grades.
+   - Choose the group's **module** (1 to 6): the app finds a registration's group by school + module.
    - A year price of ₪2,200 is ₪1,100 per semester.
 7. **Students:** her current class students, with their semesters (and **Classes → Class management** to mark who paid).
 8. **Private lessons → Client database:** her private clients.
@@ -66,4 +65,4 @@ https://yoavkos.github.io/jo_project/
 ## If something goes wrong
 - **Signed out or nothing loads:** open the app again and sign in. Her data is safe in her Drive.
 - **"Changed on another device":** the app reloads the latest data. Do the change again.
-- **A registration has no group:** create the group with the same school and grades, then press **Add** again.
+- **A registration has no group:** create the group with the same school and module, then press **Add** again.

@@ -1,6 +1,7 @@
 // Registrations: the registration form's answers (copied into the Registrations tab by the form's
 // script). Each one can be added as a class student or a private client — the pop-up opens with the
-// details filled in — or dismissed. The handled ones stay, out of the way.
+// details filled in — or dismissed. The handled ones stay, out of the way, and a
+// dismissed one can be put back.
 import { useState } from "preact/hooks";
 import { useApp } from "../app/context";
 import type { CalcData, Rec } from "../calc";
@@ -55,6 +56,9 @@ export function Registrations() {
             <button class="btn primary" onClick={() => setAdding(r)}>{t(forClass ? "reg_add_student" : "reg_add_client")}</button>
             <button class="btn" onClick={() => mark(r, "dismissed")}>{t("reg_dismiss")}</button>
           </div>
+        )}
+        {r.status === "dismissed" && (
+          <div class="head-actions"><button class="btn" onClick={() => mark(r, "new")}>{t("reg_restore")}</button></div>
         )}
       </section>
     );

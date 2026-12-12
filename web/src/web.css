@@ -110,12 +110,41 @@
   .dialog-actions .btn { flex: 1; justify-content: center; }
 }
 
+/* --- The menu as a French school notebook ------------------------------------------------
+   Ruled lines, a pink margin with the icons in it, and the open page marked with a highlighter.
+   After the phone rules on purpose: it restyles the bottom bar and the More list too. */
+:root { --rule: #dde3f2; --margin-line: #eeb0c1; --marker: #f9cfdb; }
+.sidebar { padding-inline: 0; overflow-y: auto; }
+.sidebar .brand { padding-bottom: 18px; }
+.nav { gap: 0; border-top: 1px solid var(--rule); }
+.nav, .more-list {
+  background: linear-gradient(var(--margin-line), var(--margin-line)) 50px 0 / 1.5px 100% no-repeat, var(--surface);
+}
+.nav { --line: 42px; }
+.more-list { --line: 54px; overflow: hidden; }
+.nav a, .nav-link, .more-list a { height: var(--line, 42px); padding: 0 14px 0 17px; gap: 22px; border: none; border-radius: 0; }
+.nav a, .more-list a:not(:last-child) { border-bottom: 1px solid var(--rule); }
+.nav a, .nav-link { color: #545a6b; }
+.nav a:hover, .nav-link:hover, .nav a.active, .nav-link.active { background: none; color: var(--logo-ink); }
+.nav a.active, .nav-link.active, .tabbar a.active { font-weight: 700; color: var(--logo-ink); }
+.nav-name { padding: 1px 8px; margin-inline-start: -2px; }
+.nav a.active .nav-name, .nav-link.active .nav-name {
+  background: var(--marker); border-radius: 11px 4px 9px 3px / 5px 10px 4px 9px; /* a hand-drawn stroke, not a pill */
+}
+.nav .icon, .nav-link .icon, .more-list .icon { color: var(--logo-ink); opacity: 0.75; }
+.nav a.active .icon, .nav-link.active .icon { opacity: 1; }
+.sidebar-bottom { border-top: none; padding-inline: 0; }
+.sidebar-bottom .language { margin: 0 16px; }
+.tabbar { border-top: 1px solid var(--margin-line); }
+.tabbar .nav-name { padding: 0 6px; margin: 0; white-space: nowrap; }
+.tabbar a.active .nav-name { background: var(--marker); border-radius: 9px 4px 8px 3px / 5px 8px 4px 7px; }
+
 /* Registrations */
 .registration { margin-bottom: 14px; }
 .registration.handled { opacity: 0.65; }
 .registration-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 10px; font-size: 16px; }
 .registration-head small { margin-inline-start: auto; }
 .registration .details { margin-bottom: 12px; }
-.nav-count { margin-inline-start: auto; background: var(--accent); color: white; border-radius: 999px; font-size: 11px; font-weight: 700; padding: 1px 7px; }
+.nav-count { margin-inline-start: auto; background: var(--logo-ink); color: white; border-radius: 999px; font-size: 11px; font-weight: 700; padding: 1px 7px; }
 .tabbar a { position: relative; }
-.tabbar .nav-count { position: absolute; top: 0; inset-inline-end: 22%; margin: 0; }
+.tabbar .nav-count { position: absolute; top: -2px; inset-inline-end: 8%; margin: 0; }

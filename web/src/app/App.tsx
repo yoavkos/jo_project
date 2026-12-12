@@ -200,13 +200,13 @@ export function App({ signInError }: { signInError: string | null }) {
         {memoryMode() && <span class="chip warn test-mode">{t("test_mode")}</span>}
         <nav class="nav">
           {SECTIONS.map(([href, key, icon]) => (
-            <a href={"#" + href} class={isActive(href) ? "active" : ""}><Icon name={icon} /><span>{t(key)}</span>
+            <a href={"#" + href} class={isActive(href) ? "active" : ""}><Icon name={icon} /><span class="nav-name">{t(key)}</span>
               {href === "/registrations" && newRegistrations > 0 && <span class="nav-count">{newRegistrations}</span>}</a>
           ))}
         </nav>
         <div class="sidebar-bottom">
           <a href="#/settings" class={"nav-link " + (path.startsWith("/settings") ? "active" : "")}>
-            <Icon name="settings" /><span>{t("settings")}</span>
+            <Icon name="settings" /><span class="nav-name">{t("settings")}</span>
           </a>
           <div class="language">
             {(["en", "fr"] as Lang[]).map((code) => (
@@ -224,7 +224,7 @@ export function App({ signInError }: { signInError: string | null }) {
       <nav class="tabbar">
         {TABBAR.map(([href, key, icon]) => {
           const active = href === "/more" ? UNDER_MORE.some((p) => path.startsWith(p)) : isActive(href);
-          return <a href={"#" + href} class={active ? "active" : ""}><Icon name={icon} size={22} /><span>{t(key)}</span>
+          return <a href={"#" + href} class={active ? "active" : ""}><Icon name={icon} size={22} /><span class="nav-name">{t(key)}</span>
             {href === "/more" && newRegistrations > 0 && <span class="nav-count">{newRegistrations}</span>}</a>;
         })}
       </nav>

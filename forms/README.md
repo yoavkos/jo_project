@@ -23,7 +23,14 @@ handover.
    - **Edit the form**: to look at it or change texts.
    - **Responses sheet**: answers arrive here.
 
-Every run makes a **new** form. To start over, delete the old form and sheet from Drive.
+Every run of `createForm` makes a **new** form. To start over, delete the old form and sheet from Drive.
+
+## Change the form you already have
+After a change in the script, run `updateForm` instead. It rebuilds the questions in the same form:
+the link for parents, the connection to the app and the form's school list all stay. Other changes made
+by hand in the Forms editor are replaced by what the script says.
+
+If you paste a newer copy of the script, fill in `appSheet` again before running.
 
 ## Connect it to the app (once, after the form exists)
 The app can see only its own sheet, so the script copies each answer into the app sheet's
@@ -41,5 +48,5 @@ The form and the app's sheet must be in the same Google account: yours for now, 
 ## Rules once parents use it
 - **Don't rename questions.** Each question becomes a column the app reads.
 - **A new school:** in the form editor, add it to the **École** list, spelled exactly as in the app.
-- **A new class range:** add it to the **Classe** list, and use the same name for the group's grades in the app (for example `Kita ג-ד`).
-- **The app finds the group** by school + class. The day, the hours and the price come from the group in the app, not from the form.
+- **The modules** are `Module 1` to `Module 6`, as in the app. To explain what each one teaches, fill in its `about` in `CONFIG` and run `updateForm`.
+- **The app finds the group** by school + module. When a school has two groups with the same module, she chooses. The day, the hours and the price come from the group in the app, not from the form.

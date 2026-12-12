@@ -3,29 +3,40 @@
  *
  * General on purpose: nothing in it is tied to one school. The school is one drop-down list, and a
  * new school is just a new choice added in the Forms editor — no code, no new form. The app finds
- * the child's group by school + class (Kita); the group's day, hours and price live in the app.
+ * the child's group by school + module; the group's day, hours and price live in the app.
  *
  *   1. The child and the parent      -> a student (classes) or a client (private lessons)
  *   2. "Registration for": a class at school / private lessons
- *   3. Class: school, class (Kita), payment method.   Private: preferred days and level
+ *   3. Class: school, module, payment method.   Private: preferred days, hours and level
  *   4. Notes and the conditions to accept
  *
- * How to run: see forms/README.md. Each run makes a NEW form (it never edits an old one).
+ * How to run: see forms/README.md. createForm makes a NEW form; updateForm rebuilds the questions of
+ * the form you already have, so its link, its answers and the app's connection stay the same.
  */
 
 const CONFIG = {
-  // For connectToApp: the app's sheet (Settings → "Open it in Google Sheets" — copy that address)
-  // and, if the form was made before this version of the script, the form's edit address.
+  // The app's sheet (Settings → "Open it in Google Sheets" — copy that address). The script remembers
+  // it after one run. "form" is only for a form the script doesn't know: its edit address.
   appSheet: "",
   form: "",
   title: "Inscription — Cours de français",
   // The school list starts with one example choice (Forms needs at least one): replace it with the
   // real schools in the Forms editor, spelled exactly as in the app.
   schools: ["École 1 (à modifier)"],
-  // The classes parents choose from; the app's groups use the same names.
-  classes: ["Kita א-ב", "Kita ג-ד", "Kita ה-ו"],
-  // The payment methods, as the app knows them.
-  payments: ["Chèques", "Espèces", "Virement bancaire", "Bit", "PayBox"],
+  // The modules, named as in the app. "about" is for later: what the module teaches. The ones that are
+  // filled in show under the question; the empty ones are left out.
+  modules: [
+    { name: "Module 1", about: "" },
+    { name: "Module 2", about: "" },
+    { name: "Module 3", about: "" },
+    { name: "Module 4", about: "" },
+    { name: "Module 5", about: "" },
+    { name: "Module 6", about: "" },
+  ],
+  payments: ["Chèques", "Espèces", "Virement bancaire", "PayBox"],
+  // Private lessons: the days to tick, and the hours in each drop-down (the whole day, on the hour).
+  days: ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi"],
+  hours: Array.from({ length: 24 }, (_, hour) => String(hour).padStart(2, "0") + ":00"),
   conditions: [
     "Inscription annuelle (septembre à juin) ; les horaires et le tarif du groupe sont communiqués à l'inscription.",
     "Ouverture d'un groupe à partir de 8 élèves ; sinon le paiement est annulé.",
@@ -51,9 +62,11 @@ const TEXT = {
   kindClass: "Hug (cours à l'école)",
   kindPrivate: "Cours particuliers",
   school: "École",
-  grade: "Classe",
+  module: "Module",
   payment: "Mode de paiement",
-  privateWhen: "Jours et horaires souhaités",
+  privateDays: "Jours souhaités",
+  // Forms can't add a question on demand, so there are three drop-downs; only the first is required
+  privateHours: ["Heure souhaitée", "Autre heure souhaitée (facultatif)", "Encore une autre heure (facultatif)"],
   privateLevel: "Niveau / classe",
   notes: "Remarques",
   consent: "Conditions",
@@ -64,8 +77,8 @@ function bullets(lines) {
   return lines.map((line) => "• " + line).join("\n");
 }
 
-function createForm() {
-  const form = FormApp.create(CONFIG.title);
+/** Write all the questions into an empty form. */
+function fillForm(form, schools) {
   form.setDescription(
     "Cours de français pour enfants francophones.\n" +
     "Lecture et écriture selon la méthode syllabique, avec des activités et des jeux.\n" +
@@ -86,14 +99,17 @@ function createForm() {
 
   // 3a. Class at school
   const classPage = form.addPageBreakItem().setTitle(TEXT.kindClass);
-  form.addListItem().setTitle(TEXT.school).setRequired(true).setChoiceValues(CONFIG.schools);
-  form.addListItem().setTitle(TEXT.grade).setRequired(true).setChoiceValues(CONFIG.classes);
+  form.addListItem().setTitle(TEXT.school).setRequired(true).setChoiceValues(schools);
+  form.addListItem().setTitle(TEXT.module).setRequired(true).setChoiceValues(CONFIG.modules.map((m) => m.name))
+    .setHelpText(CONFIG.modules.filter((m) => m.about).map((m) => `${m.name} : ${m.about}`).join("\n"));
   form.addMultipleChoiceItem().setTitle(TEXT.payment).setRequired(true).setChoiceValues(CONFIG.payments);
 
   // 3b. Private lessons
   const privatePage = form.addPageBreakItem().setTitle(TEXT.kindPrivate)
     .setHelpText(bullets(CONFIG.privateConditions));
-  form.addParagraphTextItem().setTitle(TEXT.privateWhen);
+  form.addCheckboxItem().setTitle(TEXT.privateDays).setRequired(true).setChoiceValues(CONFIG.days);
+  TEXT.privateHours.forEach((title, i) =>
+    form.addListItem().setTitle(title).setRequired(i === 0).setChoiceValues(CONFIG.hours));
   form.addTextItem().setTitle(TEXT.privateLevel);
 
   // 4. Notes and conditions — everyone ends here
@@ -105,6 +121,11 @@ function createForm() {
   // so this one makes the class page jump over the private page, straight to the end.
   kind.setChoices([kind.createChoice(TEXT.kindClass, classPage), kind.createChoice(TEXT.kindPrivate, privatePage)]);
   privatePage.setGoToPage(lastPage);
+}
+
+function createForm() {
+  const form = FormApp.create(CONFIG.title);
+  fillForm(form, CONFIG.schools);
 
   // The responses sheet, in the same Drive
   const sheet = SpreadsheetApp.create(`${CONFIG.title} (réponses)`);
@@ -114,6 +135,20 @@ function createForm() {
   Logger.log("Form for parents:  " + form.getPublishedUrl());
   Logger.log("Edit the form:     " + form.getEditUrl());
   Logger.log("Responses sheet:   " + sheet.getUrl());
+}
+
+/** Rebuild the questions of the form you already have, after a change in this script. Same link, same
+ *  connection to the app, and the school list as it is now in the form. Other changes made by hand in
+ *  the Forms editor are replaced by what this script says. */
+function updateForm() {
+  appSheetAddress(); // first, so a missing address stops here and the form isn't touched
+  const form = theForm();
+  const schoolItem = form.getItems(FormApp.ItemType.LIST).find((item) => item.getTitle() === TEXT.school);
+  const schools = schoolItem ? schoolItem.asListItem().getChoices().map((choice) => choice.getValue()) : CONFIG.schools;
+  while (form.getItems().length) form.deleteItem(0); // from the top: a page can't go while a choice still leads to it
+  fillForm(form, schools);
+  Logger.log("Updated. Schools kept: " + schools.join(", "));
+  Logger.log("Form for parents:  " + form.getPublishedUrl());
 }
 
 // --- Sending the answers to the app ------------------------------------------------------------
@@ -126,20 +161,30 @@ const APP_COLUMNS = ["id", "received", "email", "child", "birth", "parent", "pho
                      "payment", "private_when", "private_level", "notes", "status", "record_id"];
 const FROM_QUESTION = {
   [TEXT.child]: "child", [TEXT.birth]: "birth", [TEXT.parent]: "parent", [TEXT.phone]: "phone", [TEXT.address]: "address",
-  [TEXT.kind]: "kind", [TEXT.school]: "school", [TEXT.grade]: "grade", [TEXT.payment]: "payment",
-  [TEXT.privateWhen]: "private_when", [TEXT.privateLevel]: "private_level", [TEXT.notes]: "notes",
+  [TEXT.kind]: "kind", [TEXT.school]: "school", [TEXT.module]: "grade", [TEXT.payment]: "payment",
+  [TEXT.privateLevel]: "private_level", [TEXT.notes]: "notes",
 };
 
 function theForm() {
   const id = PropertiesService.getScriptProperties().getProperty("formId");
   if (id) return FormApp.openById(id);
   if (CONFIG.form) return FormApp.openByUrl(CONFIG.form);
+  const trigger = ScriptApp.getProjectTriggers().find((t) => t.getHandlerFunction() === "sendToApp"); // already connected
+  if (trigger) return FormApp.openById(trigger.getTriggerSourceId());
   throw new Error("Put the form's edit address in CONFIG.form (or run createForm first).");
 }
 
+/** The app's sheet address: from CONFIG, or remembered from an earlier run. */
+function appSheetAddress() {
+  const saved = PropertiesService.getScriptProperties();
+  if (CONFIG.appSheet) saved.setProperty("appSheet", CONFIG.appSheet);
+  const address = CONFIG.appSheet || saved.getProperty("appSheet");
+  if (!address) throw new Error("Put the app's sheet address in CONFIG.appSheet.");
+  return address;
+}
+
 function appTab() {
-  if (!CONFIG.appSheet) throw new Error("Put the app's sheet address in CONFIG.appSheet.");
-  const book = SpreadsheetApp.openByUrl(CONFIG.appSheet);
+  const book = SpreadsheetApp.openByUrl(appSheetAddress());
   const tab = book.getSheetByName(APP_TAB) || book.insertSheet(APP_TAB);
   if (tab.getLastRow() === 0) {
     tab.appendRow(APP_COLUMNS);
@@ -154,10 +199,17 @@ function appTab() {
 function rowOf(response) {
   const row = { id: response.getTimestamp().getTime(), email: response.getRespondentEmail() || "", status: "new", record_id: "",
                 received: Utilities.formatDate(response.getTimestamp(), Session.getScriptTimeZone(), "yyyy-MM-dd'T'HH:mm:ss") };
+  const hours = [];
+  let days = "";
   response.getItemResponses().forEach((answer) => {
-    const column = FROM_QUESTION[answer.getItem().getTitle()];
-    if (column) row[column] = String(answer.getResponse()); // a date answer is already "yyyy-mm-dd"
+    const title = answer.getItem().getTitle();
+    const value = [].concat(answer.getResponse()).join(", "); // ticked boxes come as a list; a date is already "yyyy-mm-dd"
+    const column = FROM_QUESTION[title];
+    if (column) row[column] = value;
+    else if (title === TEXT.privateDays) days = value;
+    else if (TEXT.privateHours.includes(title) && value && !hours.includes(value)) hours.push(value);
   });
+  row.private_when = [days, hours.join(", ")].filter(Boolean).join(" · "); // "Dimanche, Mardi · 16:00, 17:00"
   return APP_COLUMNS.map((column) => (row[column] === undefined ? "" : row[column]));
 }
 
