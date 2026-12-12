@@ -46,6 +46,7 @@ export function Registrations() {
             <dt>{t("reg_payment")}</dt><dd>{r.payment || "—"}</dd>
           </> : <>
             {r.private_when && <><dt>{t("reg_when")}</dt><dd>{r.private_when}</dd></>}
+            {r.payment && <><dt>{t("reg_payment")}</dt><dd>{r.payment}</dd></>}
             {r.private_level && <><dt>{t("reg_level")}</dt><dd>{r.private_level}</dd></>}
           </>}
           {r.notes && <><dt>{t("reg_notes")}</dt><dd>{r.notes}</dd></>}

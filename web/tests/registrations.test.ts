@@ -40,9 +40,9 @@ describe("registrations", () => {
                                             note: "Born: 2019-03-02 · Payment: Chèques" });
   });
 
-  it("pre-fills a client with the wished times and level in the note", () => {
-    const client = clientPrefill({ child: "Noa", private_when: "Tuesday afternoon", private_level: "CE1" },
-                                 { birth: "Born", when: "When", level: "Level", notes: "Notes" });
-    expect(client).toMatchObject({ name: "Noa", note: "When: Tuesday afternoon · Level: CE1" });
+  it("pre-fills a client with the wished times, payment and level in the note", () => {
+    const client = clientPrefill({ child: "Noa", private_when: "Dimanche 16:00, Mardi 17:00", payment: "PayBox", private_level: "CE1" },
+                                 { birth: "Born", when: "When", payment: "Payment", level: "Level", notes: "Notes" });
+    expect(client).toMatchObject({ name: "Noa", note: "When: Dimanche 16:00, Mardi 17:00 · Payment: PayBox · Level: CE1" });
   });
 });

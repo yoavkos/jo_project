@@ -7,7 +7,7 @@
  *
  *   1. The child and the parent      -> a student (classes) or a client (private lessons)
  *   2. "Registration for": a class at school / private lessons
- *   3. Class: school, module, payment method.   Private: preferred days, hours and level
+ *   3. Class: school, module, payment method.   Private: preferred days and hours, payment, level
  *   4. Notes and the conditions to accept
  *
  * How to run: see forms/README.md. createForm makes a NEW form; updateForm rebuilds the questions of
@@ -34,7 +34,10 @@ const CONFIG = {
     { name: "Module 6", about: "" },
   ],
   payments: ["Chèques", "Espèces", "Virement bancaire", "PayBox"],
-  // Private lessons: the days to tick, and the hours in each drop-down (the whole day, on the hour).
+  // Private lessons, as in her contract. The hours are the whole day, on the hour; a parent can give up
+  // to "slots" wishes of one day + one hour.
+  privatePayments: ["PayBox", "Virement bancaire", "TWINT", "Espèces"],
+  slots: 5,
   days: ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi"],
   hours: Array.from({ length: 24 }, (_, hour) => String(hour).padStart(2, "0") + ":00"),
   conditions: [
@@ -64,9 +67,11 @@ const TEXT = {
   school: "École",
   module: "Module",
   payment: "Mode de paiement",
-  privateDays: "Jours souhaités",
-  // Forms can't add a question on demand, so there are three drop-downs; only the first is required
-  privateHours: ["Heure souhaitée", "Autre heure souhaitée (facultatif)", "Encore une autre heure (facultatif)"],
+  day: "Jour souhaité",
+  hour: "Heure souhaitée",
+  another: "Ajouter un autre jour et une autre heure ?",
+  anotherYes: "➕ Oui, ajouter",
+  anotherNo: "Non, continuer",
   privateLevel: "Niveau / classe",
   notes: "Remarques",
   consent: "Conditions",
@@ -105,11 +110,19 @@ function fillForm(form, schools) {
   form.addMultipleChoiceItem().setTitle(TEXT.payment).setRequired(true).setChoiceValues(CONFIG.payments);
 
   // 3b. Private lessons
-  const privatePage = form.addPageBreakItem().setTitle(TEXT.kindPrivate)
-    .setHelpText(bullets(CONFIG.privateConditions));
-  form.addCheckboxItem().setTitle(TEXT.privateDays).setRequired(true).setChoiceValues(CONFIG.days);
-  TEXT.privateHours.forEach((title, i) =>
-    form.addListItem().setTitle(title).setRequired(i === 0).setChoiceValues(CONFIG.hours));
+  // Forms has no "+" button: each page asks for one day and hour, then whether to add another, which
+  // leads to the next page like it. "No" goes on to the payment.
+  const slots = Array.from({ length: CONFIG.slots }, (_, i) => {
+    const page = form.addPageBreakItem().setTitle(i ? `${TEXT.kindPrivate} — choix ${i + 1}` : TEXT.kindPrivate);
+    if (!i) page.setHelpText(bullets(CONFIG.privateConditions));
+    form.addMultipleChoiceItem().setTitle(TEXT.day).setRequired(true).setChoiceValues(CONFIG.days);
+    form.addListItem().setTitle(TEXT.hour).setRequired(true).setChoiceValues(CONFIG.hours);
+    const another = i < CONFIG.slots - 1 ? form.addMultipleChoiceItem().setTitle(TEXT.another).setRequired(true) : null;
+    return { page, another };
+  });
+  const privatePage = slots[0].page;
+  const paymentPage = form.addPageBreakItem().setTitle(TEXT.kindPrivate);
+  form.addMultipleChoiceItem().setTitle(TEXT.payment).setRequired(true).setChoiceValues(CONFIG.privatePayments);
   form.addTextItem().setTitle(TEXT.privateLevel);
 
   // 4. Notes and conditions — everyone ends here
@@ -121,6 +134,10 @@ function fillForm(form, schools) {
   // so this one makes the class page jump over the private page, straight to the end.
   kind.setChoices([kind.createChoice(TEXT.kindClass, classPage), kind.createChoice(TEXT.kindPrivate, privatePage)]);
   privatePage.setGoToPage(lastPage);
+  slots.forEach(({ another }, i) => {
+    if (another) another.setChoices([another.createChoice(TEXT.anotherYes, slots[i + 1].page),
+                                     another.createChoice(TEXT.anotherNo, paymentPage)]);
+  });
 }
 
 function createForm() {
@@ -199,17 +216,16 @@ function appTab() {
 function rowOf(response) {
   const row = { id: response.getTimestamp().getTime(), email: response.getRespondentEmail() || "", status: "new", record_id: "",
                 received: Utilities.formatDate(response.getTimestamp(), Session.getScriptTimeZone(), "yyyy-MM-dd'T'HH:mm:ss") };
-  const hours = [];
-  let days = "";
+  const wishes = []; // "Dimanche 16:00", one per page filled in
   response.getItemResponses().forEach((answer) => {
     const title = answer.getItem().getTitle();
     const value = [].concat(answer.getResponse()).join(", "); // ticked boxes come as a list; a date is already "yyyy-mm-dd"
     const column = FROM_QUESTION[title];
     if (column) row[column] = value;
-    else if (title === TEXT.privateDays) days = value;
-    else if (TEXT.privateHours.includes(title) && value && !hours.includes(value)) hours.push(value);
+    else if (title === TEXT.day) wishes.push(value);
+    else if (title === TEXT.hour) wishes[wishes.length - 1] += " " + value; // the hour follows its day
   });
-  row.private_when = [days, hours.join(", ")].filter(Boolean).join(" · "); // "Dimanche, Mardi · 16:00, 17:00"
+  row.private_when = wishes.join(", ");
   return APP_COLUMNS.map((column) => (row[column] === undefined ? "" : row[column]));
 }
 

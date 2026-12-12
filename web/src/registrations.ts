@@ -49,9 +49,9 @@ export function studentPrefill(data: CalcData, registration: Rec, today: string,
 }
 
 /** The client pop-up's starting details. */
-export function clientPrefill(registration: Rec, labels: { birth: string; when: string; level: string; notes: string }) {
+export function clientPrefill(registration: Rec, labels: { birth: string; when: string; payment: string; level: string; notes: string }) {
   return { name: registration.child, parent: registration.parent, phone: registration.phone, email: registration.email,
            address: registration.address, active: true,
-           note: noteOf([[labels.birth, registration.birth], [labels.when, registration.private_when],
+           note: noteOf([[labels.birth, registration.birth], [labels.when, registration.private_when], [labels.payment, registration.payment],
                          [labels.level, registration.private_level], [labels.notes, registration.notes]]) };
 }
