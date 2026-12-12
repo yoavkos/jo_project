@@ -14,6 +14,10 @@
  */
 
 const CONFIG = {
+  // For connectToApp: the app's sheet (Settings → "Open it in Google Sheets" — copy that address)
+  // and, if the form was made before this version of the script, the form's edit address.
+  appSheet: "",
+  form: "",
   title: "Inscription — Cours de français",
   // The school list starts with one example choice (Forms needs at least one): replace it with the
   // real schools in the Forms editor, spelled exactly as in the app.
@@ -106,7 +110,70 @@ function createForm() {
   const sheet = SpreadsheetApp.create(`${CONFIG.title} (réponses)`);
   form.setDestination(FormApp.DestinationType.SPREADSHEET, sheet.getId());
 
+  PropertiesService.getScriptProperties().setProperty("formId", form.getId()); // for connectToApp
   Logger.log("Form for parents:  " + form.getPublishedUrl());
   Logger.log("Edit the form:     " + form.getEditUrl());
   Logger.log("Responses sheet:   " + sheet.getUrl());
+}
+
+// --- Sending the answers to the app ------------------------------------------------------------
+// The app can only see its own sheet, so each answer is copied into that sheet's "Registrations"
+// tab, with the columns the app expects. Run connectToApp once (it also copies earlier answers);
+// from then on every new answer is copied by itself.
+
+const APP_TAB = "Registrations";
+const APP_COLUMNS = ["id", "received", "email", "child", "birth", "parent", "phone", "address", "kind", "school", "grade",
+                     "payment", "private_when", "private_level", "notes", "status", "record_id"];
+const FROM_QUESTION = {
+  [TEXT.child]: "child", [TEXT.birth]: "birth", [TEXT.parent]: "parent", [TEXT.phone]: "phone", [TEXT.address]: "address",
+  [TEXT.kind]: "kind", [TEXT.school]: "school", [TEXT.grade]: "grade", [TEXT.payment]: "payment",
+  [TEXT.privateWhen]: "private_when", [TEXT.privateLevel]: "private_level", [TEXT.notes]: "notes",
+};
+
+function theForm() {
+  const id = PropertiesService.getScriptProperties().getProperty("formId");
+  if (id) return FormApp.openById(id);
+  if (CONFIG.form) return FormApp.openByUrl(CONFIG.form);
+  throw new Error("Put the form's edit address in CONFIG.form (or run createForm first).");
+}
+
+function appTab() {
+  if (!CONFIG.appSheet) throw new Error("Put the app's sheet address in CONFIG.appSheet.");
+  const book = SpreadsheetApp.openByUrl(CONFIG.appSheet);
+  const tab = book.getSheetByName(APP_TAB) || book.insertSheet(APP_TAB);
+  if (tab.getLastRow() === 0) {
+    tab.appendRow(APP_COLUMNS);
+    tab.setFrozenRows(1);
+  }
+  // everything but the id stays text: Sheets would otherwise drop a phone's leading 0 and turn dates into date cells
+  tab.getRange(1, 2, tab.getMaxRows(), APP_COLUMNS.length - 1).setNumberFormat("@");
+  return tab;
+}
+
+/** One answer as a row of the app's Registrations tab. */
+function rowOf(response) {
+  const row = { id: response.getTimestamp().getTime(), email: response.getRespondentEmail() || "", status: "new", record_id: "",
+                received: Utilities.formatDate(response.getTimestamp(), Session.getScriptTimeZone(), "yyyy-MM-dd'T'HH:mm:ss") };
+  response.getItemResponses().forEach((answer) => {
+    const column = FROM_QUESTION[answer.getItem().getTitle()];
+    if (column) row[column] = String(answer.getResponse()); // a date answer is already "yyyy-mm-dd"
+  });
+  return APP_COLUMNS.map((column) => (row[column] === undefined ? "" : row[column]));
+}
+
+/** Run once: copy the answers so far, and copy every new answer from now on. */
+function connectToApp() {
+  const form = theForm();
+  const tab = appTab();
+  const known = new Set(tab.getRange(1, 1, tab.getLastRow(), 1).getValues().map((cells) => String(cells[0])));
+  const rows = form.getResponses().map(rowOf).filter((row) => !known.has(String(row[0])));
+  if (rows.length) tab.getRange(tab.getLastRow() + 1, 1, rows.length, APP_COLUMNS.length).setValues(rows);
+  ScriptApp.getProjectTriggers().filter((t) => t.getHandlerFunction() === "sendToApp").forEach((t) => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger("sendToApp").forForm(form).onFormSubmit().create();
+  Logger.log(`Connected. ${rows.length} earlier answer(s) copied; new answers will be copied by themselves.`);
+}
+
+/** Runs by itself on every new answer. */
+function sendToApp(event) {
+  appTab().appendRow(rowOf(event.response));
 }

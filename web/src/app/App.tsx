@@ -8,6 +8,9 @@ import { type Lang, translate } from "../i18n";
 import { type Connection, QUIET_ERRORS, connect, forgetSignIn, hasToken, memoryMode, renewSilently } from "../session";
 import { ChangedElsewhere } from "../storage/sheets";
 import { Icon, type IconName } from "../ui/Icon";
+import type { CalcData } from "../calc";
+import { waiting } from "../registrations";
+import { Registrations } from "../screens/Registrations";
 import { labelTables } from "../ui/cards";
 import { Logo } from "../ui/Logo";
 import { type App as AppValue, AppContext } from "./context";
@@ -28,6 +31,7 @@ const SECTIONS: [string, string, IconName][] = [
   ["/", "dashboard", "home"],
   ["/lessons", "lessons", "lesson"],
   ["/classes", "classes", "classes"],
+  ["/registrations", "registrations", "inbox"],
   ["/salary", "salary", "salary"],
   ["/expenses", "expenses", "expense"],
   ["/summary", "summaries", "chart"],
@@ -42,7 +46,7 @@ const TABBAR: [string, string, IconName][] = [
   ["/summary", "summaries", "chart"],
   ["/more", "more", "more"],
 ];
-const UNDER_MORE = ["/more", "/salary", "/expenses", "/report", "/settings"];
+const UNDER_MORE = ["/more", "/salary", "/expenses", "/report", "/settings", "/registrations"];
 
 type State = { step: "signin" | "loading" | "failed" } | { step: "ready"; connection: Connection };
 
@@ -65,6 +69,7 @@ function Screen({ path, title, soon }: { path: string; title: string; soon: stri
   if (page === "/") return <Dashboard />;
   if (page.startsWith("/settings")) return <Settings />;
   if (page === "/more") return <More />;
+  if (page === "/registrations") return <Registrations />;
   if (page === "/expenses") return <Expenses query={query} />;
   if (page === "/lessons") return <Lessons query={query} />;
   if (page === "/lessons/packages") return <Packages />;
@@ -181,6 +186,7 @@ export function App({ signInError }: { signInError: string | null }) {
     },
   };
 
+  const newRegistrations = waiting(data.readAll() as unknown as CalcData).length;
   const isActive = (href: string) => (href === "/" ? ["/", "/receipts"].includes(path.split("?")[0])
     : path.startsWith(href) || (href === "/lessons" && path.startsWith("/clients")));
   const section = SECTIONS.find(([href]) => isActive(href)) ?? SECTIONS[0];
@@ -194,7 +200,8 @@ export function App({ signInError }: { signInError: string | null }) {
         {memoryMode() && <span class="chip warn test-mode">{t("test_mode")}</span>}
         <nav class="nav">
           {SECTIONS.map(([href, key, icon]) => (
-            <a href={"#" + href} class={isActive(href) ? "active" : ""}><Icon name={icon} /><span>{t(key)}</span></a>
+            <a href={"#" + href} class={isActive(href) ? "active" : ""}><Icon name={icon} /><span>{t(key)}</span>
+              {href === "/registrations" && newRegistrations > 0 && <span class="nav-count">{newRegistrations}</span>}</a>
           ))}
         </nav>
         <div class="sidebar-bottom">
@@ -217,7 +224,8 @@ export function App({ signInError }: { signInError: string | null }) {
       <nav class="tabbar">
         {TABBAR.map(([href, key, icon]) => {
           const active = href === "/more" ? UNDER_MORE.some((p) => path.startsWith(p)) : isActive(href);
-          return <a href={"#" + href} class={active ? "active" : ""}><Icon name={icon} size={22} /><span>{t(key)}</span></a>;
+          return <a href={"#" + href} class={active ? "active" : ""}><Icon name={icon} size={22} /><span>{t(key)}</span>
+            {href === "/more" && newRegistrations > 0 && <span class="nav-count">{newRegistrations}</span>}</a>;
         })}
       </nav>
     </AppContext.Provider>

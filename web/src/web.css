@@ -42,6 +42,7 @@
 .more-list { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 18px; }
 .more-list a { display: flex; align-items: center; gap: 14px; padding: 15px 16px; color: var(--text); border-bottom: 1px solid var(--border); }
 .more-list a:last-child { border-bottom: none; }
+.more-list .nav-count + .more-arrow { margin-inline-start: 8px; }
 .more-arrow { margin-inline-start: auto; color: var(--faint); font-size: 20px; }
 
 @media (max-width: 700px) {
@@ -108,3 +109,13 @@
   .dialog-actions { position: sticky; bottom: 0; background: var(--surface); padding-top: 10px; }
   .dialog-actions .btn { flex: 1; justify-content: center; }
 }
+
+/* Registrations */
+.registration { margin-bottom: 14px; }
+.registration.handled { opacity: 0.65; }
+.registration-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 10px; font-size: 16px; }
+.registration-head small { margin-inline-start: auto; }
+.registration .details { margin-bottom: 12px; }
+.nav-count { margin-inline-start: auto; background: var(--accent); color: white; border-radius: 999px; font-size: 11px; font-weight: 700; padding: 1px 7px; }
+.tabbar a { position: relative; }
+.tabbar .nav-count { position: absolute; top: 0; inset-inline-end: 22%; margin: 0; }

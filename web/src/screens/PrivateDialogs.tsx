@@ -191,10 +191,11 @@ export function PrivateDialog({ open, onClose }: { open: PrivateOpen; onClose: (
 }
 
 /** Add or edit a client. small: the window opened from the lesson pop-up; onSaved gets the client's id. */
-export function ClientDialog({ client, small = false, onClose, onSaved }:
-  { client?: calc.Rec; small?: boolean; onClose: () => void; onSaved?: (id: number) => void }) {
+export function ClientDialog({ client, prefill, small = false, onClose, onSaved }:
+  { client?: calc.Rec; prefill?: calc.Rec; small?: boolean; onClose: () => void; onSaved?: (id: number) => void }) {
   const { data, t } = useApp();
   const saving = useSave(onClose);
+  const start = client ?? prefill; // the details the fields start with (a registration for a new client)
   const all = data.readAll();
   const inUse = client && [...all.Packages, ...all.Lessons].some((row) => row.client_id === client.id);
 
@@ -226,15 +227,15 @@ export function ClientDialog({ client, small = false, onClose, onSaved }:
   return (
     <Dialog title={t(client ? "edit_client" : "new_client")} small={small} onClose={onClose}>
       <form onSubmit={save}>
-        <label>{t("name")} <input type="text" name="name" defaultValue={str(client?.name)} required autofocus /></label>
+        <label>{t("name")} <input type="text" name="name" defaultValue={str(start?.name)} required autofocus /></label>
         <div class="form-grid">
-          <label>{t("parent")} <input type="text" name="parent" defaultValue={str(client?.parent)} /></label>
-          <label>{t("phone")} <input type="tel" name="phone" defaultValue={str(client?.phone)} /></label>
-          <label>{t("email")} <input type="email" name="email" defaultValue={str(client?.email)} /></label>
-          <label>{t("usual_price")} (₪) <input type="number" name="price" min="1" step="1" defaultValue={str(client?.price)} /></label>
+          <label>{t("parent")} <input type="text" name="parent" defaultValue={str(start?.parent)} /></label>
+          <label>{t("phone")} <input type="tel" name="phone" defaultValue={str(start?.phone)} /></label>
+          <label>{t("email")} <input type="email" name="email" defaultValue={str(start?.email)} /></label>
+          <label>{t("usual_price")} (₪) <input type="number" name="price" min="1" step="1" defaultValue={str(start?.price)} /></label>
         </div>
-        <label>{t("address")} <input type="text" name="address" defaultValue={str(client?.address)} /></label>
-        <label>{t("note")} <input type="text" name="note" defaultValue={str(client?.note)} /></label>
+        <label>{t("address")} <input type="text" name="address" defaultValue={str(start?.address)} /></label>
+        <label>{t("note")} <input type="text" name="note" defaultValue={str(start?.note)} /></label>
         {client && <label class="checkbox"><input type="checkbox" name="active" defaultChecked={Boolean(client.active)} /> {t("active")}</label>}
         {saving.error && <p class="form-error">{t(saving.error)}</p>}
         <div class="dialog-actions">

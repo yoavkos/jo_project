@@ -17,6 +17,10 @@ export const SCHEMA = {
   // months: 1 = counted in the month paid; 12 = spread over a year from that month (a yearly subscription)
   Expenses: ["id", "date", "name", "description", "category", "amount", "months", "method", "invoice"],
   Settings: ["key", "value"],
+  // Answers of the registration form, copied here by the form's script (forms/registration-form.gs).
+  // status: "new" until she adds the child ("added", record_id = the student or client) or dismisses it.
+  Registrations: ["id", "received", "email", "child", "birth", "parent", "phone", "address", "kind", "school", "grade",
+                  "payment", "private_when", "private_level", "notes", "status", "record_id"],
 } as const;
 
 export type Sheet = keyof typeof SCHEMA;

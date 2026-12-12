@@ -25,6 +25,19 @@ handover.
 
 Every run makes a **new** form. To start over, delete the old form and sheet from Drive.
 
+## Connect it to the app (once, after the form exists)
+The app can see only its own sheet, so the script copies each answer into the app sheet's
+**Registrations** tab.
+1. In the app, open **Settings** and click **Open it in Google Sheets**. Copy that page's address.
+2. In the script, paste the address between the quotes of `appSheet: ""`.
+   - If the form was made with an older copy of the script, also paste the form's edit address into `form: ""`.
+3. Save. Choose `connectToApp` in the function list next to **Run**, then click **Run**, and allow the new permission (form triggers).
+
+Earlier answers are copied at once. From then on, every new answer appears in the app's
+**Registrations** screen by itself.
+
+The form and the app's sheet must be in the same Google account: yours for now, and hers at the handover.
+
 ## Rules once parents use it
 - **Don't rename questions.** Each question becomes a column the app reads.
 - **A new school:** in the form editor, add it to the **École** list, spelled exactly as in the app.

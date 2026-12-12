@@ -140,16 +140,21 @@ export function GroupDialog({ group, schoolId, small = false, onClose, onSaved }
   );
 }
 
-/** Add or edit a class student: details, school then group, and the semesters they study in. */
-export function StudentDialog({ student, onClose }: { student?: Rec; onClose: () => void }) {
+export type StudentPrefill = { student: Rec; schoolId?: number; groupId?: number; semesters: string[] };
+
+/** Add or edit a class student: details, school then group, and the semesters they study in.
+ *  prefill: a new student's starting details (from a registration); onSaved gets the student's id. */
+export function StudentDialog({ student, prefill, onClose, onSaved }:
+  { student?: Rec; prefill?: StudentPrefill; onClose: () => void; onSaved?: (id: number) => void }) {
   const { data, t } = useApp();
   const saving = useSave(onClose);
   const all = data.readAll() as unknown as Record<string, Rec[]>;
   const now = today();
   const enrolled = new Map(all.Enrollments.filter((e) => student && e.student_id === student.id).map((e) => [e.semester_id, e]));
   const ownGroup = student ? all.Groups.find((g) => g.id === student.group_id) : undefined;
-  const [school, setSchool] = useState(str(ownGroup?.school_id));
-  const [group, setGroup] = useState(str(student?.group_id));
+  const start = student ?? prefill?.student; // the details the fields start with
+  const [school, setSchool] = useState(str(ownGroup?.school_id ?? prefill?.schoolId));
+  const [group, setGroup] = useState(str(student?.group_id ?? prefill?.groupId));
   const [newGroup, setNewGroup] = useState(false);
   const schools = classes.sortedSchools(all.Schools);
   const groups = classes.groupOptions(all, student?.group_id).filter((g) => String(g.school_id) === school);
@@ -168,7 +173,10 @@ export function StudentDialog({ student, onClose }: { student?: Rec; onClose: ()
     if (!student) f.active = "on";
     // ticked semesters, plus the paid ones (shown ticked and locked)
     const ticked = [...form.querySelectorAll<HTMLInputElement>("input[name=semesters]")].filter((box) => box.checked).map((box) => box.value);
-    saving.run(() => data.batch((b) => classes.saveStudent(b, f, ticked, now, student?.id)));
+    saving.run(async () => {
+      const id = await data.batch((b) => classes.saveStudent(b, f, ticked, now, student?.id));
+      onSaved?.(id);
+    });
   }
 
   function remove() {
@@ -182,12 +190,12 @@ export function StudentDialog({ student, onClose }: { student?: Rec; onClose: ()
   return (
     <Dialog title={t(student ? "edit_student" : "new_student")} onClose={onClose}>
       <form onSubmit={save}>
-        <label>{t("name")} <input type="text" name="name" defaultValue={str(student?.name)} required autofocus /></label>
+        <label>{t("name")} <input type="text" name="name" defaultValue={str(start?.name)} required autofocus /></label>
         <div class="form-grid">
-          <label>{t("parent")} <input type="text" name="parent" defaultValue={str(student?.parent)} /></label>
-          <label>{t("phone")} <input type="tel" name="phone" defaultValue={str(student?.phone)} /></label>
-          <label>{t("email")} <input type="email" name="email" defaultValue={str(student?.email)} /></label>
-          <label>{t("address")} <input type="text" name="address" defaultValue={str(student?.address)} /></label>
+          <label>{t("parent")} <input type="text" name="parent" defaultValue={str(start?.parent)} /></label>
+          <label>{t("phone")} <input type="tel" name="phone" defaultValue={str(start?.phone)} /></label>
+          <label>{t("email")} <input type="email" name="email" defaultValue={str(start?.email)} /></label>
+          <label>{t("address")} <input type="text" name="address" defaultValue={str(start?.address)} /></label>
         </div>
         <div class="form-grid">
           <label>{t("school")}
@@ -210,7 +218,7 @@ export function StudentDialog({ student, onClose }: { student?: Rec; onClose: ()
           <div class="check-list">
             {choices.map((s) => (
               <label class={"checkbox " + (s.paid ? "locked" : "")} title={s.paid ? t("paid_semester_locked") : undefined}>
-                <input type="checkbox" name="semesters" value={s.key} defaultChecked={s.ticked} disabled={s.paid}
+                <input type="checkbox" name="semesters" value={s.key} defaultChecked={s.ticked || Boolean(prefill?.semesters.includes(s.key))} disabled={s.paid}
                        ref={(box) => { if (box && s.paid) box.checked = true; }} />
                 {s.name}{s.paid && <> <span class="chip ok">{t("paid")}</span></>}
               </label>
@@ -219,7 +227,7 @@ export function StudentDialog({ student, onClose }: { student?: Rec; onClose: ()
           <p class="hint">{t("semesters_hint")}</p>
         </fieldset>
 
-        <label>{t("note")} <input type="text" name="note" defaultValue={str(student?.note)} /></label>
+        <label>{t("note")} <input type="text" name="note" defaultValue={str(start?.note)} /></label>
         {student && <label class="checkbox"><input type="checkbox" name="active" defaultChecked={Boolean(student.active)} /> {t("active")}</label>}
         <Actions error={saving.error} onClose={onClose} />
       </form>
