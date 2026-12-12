@@ -33,7 +33,7 @@ A script can't set a form's look, so do this once in the form editor (`updateFor
 
 ## Change the form you already have
 After a change in the script, run `updateForm` instead. It rebuilds the questions in the same form:
-the link for parents, the connection to the app and the form's school list all stay. Other changes made
+the link for parents and the connection to the app stay, and the schools come from the app. Other changes made
 by hand in the Forms editor are replaced by what the script says.
 
 If you paste a newer copy of the script, fill in `appSheet` again before running.
@@ -53,6 +53,8 @@ The form and the app's sheet must be in the same Google account: yours for now, 
 
 ## Rules once parents use it
 - **Don't rename questions.** Each question becomes a column the app reads.
-- **A new school:** in the form editor, add it to the **École** list, spelled exactly as in the app.
+- **Schools come from the app.** The **École** list shows every school that has an active group, and updates by itself once an hour. Don't edit it by hand.
+  - To update at once, run `syncSchools` in the script.
+  - To hide a school from parents, untick **Active** on its groups.
 - **The modules** are `Module 1` to `Module 6`, as in the app. The explanation next to each one is its `about` in `CONFIG`; after changing it, run `updateForm`.
 - **The app finds the group** by school + module. When a school has two groups with the same module, she chooses. The day, the hours and the price come from the group in the app, not from the form.

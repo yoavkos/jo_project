@@ -43,7 +43,7 @@ https://yoavkos.github.io/jo_project/
     - Save.
 12. Run `createForm`, then `connectToApp`, allowing the permissions each time. The log shows the form's links.
 13. Open **Edit the form**.
-    - In the **École** question, replace `École 1 (à modifier)` with her schools, spelled exactly as in the app.
+    - The **École** question already lists her schools, taken from the app (those with an active group). It updates by itself every hour.
     - If you like, add her school's price and schedule texts.
     - Set its look: "Make it pink" in `forms/README.md`.
 14. Send a test answer. It appears in the app under **Registrations** within seconds.

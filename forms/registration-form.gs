@@ -1,8 +1,8 @@
 /**
  * Builds the registration form for Johanna's French classes and private lessons, with its responses sheet.
  *
- * General on purpose: nothing in it is tied to one school. The school is one drop-down list, and a
- * new school is just a new choice added in the Forms editor — no code, no new form. The app finds
+ * General on purpose: nothing in it is tied to one school. The school is one drop-down list, kept up
+ * to date from the app: every school there with an active group (see syncSchools). The app finds
  * the child's group by school + module; the group's day, hours and price live in the app.
  *
  *   1. The child and the parent      -> a student (classes) or a client (private lessons)
@@ -20,8 +20,8 @@ const CONFIG = {
   appSheet: "",
   form: "",
   title: "Inscription — Cours de français",
-  // The school list starts with one example choice (Forms needs at least one): replace it with the
-  // real schools in the Forms editor, spelled exactly as in the app.
+  // What the school list shows until the app has a school with an active group (Forms needs at least
+  // one choice); from then on the list comes from the app.
   schools: ["École 1 (à modifier)"],
   // The modules, named as in the app, and what each one is: parents read it next to the choice. (Forms
   // can't show a text that changes with the choice on the same page.) The app gets only the name.
@@ -157,16 +157,18 @@ function createForm() {
 }
 
 /** Rebuild the questions of the form you already have, after a change in this script. Same link, same
- *  connection to the app, and the school list as it is now in the form. Other changes made by hand in
+ *  connection to the app, and the schools from the app (or, if it has none yet, as they are now in the
+ *  form). Other changes made by hand in
  *  the Forms editor are replaced by what this script says. */
 function updateForm() {
   appSheetAddress(); // first, so a missing address stops here and the form isn't touched
   const form = theForm();
-  const schoolItem = form.getItems(FormApp.ItemType.LIST).find((item) => item.getTitle() === TEXT.school);
-  const schools = schoolItem ? schoolItem.asListItem().getChoices().map((choice) => choice.getValue()) : CONFIG.schools;
+  const list = schoolList(form);
+  const fromApp = appSchools();
+  const schools = fromApp.length ? fromApp : list ? choicesOf(list) : CONFIG.schools;
   while (form.getItems().length) form.deleteItem(0); // from the top: a page can't go while a choice still leads to it
   fillForm(form, schools);
-  Logger.log("Updated. Schools kept: " + schools.join(", "));
+  Logger.log("Updated. Schools: " + schools.join(", "));
   Logger.log("Form for parents:  " + form.getPublishedUrl());
 }
 
@@ -214,6 +216,44 @@ function appTab() {
   return tab;
 }
 
+/** A tab of the app's sheet as objects, by its header row. */
+function appRows(name) {
+  const tab = SpreadsheetApp.openByUrl(appSheetAddress()).getSheetByName(name);
+  if (!tab) return [];
+  const [header, ...rows] = tab.getDataRange().getValues();
+  return rows.map((cells) => Object.fromEntries(header.map((column, i) => [column, cells[i]])));
+}
+
+/** The app's schools that have an active group, by name. */
+function appSchools() {
+  const open = new Set(appRows("Groups").filter((group) => group.active === true).map((group) => String(group.school_id)));
+  const names = appRows("Schools").filter((school) => open.has(String(school.id))).map((school) => String(school.name).trim());
+  return [...new Set(names)].filter(Boolean).sort((a, b) => a.localeCompare(b));
+}
+
+function schoolList(form) {
+  const item = form.getItems(FormApp.ItemType.LIST).find((i) => i.getTitle() === TEXT.school);
+  return item ? item.asListItem() : null;
+}
+
+function choicesOf(list) {
+  return list.getChoices().map((choice) => choice.getValue());
+}
+
+/** Runs by itself every hour (and whenever you run it): the form's school list follows the app's schools.
+ *  While the app has no school with an active group, the list stays as it is. */
+function syncSchools() {
+  const schools = appSchools();
+  const list = schoolList(theForm());
+  if (!list) throw new Error("The form has no \"" + TEXT.school + "\" question: run updateForm.");
+  if (!schools.length) {
+    Logger.log("No school with an active group in the app yet; the form's list was left as it is.");
+    return;
+  }
+  if (choicesOf(list).join("\n") !== schools.join("\n")) list.setChoiceValues(schools);
+  Logger.log("Schools in the form: " + schools.join(", "));
+}
+
 /** One answer as a row of the app's Registrations tab. */
 function rowOf(response) {
   const row = { id: response.getTimestamp().getTime(), email: response.getRespondentEmail() || "", status: "new", record_id: "",
@@ -232,15 +272,19 @@ function rowOf(response) {
   return APP_COLUMNS.map((column) => (row[column] === undefined ? "" : row[column]));
 }
 
-/** Run once: copy the answers so far, and copy every new answer from now on. */
+/** Run once (again is fine): copy the answers so far, copy every new answer from now on, and keep the
+ *  form's school list the same as the app's. */
 function connectToApp() {
   const form = theForm();
+  PropertiesService.getScriptProperties().setProperty("formId", form.getId());
   const tab = appTab();
   const known = new Set(tab.getRange(1, 1, tab.getLastRow(), 1).getValues().map((cells) => String(cells[0])));
   const rows = form.getResponses().map(rowOf).filter((row) => !known.has(String(row[0])));
   if (rows.length) tab.getRange(tab.getLastRow() + 1, 1, rows.length, APP_COLUMNS.length).setValues(rows);
-  ScriptApp.getProjectTriggers().filter((t) => t.getHandlerFunction() === "sendToApp").forEach((t) => ScriptApp.deleteTrigger(t));
+  ScriptApp.getProjectTriggers().filter((t) => ["sendToApp", "syncSchools"].includes(t.getHandlerFunction())).forEach((t) => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger("sendToApp").forForm(form).onFormSubmit().create();
+  ScriptApp.newTrigger("syncSchools").timeBased().everyHours(1).create();
+  syncSchools();
   Logger.log(`Connected. ${rows.length} earlier answer(s) copied; new answers will be copied by themselves.`);
 }
 
