@@ -27,10 +27,6 @@ Every run makes a **new** form. To start over, delete the old form and sheet fro
 
 ## Rules once parents use it
 - **Don't rename questions.** Each question becomes a column the app reads.
-- **Adding a group is fine.** Add it to the school's **Groupe** choices, written the same way as the others:
-  ```
-  Dimanche 14:00–14:45 · Kita ה-ו
-  ```
-  Use the same day, start time and end time as in the app.
-- **A new school** needs its own page.
-  - The simple way: edit `CONFIG` and run the script again for a new form.
+- **A new school:** in the form editor, add it to the **École** list, spelled exactly as in the app.
+- **A new class range:** add it to the **Classe** list, and use the same name for the group's grades in the app (for example `Kita ג-ד`).
+- **The app finds the group** by school + class. The day, the hours and the price come from the group in the app, not from the form.
