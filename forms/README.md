@@ -25,6 +25,12 @@ handover.
 
 Every run of `createForm` makes a **new** form. To start over, delete the old form and sheet from Drive.
 
+## Make it pink
+A script can't set a form's look, so do this once in the form editor (`updateForm` doesn't touch it):
+1. Click **Customize theme** (the palette icon at the top).
+2. **Header → Choose image → Upload**: `forms/form-header.png`.
+3. **Color → +** (custom): `8C3D58`. **Background**: the lightest pink.
+
 ## Change the form you already have
 After a change in the script, run `updateForm` instead. It rebuilds the questions in the same form:
 the link for parents, the connection to the app and the form's school list all stay. Other changes made

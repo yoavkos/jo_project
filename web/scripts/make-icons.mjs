@@ -11,3 +11,8 @@ for (const [name, size] of Object.entries(sizes)) {
   writeFileSync(new URL(`../public/${name}`, import.meta.url), png);
   console.log(name, size, png.length, "bytes");
 }
+
+// the registration form's header image, uploaded by hand in the Forms editor (forms/README.md)
+const header = readFileSync(new URL("../icons/form-header.svg", import.meta.url), "utf8");
+writeFileSync(new URL("../../forms/form-header.png", import.meta.url),
+  new Resvg(header, { fitTo: { mode: "width", value: 1600 }, font: { loadSystemFonts: true, defaultFontFamily: "Georgia" } }).render().asPng());

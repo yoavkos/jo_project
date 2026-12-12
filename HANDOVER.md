@@ -45,6 +45,7 @@ https://yoavkos.github.io/jo_project/
 13. Open **Edit the form**.
     - In the **École** question, replace `École 1 (à modifier)` with her schools, spelled exactly as in the app.
     - If you like, add her school's price and schedule texts.
+    - Set its look: "Make it pink" in `forms/README.md`.
 14. Send a test answer. It appears in the app under **Registrations** within seconds.
     - Dismiss it.
 15. Give parents the new form's link (**Form for parents**) instead of the three old forms.
