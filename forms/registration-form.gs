@@ -23,15 +23,15 @@ const CONFIG = {
   // The school list starts with one example choice (Forms needs at least one): replace it with the
   // real schools in the Forms editor, spelled exactly as in the app.
   schools: ["École 1 (à modifier)"],
-  // The modules, named as in the app. "about" is for later: what the module teaches. The ones that are
-  // filled in show under the question; the empty ones are left out.
+  // The modules, named as in the app, and what each one is: parents read it next to the choice. (Forms
+  // can't show a text that changes with the choice on the same page.) The app gets only the name.
   modules: [
-    { name: "Module 1", about: "" },
-    { name: "Module 2", about: "" },
-    { name: "Module 3", about: "" },
-    { name: "Module 4", about: "" },
-    { name: "Module 5", about: "" },
-    { name: "Module 6", about: "" },
+    { name: "Module 1", about: "Mon enfant ne sait pas encore lire et écrire en français. Il va apprendre l’alphabet et les sons simples." },
+    { name: "Module 2", about: "Mon enfant connaît l’alphabet et les sons simples. Il va apprendre les sons complexes et perfectionner sa lecture et son écriture." },
+    { name: "Module 3", about: "Mon enfant sait déjà lire et écrire en français. Il va commencer à travailler sérieusement l’orthographe, la grammaire et la conjugaison." },
+    { name: "Module 4", about: "Mon enfant connaît déjà les bases de la grammaire et de la conjugaison. Il va les consolider et travailler des notions plus complexes." },
+    { name: "Module 5", about: "Mon enfant possède un bon niveau de français écrit. Il va approfondir la grammaire, l’orthographe, la conjugaison et la compréhension de textes." },
+    { name: "Module 6", about: "Mon enfant possède un niveau avancé. Il va développer sa maîtrise de la langue, sa compréhension et surtout sa production écrite." },
   ],
   payments: ["Chèques", "Espèces", "Virement bancaire", "PayBox"],
   // Private lessons, as in her contract. The hours are the whole day, on the hour; a parent can give up
@@ -65,7 +65,7 @@ const TEXT = {
   kindClass: "Hug (cours à l'école)",
   kindPrivate: "Cours particuliers",
   school: "École",
-  module: "Module",
+  module: "Quel module correspond au niveau de votre enfant ?",
   payment: "Mode de paiement",
   day: "Jour souhaité",
   hour: "Heure souhaitée",
@@ -81,6 +81,8 @@ const TEXT = {
 function bullets(lines) {
   return lines.map((line) => "• " + line).join("\n");
 }
+
+const ABOUT = " — "; // between a module's name and its explanation
 
 /** Write all the questions into an empty form. */
 function fillForm(form, schools) {
@@ -105,8 +107,8 @@ function fillForm(form, schools) {
   // 3a. Class at school
   const classPage = form.addPageBreakItem().setTitle(TEXT.kindClass);
   form.addListItem().setTitle(TEXT.school).setRequired(true).setChoiceValues(schools);
-  form.addListItem().setTitle(TEXT.module).setRequired(true).setChoiceValues(CONFIG.modules.map((m) => m.name))
-    .setHelpText(CONFIG.modules.filter((m) => m.about).map((m) => `${m.name} : ${m.about}`).join("\n"));
+  form.addMultipleChoiceItem().setTitle(TEXT.module).setRequired(true)
+    .setChoiceValues(CONFIG.modules.map((m) => m.name + (m.about ? ABOUT + m.about : "")));
   form.addMultipleChoiceItem().setTitle(TEXT.payment).setRequired(true).setChoiceValues(CONFIG.payments);
 
   // 3b. Private lessons
@@ -221,7 +223,8 @@ function rowOf(response) {
     const title = answer.getItem().getTitle();
     const value = [].concat(answer.getResponse()).join(", "); // ticked boxes come as a list; a date is already "yyyy-mm-dd"
     const column = FROM_QUESTION[title];
-    if (column) row[column] = value;
+    if (title === TEXT.module) row[column] = value.split(ABOUT)[0]; // "Module 3", without the explanation
+    else if (column) row[column] = value;
     else if (title === TEXT.day) wishes.push(value);
     else if (title === TEXT.hour) wishes[wishes.length - 1] += " " + value; // the hour follows its day
   });

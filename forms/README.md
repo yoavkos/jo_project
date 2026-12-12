@@ -48,5 +48,5 @@ The form and the app's sheet must be in the same Google account: yours for now, 
 ## Rules once parents use it
 - **Don't rename questions.** Each question becomes a column the app reads.
 - **A new school:** in the form editor, add it to the **École** list, spelled exactly as in the app.
-- **The modules** are `Module 1` to `Module 6`, as in the app. To explain what each one teaches, fill in its `about` in `CONFIG` and run `updateForm`.
+- **The modules** are `Module 1` to `Module 6`, as in the app. The explanation next to each one is its `about` in `CONFIG`; after changing it, run `updateForm`.
 - **The app finds the group** by school + module. When a school has two groups with the same module, she chooses. The day, the hours and the price come from the group in the app, not from the form.
