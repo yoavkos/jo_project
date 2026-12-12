@@ -15,8 +15,9 @@
 
 const CONFIG = {
   title: "Inscription — Cours de français",
-  // The first choices of the school list; add or remove schools later in the Forms editor.
-  schools: ["Arbel", "Meron"],
+  // The school list starts with one example choice (Forms needs at least one): replace it with the
+  // real schools in the Forms editor, spelled exactly as in the app.
+  schools: ["École 1 (à modifier)"],
   // The classes parents choose from; the app's groups use the same names.
   classes: ["Kita א-ב", "Kita ג-ד", "Kita ה-ו"],
   // The payment methods, as the app knows them.
