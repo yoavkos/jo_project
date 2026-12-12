@@ -1,0 +1,36 @@
+# Registration form
+
+`registration-form.gs` builds one Google Form for all the registrations: classes at each school,
+and private lessons. It also builds the form's responses sheet. Its questions match the app's data,
+so the app can later turn each answer into a student or a client (see SPEC, the Forms inbox).
+
+It is free. It runs in the Google account that should own the form: yours for now, and hers at the
+handover.
+
+## Run it (about 5 minutes)
+1. Open https://script.google.com and click **New project**.
+2. Delete the little `function myFunction() {}` that is already there.
+3. Paste the whole content of `registration-form.gs`.
+4. Optional: change the schools, groups or texts in `CONFIG` at the top.
+5. Click **Save** (the disk icon).
+6. In the function list next to **Run**, choose `createForm`, then click **Run**.
+7. The first time, Google asks for permission:
+   - Click **Review permissions** and choose the account.
+   - You may see "Google hasn't verified this app". That is your own script: click **Advanced**, then **Go to … (unsafe)**.
+   - Click **Allow**.
+8. When it finishes, the **Execution log** at the bottom shows three links:
+   - **Form for parents**: send this one to parents.
+   - **Edit the form**: to look at it or change texts.
+   - **Responses sheet**: answers arrive here.
+
+Every run makes a **new** form. To start over, delete the old form and sheet from Drive.
+
+## Rules once parents use it
+- **Don't rename questions.** Each question becomes a column the app reads.
+- **Adding a group is fine.** Add it to the school's **Groupe** choices, written the same way as the others:
+  ```
+  Dimanche 14:00–14:45 · Kita ה-ו
+  ```
+  Use the same day, start time and end time as in the app.
+- **A new school** needs its own page.
+  - The simple way: edit `CONFIG` and run the script again for a new form.
