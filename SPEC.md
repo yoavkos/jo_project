@@ -31,7 +31,9 @@ Two derived balances make the gap visible:
 Cash · Cheque · PayBox · Bit · Bank transfer.
 
 - Every payment has: date, amount (₪), method, **receipt status**, optional note.
-- A cheque counts on the date it was received (no due-date tracking).
+- A cheque counts on its **due date**: one cheque per semester, entered with the date written on it.
+- **TWINT** (private lessons only) is money from abroad: typed in francs, kept as francs × 4 in shekels, and
+  counted only in Personal — never in the business, the threshold or the accountant report.
 - **Declared rule (v1.0, replaces the old cash setting):** a business payment is **declared**
   (counts for the accountant and the yearly threshold) unless it is cash without an issued
   receipt. Cash with "receipt pending" or "no receipt" is **not declared** until the receipt is
@@ -275,7 +277,7 @@ None at the moment.
   other screens' month pickers; the threshold card is for the current month's year.
 
 ## 13. Decisions log
-- Cheques count on the date received; no due-date tracking.
+- Cheques count on their due date (19 Dec 2026; before: the date received).
 - Second semester (Feb–Jun) uses the same structure; number of lessons per group can vary.
 - Mid-semester join → proportional price by **days** (v0.4), editable.
 - Runs on her MacBook (Apple M2 chip) as a real Mac app; she has Excel for Mac.
@@ -292,3 +294,5 @@ None at the moment.
   expenses), then charts. "Declared" = every business payment except cash without an issued
   receipt; it drives the threshold and the accountant. The include-cash setting goes away.
 - 1 Dec 2026: the dashboard (and the expenses page) open on the current month, no longer on January 2027.
+- 19 Dec 2026, with Johanna: class work stays spread by days; "Trial only" turns an enrollment into ₪65,
+  removes the later semesters and deactivates the student; TWINT added as above.

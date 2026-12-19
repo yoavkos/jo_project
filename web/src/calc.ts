@@ -213,9 +213,35 @@ function split(privatePart: number, classes: number): Split {
   return { private: p, classes: c, total: pyRound(p + c, 2) };
 }
 
+// TWINT is money from abroad (SPEC 3): entered in francs, kept in shekels, and no part of the business —
+// not its income, the threshold or the accountant report. It counts only in her personal picture.
+// shortcut: one fixed rate, also used to show a saved price in francs again; a new rate needs the rate kept per row
+export const CHF_RATE = 4;
+const isTwint = (row: Rec) => row.method === "twint";
+
+/** allocateLessons, apart: the business's lessons, and those paid by TWINT. */
+export function splitAllocations(data: CalcData) {
+  const ids = (sheet: string) => new Set(rows(data, sheet).filter(isTwint).map((row) => row.id));
+  const packages = ids("Packages");
+  const lessons = ids("Lessons");
+  const abroad = (a: Allocation) => (a.spot ? lessons.has(a.lesson_id) : packages.has(a.package_id));
+  const all = allocateLessons(data);
+  return { business: all.filter((a) => !abroad(a)), twint: all.filter(abroad) };
+}
+
+/** TWINT in the given months, in shekels: the lessons given, and the money that came in. */
+export function twint(data: CalcData, months: string[]) {
+  const within = (date: string) => months.includes(date.slice(0, 7));
+  return {
+    earned: pyRound(sum(splitAllocations(data).twint.filter((a) => within(a.month)).map((a) => a.count * a.price)), 2),
+    received: pyRound(sum([...rows(data, "Packages").filter(isTwint).filter((p) => within(p.date)).map((p) => p.lessons * p.price),
+                           ...rows(data, "Lessons").filter(isTwint).filter((l) => within(l.date)).map((l) => l.count * l.price)]), 2),
+  };
+}
+
 /** Value of the work done in a month. */
 export function earned(data: CalcData, month: string): Split {
-  const privatePart = sum(allocateLessons(data).filter((row) => row.month === month).map((row) => row.count * row.price));
+  const privatePart = sum(splitAllocations(data).business.filter((row) => row.month === month).map((row) => row.count * row.price));
   const classes = sum(rows(data, "Enrollments").map((e) => classEarned(data, e, month)));
   return split(privatePart, classes);
 }
@@ -226,10 +252,10 @@ export type Payment = { date: string; amount: number; method: string; receipt: s
 /** Every business payment: packages, lessons paid on the spot, and paid class semesters — each with
  *  the sheet and id of the row it came from, so pages can link back to it. */
 export function businessPayments(data: CalcData): Payment[] {
-  const packages = rows(data, "Packages").map((p): Payment => ({
+  const packages = rows(data, "Packages").filter((p) => !isTwint(p)).map((p): Payment => ({
     date: p.date, amount: p.lessons * p.price, method: p.method, receipt: p.receipt, receipt_no: p.receipt_no ?? null,
     source: "private", sheet: "Packages", id: p.id }));
-  const spot = rows(data, "Lessons").filter((l) => l.kind === "spot").map((l): Payment => ({
+  const spot = rows(data, "Lessons").filter((l) => l.kind === "spot" && !isTwint(l)).map((l): Payment => ({
     date: l.date, amount: l.count * l.price, method: l.method, receipt: l.receipt, receipt_no: l.receipt_no ?? null,
     source: "private", sheet: "Lessons", id: l.id }));
   const classes = rows(data, "Enrollments").filter((e) => e.paid).map((e): Payment => ({
@@ -250,7 +276,7 @@ export function received(data: CalcData, month: string, includeCash = true): Spl
 /** Money received for work not done yet, at the end of untilMonth. */
 export function prepaid(data: CalcData, untilMonth: string): Split {
   const used = usedPerPackage(data, untilMonth);
-  const privatePart = sum(packagesBy(data, untilMonth).map((p) => (p.lessons - (used.get(p.id) ?? 0)) * p.price));
+  const privatePart = sum(packagesBy(data, untilMonth).filter((p) => !isTwint(p)).map((p) => (p.lessons - (used.get(p.id) ?? 0)) * p.price));
   const lastDay = monthBounds(untilMonth)[1];
   const classes = sum(rows(data, "Enrollments").map((e) =>
     Math.max(0, paidBy(e, untilMonth) - classEarnedBetween(data, e, "0000-01-01", lastDay))));

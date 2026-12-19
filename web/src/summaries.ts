@@ -30,16 +30,18 @@ export function summarize(data: CalcData, period: Period, limit: number) {
   const salary = sum(salaryByMonth);
   const expenses = { cost: sum(expensesByMonth.map((e) => e.cost)), paid: sum(expensesByMonth.map((e) => e.paid)) };
   const moneyIn = calc.moneyIn(data, months);
-  const estimated = calc.pyRound(earned.total + salary, 2);
+  const twint = calc.twint(data, months);
+  const estimated = calc.pyRound(earned.total + salary + twint.earned, 2);
   // for a year: the average over the months that had any work or salary
-  const activeMonths = months.filter((_, i) => earnedByMonth[i].total || salaryByMonth[i]).length;
+  const activeMonths = months.filter((_, i) => earnedByMonth[i].total || salaryByMonth[i] || calc.twint(data, [months[i]]).earned).length;
 
   // private lessons by client
-  const clientIds = [...new Set((data.Lessons ?? []).filter((l) => months.includes(l.date.slice(0, 7))).map((l) => l.client_id))];
-  const clients = clientIds.map((id) => {
-    const rows = months.map((m) => calc.clientMonth(data, id, m));
-    return { client: (data.Clients ?? []).find((c) => c.id === id)!, count: rows.reduce((n, r) => n + r.count, 0),
-             amount: sum(rows.map((r) => r.amount)), unpaid: rows.reduce((n, r) => n + r.unpaid, 0), left: calc.lessonsLeft(data, id, last) };
+  const given = calc.splitAllocations(data).business.filter((a) => months.includes(a.month));
+  const clients = [...new Set(given.map((a) => a.client_id))].map((id) => {
+    const rows = given.filter((a) => a.client_id === id);
+    return { client: (data.Clients ?? []).find((c) => c.id === id)!, count: rows.reduce((n, a) => n + a.count, 0),
+             amount: sum(rows.map((a) => a.count * a.price)), left: calc.lessonsLeft(data, id, last),
+             unpaid: rows.filter((a) => a.package_id === null && !a.spot).reduce((n, a) => n + a.count, 0) };
   }).sort((a, b) => String(a.client.name).toLowerCase().localeCompare(String(b.client.name).toLowerCase()));
 
   // classes by group (school, then grades)
@@ -58,7 +60,7 @@ export function summarize(data: CalcData, period: Period, limit: number) {
     .sort((a: Rec, b: Rec) => String(a.student.name).toLowerCase().localeCompare(String(b.student.name).toLowerCase()));
 
   return {
-    moneyIn, salary, earned, expenses, clients, groups, unpaid, estimated,
+    moneyIn, salary, earned, expenses, clients, groups, unpaid, estimated, twint,
     businessProfit: calc.pyRound(earned.total - expenses.cost, 2),
     afterExpenses: calc.pyRound(estimated - expenses.cost, 2),
     average: activeMonths ? calc.pyRound(estimated / activeMonths, 2) : 0,

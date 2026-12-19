@@ -2,6 +2,7 @@
 import type { CalcData, Payment } from "./calc";
 
 export const METHODS = ["bit", "paybox", "transfer", "cheque", "cash"];
+export const PRIVATE_METHODS = [...METHODS, "twint"]; // private lessons only (see calc.CHF_RATE)
 export const RECEIPTS = ["pending", "issued", "none"];
 
 /** Today as "YYYY-MM-DD", in her own time zone. */

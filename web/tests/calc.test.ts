@@ -201,6 +201,23 @@ describe("classes", () => {
   });
 });
 
+describe("TWINT", () => {
+  it("stays out of the business and counts apart, also when a client has both kinds of package", () => {
+    const before = calc.threshold(d, "2027-02").received;
+    const receipts = calc.businessPayments(d).length;
+    const prepaid = calc.prepaid(d, "2027-02").private;
+    d.Packages!.push({ id: 2, client_id: 2, date: "2027-01-05", lessons: 5, price: 200, method: "twint", receipt: "pending" },
+                     { id: 3, client_id: 1, date: "2027-01-01", lessons: 1, price: 200, method: "twint", receipt: "none" });
+    d.Lessons!.push(lesson(6, 2, "2027-01-15"), lesson(7, 2, "2027-02-20", { kind: "spot", price: 240, method: "twint", receipt: "none" }));
+    expect(calc.twint(d, ["2027-01"])).toEqual({ earned: 400, received: 1200 });
+    expect(calc.twint(d, ["2027-02"])).toEqual({ earned: 240, received: 240 });
+    expect(calc.earned(d, "2027-01").private).toBe(450); // Dana's first lesson came from her TWINT package
+    expect(calc.earned(d, "2027-02").private).toBe(150);
+    expect([calc.threshold(d, "2027-02").received, calc.businessPayments(d).length]).toEqual([before, receipts]);
+    expect(calc.prepaid(d, "2027-02").private).toBe(prepaid + 150);
+  });
+});
+
 describe("threshold", () => {
   it("counts declared payments only: cash only once its receipt is issued", () => {
     const data = { ...g, Packages: d.Packages };

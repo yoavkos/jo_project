@@ -354,5 +354,10 @@
   "reg_level": "Level",
   "reg_no_group": "No active group for this school and module yet: choose one, or add it first.",
   "reg_setup": "Answers come here from the registration form once its script is connected (forms/README.md).",
-  "reg_restore": "Put back in the list"
+  "reg_restore": "Put back in the list",
+  "method_twint": "TWINT (CHF)",
+  "twint_hint": "from abroad: counted only in Personal",
+  "estimated_income_twint_hint": "work done + school salary + TWINT",
+  "trial_only": "Trial only",
+  "confirm_trial": "Did the child come only to the trial lesson? The price becomes ₪65, later semesters are removed and the student is no longer active."
 }

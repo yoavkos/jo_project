@@ -354,5 +354,10 @@
   "reg_level": "Niveau",
   "reg_no_group": "Pas encore de groupe actif pour cette école et ce module : choisissez-en un, ou ajoutez-le d'abord.",
   "reg_setup": "Les réponses arrivent ici depuis le formulaire d'inscription une fois son script connecté (forms/README.md).",
-  "reg_restore": "Remettre dans la liste"
+  "reg_restore": "Remettre dans la liste",
+  "method_twint": "TWINT (CHF)",
+  "twint_hint": "de l'étranger : compté seulement dans Personnel",
+  "estimated_income_twint_hint": "travail effectué + salaire de l'école + TWINT",
+  "trial_only": "Essai seulement",
+  "confirm_trial": "L'enfant est venu seulement au cours d'essai ? Le prix passe à 65 ₪, les semestres suivants sont retirés et l'élève n'est plus actif."
 }

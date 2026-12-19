@@ -181,6 +181,21 @@ export function saveEnrollment(b: Batch, f: forms.Fields, id: number): void {
   b.update("Enrollments", id, row);
 }
 
+export const TRIAL_PRICE = 65;
+
+/** The child came to the trial lesson only: this semester costs ₪65, the student's later semesters go, and
+ *  the student is no longer active. Paid semesters are refused: their payment has to be undone first.
+ *  shortcut: the ₪65 is spread over the semester's days like any price; give enrollments an end date if that matters */
+export function trialOnly(b: Batch, id: number): void {
+  const enrollment = rows(b, "Enrollments").find((e) => e.id === id)!;
+  const startOf = (e: Rec) => rows(b, "Semesters").find((s) => s.id === e.semester_id)!.start;
+  const later = rows(b, "Enrollments").filter((e) => e.student_id === enrollment.student_id && startOf(e) > startOf(enrollment));
+  if ([enrollment, ...later].some((e) => e.paid)) throw new forms.FormError("error_paid_semester");
+  for (const e of later) b.delete("Enrollments", e.id);
+  b.update("Enrollments", id, { price: TRIAL_PRICE });
+  b.update("Students", enrollment.student_id, { active: false });
+}
+
 /** Change a semester's dates; the end can't be before the start. */
 export function saveSemester(b: Batch, f: forms.Fields, id: number): void {
   const row = { start: forms.date(f, "start"), end: forms.date(f, "end") };

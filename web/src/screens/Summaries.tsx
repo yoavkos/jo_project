@@ -129,9 +129,9 @@ export function Summaries({ query }: { query: URLSearchParams }) {
         <h2 class="card-title"><span class="part-tag">{t("part_personal_tag")}</span>{t("overall_part_hint")}</h2>
         <div class="stats four">
           <div class="stat highlight"><small>{t("estimated_income")}</small><strong>{money(s.estimated)}</strong>
-            <small>{isYear ? `${money(s.average)} ${t("per_month_average")}` : t("estimated_income_hint")}</small></div>
-          <div class="stat"><small>{t("all_money_in")}</small><strong>{money(calc.pyRound(s.moneyIn.total + s.salary, 2))}</strong>
-            <small>{t("from_business")} {money(s.moneyIn.total)} · {t("salary")} {money(s.salary)}</small></div>
+            <small>{isYear ? `${money(s.average)} ${t("per_month_average")}` : t(s.twint.earned ? "estimated_income_twint_hint" : "estimated_income_hint")}</small></div>
+          <div class="stat"><small>{t("all_money_in")}</small><strong>{money(calc.pyRound(s.moneyIn.total + s.salary + s.twint.received, 2))}</strong>
+            <small>{t("from_business")} {money(s.moneyIn.total)} · {t("salary")} {money(s.salary)}{s.twint.received > 0 && ` · TWINT ${money(s.twint.received)}`}</small></div>
           <div class="stat"><small>{t("business_expenses")}</small><strong>{money(s.expenses.cost)}</strong></div>
           <div class="stat"><small>{t("after_expenses")}</small><strong>{money(s.afterExpenses)}</strong>
             <small>{t("after_expenses_hint")}</small></div>

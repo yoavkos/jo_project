@@ -143,6 +143,9 @@ export function ClassesManage({ query }: { query: URLSearchParams }) {
                     <td>{r.paid && <small>{day(r.pay_date)} · {t("method_" + r.method)} · {t("receipt_" + r.receipt)}{r.receipt_no ? ` ${r.receipt_no}` : ""}</small>}</td>
                     <td class="row-actions">
                       {!r.paid && <a href="#" onClick={(e) => { e.preventDefault(); setEditing({ row: r, pay: true }); }}>{t("mark_paid")}</a>}
+                      {!r.paid && Number(r.price) !== classes.TRIAL_PRICE && <button class="link" onClick={() => {
+                        if (confirm(t("confirm_trial"))) saving.run(() => data.batch((b) => classes.trialOnly(b, r.id)));
+                      }}>{t("trial_only")}</button>}
                       <a href="#" onClick={(e) => { e.preventDefault(); setEditing({ row: r, pay: false }); }}>{t("edit")}</a>
                     </td>
                   </tr>

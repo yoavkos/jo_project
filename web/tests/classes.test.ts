@@ -99,6 +99,20 @@ describe("classes", () => {
     expect(data.read("Enrollments")[0].pay_date).toBeNull();
   });
 
+  it("trial only: ₪65 this semester, the next one gone, the student inactive; refused once paid", async () => {
+    const { groupId } = await data.batch((b) => classes.saveGroup(b, GROUP));
+    await data.batch((b) => classes.saveStudent(b, { ...STUDENT, group_id: String(groupId) }, ["2026-S1", "2026-S2"], TODAY));
+    const [first, second] = data.read("Enrollments").map((e) => e.id as number);
+    const paid = { price: "1000", paid: "on", pay_date: "2027-02-04", method: "cheque", receipt: "pending" };
+    await data.batch((b) => classes.saveEnrollment(b, { start: "2027-02-01", ...paid }, second));
+    expect(await refused((b) => classes.trialOnly(b, first))).toBe("error_paid_semester");
+    expect(data.read("Enrollments").map((e) => e.price)).toEqual([1000, 1000]);
+    await data.batch((b) => classes.saveEnrollment(b, { start: "2027-02-01", price: "1000" }, second));
+    await data.batch((b) => classes.trialOnly(b, first));
+    expect(data.read("Enrollments").map((e) => [e.id, e.price, e.paid])).toEqual([[first, 65, false]]);
+    expect(data.read("Students")[0].active).toBe(false);
+  });
+
   it("refuses a start date outside the semester", async () => {
     const { groupId } = await data.batch((b) => classes.saveGroup(b, GROUP));
     await data.batch((b) => classes.saveStudent(b, { ...STUDENT, group_id: String(groupId) }, ["2026-S1"], TODAY));

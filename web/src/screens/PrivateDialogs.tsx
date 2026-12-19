@@ -4,7 +4,7 @@
 import { useState } from "preact/hooks";
 import { useApp } from "../app/context";
 import * as calc from "../calc";
-import { METHODS, RECEIPTS, today } from "../common";
+import { PRIVATE_METHODS, RECEIPTS, today } from "../common";
 import * as forms from "../forms";
 import type { Row } from "../storage/schema";
 import { Dialog } from "../ui/Dialog";
@@ -18,23 +18,33 @@ function clientField(fields: forms.Fields, clients: Row[]): number {
   return Number(forms.choice(fields, "client_id", clients.map((c) => String(c.id)), "error_client"));
 }
 
-/** Price, method and receipt, shared by packages and lessons paid on the spot. */
+/** Price, method and receipt, shared by packages and lessons paid on the spot. TWINT is typed in francs and kept in shekels. */
 function paymentFields(fields: forms.Fields) {
-  return { price: forms.amount(fields, "price", true), method: forms.choice(fields, "method", METHODS),
+  const method = forms.choice(fields, "method", PRIVATE_METHODS);
+  return { price: method === "twint" ? calc.pyRound(forms.amount(fields, "price_chf") * calc.CHF_RATE, 2) : forms.amount(fields, "price", true), method,
            receipt: forms.choice(fields, "receipt", RECEIPTS), receipt_no: forms.text(fields, "receipt_no") };
 }
 
 function PaymentInputs({ row, price, setPrice }: { row: calc.Rec | null; price: string; setPrice: (p: string) => void }) {
-  const { t } = useApp();
+  const { t, money } = useApp();
+  const [method, setMethod] = useState(str(row?.method));
+  const [francs, setFrancs] = useState(row?.method === "twint" ? String(row.price / calc.CHF_RATE) : "");
   return (
     <div class="form-grid">
-      <label>{t("price_per_lesson")} (₪)
-        <input type="number" name="price" min="1" step="1" required value={price} onInput={(e) => setPrice(e.currentTarget.value)} />
-      </label>
+      {method === "twint" ? (
+        <label>{t("price_per_lesson")} (CHF)
+          <input type="number" name="price_chf" min="0.01" step="0.01" required value={francs} onInput={(e) => setFrancs(e.currentTarget.value)} />
+          <small>≈ {money(calc.pyRound(Number(francs) * calc.CHF_RATE, 2))} · {t("twint_hint")}</small>
+        </label>
+      ) : (
+        <label>{t("price_per_lesson")} (₪)
+          <input type="number" name="price" min="1" step="1" required value={price} onInput={(e) => setPrice(e.currentTarget.value)} />
+        </label>
+      )}
       <label>{t("method")}
-        <select name="method" required>
+        <select name="method" required onChange={(e) => setMethod(e.currentTarget.value)}>
           <option value=""></option>
-          {METHODS.map((m) => <option value={m} selected={row?.method === m}>{t("method_" + m)}</option>)}
+          {PRIVATE_METHODS.map((m) => <option value={m} selected={method === m}>{t("method_" + m)}</option>)}
         </select>
       </label>
       <label>{t("receipt")}
