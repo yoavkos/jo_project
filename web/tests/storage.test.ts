@@ -87,6 +87,18 @@ describe("data", () => {
     expect(data.read("Salary")).toHaveLength(2);
   });
 
+  it("says when a save starts and ends, also when it fails", async () => {
+    const { store, data } = await fresh();
+    const said: boolean[] = [];
+    data.onSaving = (saving) => said.push(saving);
+    const adding = data.add("Salary", { month: "2026-10" });
+    expect(said).toEqual([true]); // at once, before a second click can come
+    await adding;
+    store.save = () => Promise.reject(new Error("offline"));
+    await expect(data.add("Salary", { month: "2026-11" })).rejects.toThrow("offline");
+    expect(said).toEqual([true, false, true, false]);
+  });
+
   it("does not save a batch that changes nothing", async () => {
     const { store, data } = await fresh();
     await data.batch(() => undefined);

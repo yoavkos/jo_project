@@ -135,6 +135,24 @@ export function App({ signInError }: { signInError: string | null }) {
   // phone: tables become cards, with each cell's column name
   useEffect(() => (mainRef.current ? labelTables(mainRef.current) : undefined), [state.step]);
 
+  // while a save is on its way to Google, buttons do nothing: a second click would save a second copy
+  useEffect(() => {
+    if (state.step !== "ready") return;
+    const body = document.body.classList;
+    state.connection.data.onSaving = (saving) => body.toggle("saving", saving);
+    const ignore = (event: Event) => {
+      if (!body.contains("saving") || (event.type === "click" && !(event.target as Element).closest("button"))) return;
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    document.addEventListener("click", ignore, true);
+    document.addEventListener("submit", ignore, true);
+    return () => {
+      document.removeEventListener("click", ignore, true);
+      document.removeEventListener("submit", ignore, true);
+    };
+  }, [state]);
+
   // back to the front after a while: read the sheet again
   useEffect(() => {
     if (state.step !== "ready") return;

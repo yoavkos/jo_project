@@ -73,6 +73,8 @@ export function idMaker(clock: () => number = Date.now) {
 export class Data {
   private db: DB = emptyDb();
   private newId = idMaker();
+  /** Told when a save starts and ends, so the app can ignore a second click meanwhile. */
+  onSaving?: (saving: boolean) => void;
 
   constructor(private store: Store, clock?: () => number) {
     if (clock) this.newId = idMaker(clock);
@@ -96,8 +98,13 @@ export class Data {
     const batch = new Batch(this.db, this.newId);
     const result = writes(batch);
     if (batch.db !== this.db) {
-      await this.store.save(this.db, batch.db);
-      this.db = batch.db;
+      this.onSaving?.(true);
+      try {
+        await this.store.save(this.db, batch.db);
+        this.db = batch.db;
+      } finally {
+        this.onSaving?.(false);
+      }
     }
     return result;
   }
