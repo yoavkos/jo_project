@@ -254,6 +254,12 @@ function syncSchools() {
   Logger.log("Schools in the form: " + schools.join(", "));
 }
 
+/** A parent's text, never a formula: anyone with the link can fill in the form, and Sheets would run a text
+ *  that starts with "=" (which could send the sheet's data out). Only a phone may keep its leading "+". */
+function asText(value) {
+  return typeof value !== "string" || /^\+[0-9 ()./-]+$/.test(value) ? value : value.replace(/^[\s'=+@-]+/, "");
+}
+
 /** One answer as a row of the app's Registrations tab. */
 function rowOf(response) {
   const row = { id: response.getTimestamp().getTime(), email: response.getRespondentEmail() || "", status: "new", record_id: "",
@@ -269,7 +275,7 @@ function rowOf(response) {
     else if (title === TEXT.hour) wishes[wishes.length - 1] += " " + value; // the hour follows its day
   });
   row.private_when = wishes.join(", ");
-  return APP_COLUMNS.map((column) => (row[column] === undefined ? "" : row[column]));
+  return APP_COLUMNS.map((column) => (row[column] === undefined ? "" : asText(row[column])));
 }
 
 /** Run once (again is fine): copy the answers so far, copy every new answer from now on, and keep the
